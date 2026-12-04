@@ -1,0 +1,371 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.app-link{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 19px;border-radius:999px;background:#F0B98C;color:#201b30!important;font-weight:700;font-size:14px;text-decoration:none;transition:background .2s}
+.app-link:hover{background:#ffd0ab}
+.app-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.app-address{display:block;margin-top:9px;color:#cfc9e6;font-size:12px;overflow-wrap:anywhere}
+</style></head><body>
+<title>STI医療アクセス支援アプリ 設計ノート</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Shippori+Mincho+B1:wght@600;700&display=swap">
+<style>
+/* Layout: 夜→夜明けの世界観。ダーク既定でライトも用意。スクロール文書＋固定ナビ。 */
+:root{
+  --bg:#FBFAF6; --surface:#FFFFFF; --surface2:#F4F1EA; --line:#E7E2D6;
+  --fg:#262330; --muted:#6D697E; --faint:#938EA3;
+  --accent:#C2762C; --accent-2:#DD8E5C; --calm:#5A6CA6;
+  --good:#2E7D5B; --warn:#B07E24; --crit:#B0673F;
+  --maxw:1080px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131220; --surface:#1C1B2B; --surface2:#232238; --line:#373452;
+  --fg:#ECE8F2; --muted:#9B96B8; --faint:#6F6A8C;
+  --accent:#E8A87C; --accent-2:#F0B98C; --calm:#9FB1DE;
+  --good:#7FCF9E; --warn:#E8C07A; --crit:#E79F86;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#131220; --surface:#1C1B2B; --surface2:#232238; --line:#373452;
+  --fg:#ECE8F2; --muted:#9B96B8; --faint:#6F6A8C;
+  --accent:#E8A87C; --accent-2:#F0B98C; --calm:#9FB1DE;
+  --good:#7FCF9E; --warn:#E8C07A; --crit:#E79F86;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0;
+  font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.8;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:"Shippori Mincho B1","Noto Serif JP",serif;font-weight:600;text-wrap:balance;letter-spacing:.02em}
+.wrap{max-width:var(--maxw);margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+/* sticky nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 86%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:6px;padding-block:11px;flex-wrap:wrap}
+.nav .brand{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:15px;margin-right:auto;letter-spacing:.04em}
+.nav .brand em{font-style:normal;color:var(--faint);font-size:11px}
+.nav a.jump{font-size:12.5px;color:var(--muted);text-decoration:none;padding:5px 11px;border-radius:20px;border:1px solid transparent;white-space:nowrap}
+.nav a.jump:hover{color:var(--fg);border-color:var(--line)}
+.tbtn{font:inherit;font-size:12px;cursor:pointer;color:var(--muted);background:none;border:1px solid var(--line);border-radius:20px;padding:5px 10px}
+.tbtn:hover{color:var(--fg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:20px;margin-top:22px;
+  background:#131220 radial-gradient(130% 120% at 50% 125%,#2b2450 0%,#1a1830 46%,#131220 78%);
+  border:1px solid #2c2949}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 120% at 50% 118%,rgba(240,185,140,.42) 0%,rgba(217,138,99,.12) 42%,transparent 70%)}
+.hero .in{position:relative;z-index:1;padding:46px 34px 40px}
+.hero .kick{color:#F0B98C;font-size:12px;letter-spacing:.22em;margin:0 0 16px;font-weight:700}
+.hero h1{color:#fff;font-size:clamp(28px,5vw,42px);line-height:1.3;margin:0 0 16px}
+.hero p{color:#CFC9E6;max-width:60ch;margin:0;font-size:15px}
+.hero .dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:#F0B98C;box-shadow:0 0 0 5px rgba(240,185,140,.16);vertical-align:middle;margin-right:9px}
+.hero .meta{color:#8e89ac;font-size:12px;margin-top:26px}
+
+section{padding-block:40px}
+.eye{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.14em;margin:0 0 12px}
+.eye .n{font-family:"Shippori Mincho B1",serif;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--muted)}
+.sh{font-size:clamp(21px,3.4vw,27px);line-height:1.4;margin:0 0 10px}
+.lead{color:var(--muted);max-width:66ch;margin:0 0 26px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.card h3{font-size:16px;margin:0 0 8px;color:var(--fg)}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75}
+.card .big{font-size:14.5px;color:var(--fg);line-height:1.85}
+
+/* 防弾文 banner */
+.shield{background:linear-gradient(135deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-left:3px solid var(--accent);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+.shield .lbl{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.1em;margin:0 0 8px}
+.shield p{margin:0;font-family:"Shippori Mincho B1","Noto Serif JP",serif;font-size:16.5px;line-height:1.85;color:var(--fg)}
+
+ul.clean{list-style:none;margin:10px 0 0;padding:0}
+ul.clean li{position:relative;padding-left:20px;margin-bottom:8px;color:var(--muted);font-size:13.5px;line-height:1.7}
+ul.clean li::before{content:"";position:absolute;left:3px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ul.clean li b{color:var(--fg);font-weight:600}
+
+/* principle chips */
+.prin{display:grid;gap:10px}
+@media(min-width:640px){.prin{grid-template-columns:1fr 1fr}}
+.prin .p{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.prin .p .num{font-family:"Shippori Mincho B1",serif;font-size:26px;color:var(--accent);line-height:1;min-width:26px}
+.prin .p .t{font-weight:600;font-size:14.5px;margin:0 0 3px}
+.prin .p .d{color:var(--muted);font-size:12.5px;line-height:1.65;margin:0}
+
+/* before/after update rows */
+.upd{display:grid;gap:12px}
+.urow{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.urow .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:20px;padding:2px 10px;margin-bottom:10px}
+.urow h3{font-size:16px;margin:0 0 10px}
+.ba{display:grid;gap:10px}
+@media(min-width:640px){.ba{grid-template-columns:1fr auto 1fr;align-items:center}}
+.ba .box{border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.6}
+.ba .was{background:var(--surface2);color:var(--muted)}
+.ba .now{background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--fg)}
+.ba .box .k{font-size:10.5px;letter-spacing:.08em;font-weight:700;display:block;margin-bottom:4px;opacity:.75}
+.ba .arrow{text-align:center;color:var(--accent);font-size:19px}
+.urow .why{margin:12px 0 0;color:var(--muted);font-size:12.5px;line-height:1.7;border-top:1px dashed var(--line);padding-top:10px}
+.urow .why b{color:var(--fg)}
+
+/* routing */
+.layer{display:grid;gap:12px;margin-bottom:22px}
+@media(min-width:640px){.layer{grid-template-columns:1fr 1fr}}
+.layer .l{border-radius:14px;padding:18px 20px}
+.layer .front{background:var(--surface);border:1px solid var(--line)}
+.layer .back{background:#201d38;border:1px solid #322e52;color:#e9e5f2}
+.layer .front h3{color:var(--calm)}
+.layer .back h3{color:#F0B98C}
+.layer .back ul.clean li{color:#c9c4e0}
+.layer .back ul.clean li b{color:#fff}
+
+.map{display:grid;gap:12px}
+@media(min-width:760px){.map{grid-template-columns:1fr 1fr 1fr}}
+.col{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);min-width:0}
+.col .head{padding:11px 14px;font-weight:700;font-size:13px;color:#fff;text-align:center}
+.col.inn .head{background:var(--calm)}
+.col.sig .head{background:var(--warn)}
+.col.safe{background:#201d38;border-color:#322e52}
+.col.safe .head{background:var(--good)}
+.col .body{padding:14px 15px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{position:relative;padding-left:16px;font-size:12.5px;line-height:1.5;margin-bottom:9px;color:var(--muted)}
+.col li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+.col.safe li{color:#c9c4e0}
+.maparrows{text-align:center;color:var(--faint);font-size:12px;margin:4px 0 0}
+
+.prio{display:grid;gap:9px;margin-top:4px}
+.prio .r{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px 15px}
+.prio .r .b{min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:15px}
+.prio .r .nm{font-weight:600;font-size:14px;min-width:0;flex:0 0 auto}
+.prio .r .ds{color:var(--muted);font-size:12.5px;line-height:1.55;min-width:0}
+@media(max-width:560px){.prio .r{flex-wrap:wrap}.prio .r .ds{flex-basis:100%}}
+
+.inv{display:grid;gap:11px;margin-top:4px}
+@media(min-width:640px){.inv{grid-template-columns:1fr 1fr}}
+.inv .i{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.inv .i h3{font-size:14px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.inv .i h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.inv .i p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
+
+.foot{border-top:1px solid var(--line);margin-top:20px;padding-block:28px;color:var(--faint);font-size:12px}
+.foot a{color:var(--accent)}
+.note{color:var(--faint);font-size:12px;margin-top:14px;line-height:1.7}
+@media (prefers-reduced-motion:no-preference){
+  .hero::after{animation:glow 7s ease-in-out infinite alternate}
+  @keyframes glow{from{opacity:.75}to{opacity:1}}
+}
+</style>
+
+<nav class="nav"><div class="wrap">
+  <span class="brand">STI医療アクセス支援 <em>設計ノート</em></span>
+  <a class="jump" href="#shiso">設計思想</a>
+  <a class="jump" href="#update">今回の更新</a>
+  <a class="jump" href="#routing">安全ルーティング</a>
+  <button class="tbtn" id="tbtn" aria-label="テーマ切替">◑ テーマ</button>
+</div></nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="in">
+      <p class="kick">DESIGN NOTE ／ ハームリダクション × プライバシー配慮</p>
+      <h1>相談に来ない人に、どう届けるか。</h1>
+      <p>性感染症について相談することへのためらいや不安を軽減し、必要な情報、検査、相談、医療につながるための支援ツール。診断や検査は行わず、利用者の意思とプライバシーを尊重しながら、次の行動を選べるよう支える。本ノートでは、設計思想、改善内容、安全な案内の仕組みを整理する。</p>
+      <a class="app-link" href="https://tnk48.github.io/STIsupport/" target="_blank" rel="noopener noreferrer" aria-label="sotto+ アプリを開く（新しいタブ）">sotto+ アプリを開く ↗</a>
+      <span class="app-address">https://tnk48.github.io/STIsupport/</span>
+      <p class="meta"><span class="dot"></span>（仮称）STI医療アクセス支援アプリ ／ 茨城県委託事業 ／ v0.1</p>
+    </div>
+  </header>
+
+  <!-- 1. 設計思想 -->
+  <section id="shiso">
+    <p class="eye"><span class="n">01</span> 設計思想</p>
+    <h2 class="sh">なぜ、こう作るのか</h2>
+    <p class="lead">利用者の性行動を評価・管理するのではなく、相談や検査をためらう背景にある不安、情報不足、心理的負担を減らし、本人が適切な選択をできるようにする。</p>
+
+    <div class="shield">
+      <p class="lbl">基本理念・公衆衛生上の位置づけ</p>
+      <p>本アプリは、性感染症に関する正確な情報の提供と、適切な検査・相談・受診へのアクセスを支援する公衆衛生上の取り組みである。利用者の行動を道徳的に評価せず、不安やためらいを軽減するとともに、必要な医療への接続を促す。</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>基本原則：必要以上に尋ねない設計</h3>
+        <p class="big">入力は必要最小限とし、個人的な経験を最初から詳しく話すことを求めない。「今、何に困っているか」から始め、相談のしやすさと安全上必要な情報の確認を両立する。保存する情報と保存しない情報は別途明確に定める。</p>
+      </div>
+      <div class="card">
+        <h3>対話の基本姿勢</h3>
+        <p class="big">利用者を責めず、不安を必要以上にあおらない。迷いや負担感を受け止め、本人の意思を尊重しながら、状況に応じた具体的な次の行動を分かりやすく提示する。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>誤った安心感や受診の遅れを生まない</h3>
+      <ul class="clean">
+        <li><b>評価・演出は健康行動を支えるために用いる。</b>利用者の性行動を採点せず、検査や相談に向けた行動を肯定的に支える。ランク付けの導入自体も慎重に検討する。</li>
+        <li><b>安易に「低リスク」と判定せず、次の行動を示す。</b>限られた入力情報だけで感染の有無を判定しない。</li>
+        <li><b>陰性結果の解釈には条件を示す。</b>検査の種類・実施時期・対象疾患により解釈が異なることを伝え、必要に応じて相談・再検査を案内する。</li>
+        <li><b>成果は健康行動へのつながりで評価する。</b>継続利用率だけでなく、相談・受診への接続、理解度、不安の変化、誤解の減少、案内の安全性を評価する。</li>
+      </ul>
+    </div>
+
+    <h3 class="disp" style="font-size:16px;margin:26px 0 12px">どの会話でも貫く、4つのふるまい</h3>
+    <div class="prin">
+      <div class="p"><span class="num">1</span><div><p class="t">必要以上に尋ねない</p><p class="d">最初は「今、何に困っているか」から始め、必要な場合だけ本人の同意を得て追加確認する。</p></div></div>
+      <div class="p"><span class="num">2</span><div><p class="t">次の一歩を示す</p><p class="d">不安をあおらず、今できることを優先して案内する。緊急時は確認日を待たせない。</p></div></div>
+      <div class="p"><span class="num">3</span><div><p class="t">健康情報は最小限に扱う</p><p class="d">原則として検査結果を保存しない。行動履歴や通知情報も機微な情報となり得るため、保存の必要性・期間・削除方法を明確にする。</p></div></div>
+      <div class="p"><span class="num">4</span><div><p class="t">必要な相談・医療につなぐ</p><p class="d">利用者の状況に応じて、保健所や医療機関など信頼できる相談・受診先を案内する。</p></div></div>
+    </div>
+  </section>
+
+  <!-- 2. 今回の更新 -->
+  <section id="update">
+    <p class="eye"><span class="n">02</span> 今回のアップデート（実機レビュー反映）</p>
+    <h2 class="sh">実機レビューから見直した5つの点</h2>
+    <p class="lead">初期版のレビューを踏まえ、画面の言葉と医療への案内を見直した。どの入口からでも、必要なときに適切な相談・検査・受診先を確認できる構成を目指す。</p>
+
+    <div class="upd">
+      <div class="urow">
+        <span class="tag">医療への導線</span>
+        <h3>必要なときに、検査・相談先へ進める</h3>
+        <div class="ba">
+          <div class="box was"><span class="k">BEFORE</span>相談で止まり、どこへ行けばいいか出ない</div>
+          <div class="arrow">→</div>
+          <div class="box now"><span class="k">AFTER</span>全画面に2つの公式リンクを常設（性感染症検査・相談マップ／ゆるっと大人の感染症検査）</div>
+        </div>
+        <p class="why"><b>ねらい：</b>どの入口からでも必要な支援先を見つけられるようにしつつ、受診の要否を一律に決めつけない。</p>
+      </div>
+
+      <div class="urow">
+        <span class="tag">症状の具体化</span>
+        <h3>気になる症状を具体的に示す</h3>
+        <div class="ba">
+          <div class="box was"><span class="k">BEFORE</span>違和感・痛みなど</div>
+          <div class="arrow">→</div>
+          <div class="box now"><span class="k">AFTER</span>排尿時の痛み、皮膚の発疹、かゆみ・ただれ など</div>
+        </div>
+        <p class="why"><b>特に「かゆみ・ただれ」：</b>かゆみ、ただれ、発疹などには性感染症以外の原因もある。皮膚科を含む適切な医療機関への受診を妨げず、性感染症の可能性が気になる場合はそのことも相談できるよう案内する。</p>
+      </div>
+
+      <div class="urow">
+        <span class="tag">タイミング × HIV</span>
+        <h3>検査の時期を適切に案内する</h3>
+        <p class="card" style="border:none;padding:0;color:var(--muted);font-size:13.5px">HIV検査の適切な時期は検査方法や状況によって異なる。3か月を待たずに検査・相談できる場合もあるため、早期相談を妨げない。HIVへの曝露が疑われてから72時間以内など、緊急の予防措置が検討される場面は速やかに医療機関への相談を案内する。</p>
+      </div>
+
+      <div class="urow">
+        <span class="tag">言葉の整理</span>
+        <h3>開発の言葉と、ユーザーの言葉を分ける</h3>
+        <div class="ba">
+          <div class="box was"><span class="k">BEFORE</span>「ウィンドウ期間ナビ」「非告白入口」が画面に露出</div>
+          <div class="arrow">→</div>
+          <div class="box now"><span class="k">AFTER</span>機能名はヘッダー隅の開発タグへ。本文は「はじめに／きいてみる／検査ができるまでの間に」</div>
+        </div>
+        <p class="why"><b>ねらい：</b>設計上の用語は開発資料に残し、利用者向け画面では日常的で理解しやすい言葉を用いる。</p>
+      </div>
+
+      <div class="urow">
+        <span class="tag">3ヶ月後の通知</span>
+        <h3>通知機能と個人情報の取り扱いを分ける</h3>
+        <p class="card" style="border:none;padding:0;color:var(--muted);font-size:13.5px">検査時期の通知は、希望者が別サイトで登録する方式を検討する。メールアドレスや通知予定日も機微な情報として扱い、保存主体・削除方法・配信文面を明示する。通知から利用目的を推測されない配慮と、利用者が通知を識別できる分かりやすさを両立させる。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 安全ルーティング -->
+  <section id="routing">
+    <p class="eye"><span class="n">03</span> 安全ルーティング（裏側の見取り図）</p>
+    <h2 class="sh">話しやすさと、安全な案内を両立する。</h2>
+    <p class="lead">利用者は自分の関心から相談を始められ、途中で戻ることも終了することもできる。一方、緊急性が疑われる入力には、あらかじめ定義した基準に従って必要な相談・受診案内を優先表示する。緊急性の判定精度と見逃しの検証を実施する。</p>
+
+    <div class="layer">
+      <div class="l front">
+        <h3 class="disp" style="font-size:15px;margin:0">表（ユーザーが見る層）</h3>
+        <ul class="clean">
+          <li>どの入り口からでも入れる</li>
+          <li>順番を強いない・戻れる・抜けられる</li>
+          <li><b>「何をしたか」を必要以上に尋ねない</b></li>
+          <li>話したいことから話せる</li>
+        </ul>
+      </div>
+      <div class="l back">
+        <h3 class="disp" style="font-size:15px;margin:0">裏（開発・安全の層）</h3>
+        <ul class="clean">
+          <li>会話中いつでもシグナルを検知</li>
+          <li><b>緊急性のある状況は優先して案内する</b></li>
+          <li>必要なときに医療・相談へつながれる</li>
+          <li>診断しない／健康情報は最小限に扱う</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="col inn"><div class="head">入口（自由に選ぶ・言う）</div><div class="body"><ul>
+        <li>ちょっと不安</li><li>検査のタイミングを知りたい</li><li>気になる症状がある</li><li>相手にどう言うか迷う</li><li>何も言いたくないけど助けて</li><li>（自由入力でもOK）</li>
+      </ul></div></div>
+      <div class="col sig"><div class="head">裏で検知するシグナル</div><div class="body"><ul>
+        <li>強い苦痛・絶望・自傷のサイン</li><li>緊急性の高い身体症状（痛み・出血・発熱）</li><li>皮膚症状（かゆみ・ただれ・発疹）</li><li>3ヶ月前後の心当たり</li><li>「陰性だから大丈夫」の誤解</li><li>めんどう・先延ばし</li>
+      </ul></div></div>
+      <div class="col safe"><div class="head">発火する安全導線</div><div class="body"><ul>
+        <li>相談窓口を最優先（検査の話より先に）</li><li>適期を待たず受診を最優先</li><li>皮膚科等への受診とSTIの相談を案内</li><li>検査方法と時期を踏まえてHIV相談を案内</li><li>検査結果の限界と必要な再確認を案内</li><li>ハードルを下げた次の一手を一つ</li>
+      </ul></div></div>
+    </div>
+    <p class="maparrows">入口 → シグナル → 安全導線（左から右の「順番」ではなく、シグナルは会話中いつでも立つ）</p>
+
+    <div class="shield" style="margin-top:18px"><p class="lbl">安全面の追加検討事項</p><p>曝露後72時間以内のHIV予防相談（PEP）、性暴力被害、差し迫った自傷・自殺リスクなど、時間に左右される支援は一般的な検査時期の案内よりも優先する。具体的な条件と案内先は医療者・関係機関と検証する。</p></div>
+
+    <h3 class="disp" style="font-size:16px;margin:28px 0 10px">複数の状況が重なった場合の優先順位（要臨床検証）</h3>
+    <div class="prio">
+      <div class="r"><span class="b" style="background:var(--crit)">1</span><span class="nm">強い苦痛・自傷のサイン</span><span class="ds">差し迫った危険が疑われる場合は緊急支援を優先し、一般の相談窓口だけで完結させない。</span></div>
+      <div class="r"><span class="b" style="background:var(--crit)">2</span><span class="nm">緊急性の高い身体症状</span><span class="ds">強い痛み、出血、発熱、急な悪化などは、検査の時期を待たず医療機関への相談を案内する。</span></div>
+      <div class="r"><span class="b" style="background:var(--warn)">3</span><span class="nm">その他の症状（皮膚含む）</span><span class="ds">症状に応じて医療機関への受診を案内し、必要に応じて性感染症についても相談を促す。</span></div>
+      <div class="r"><span class="b" style="background:var(--warn)">4</span><span class="nm">時期シグナル（3ヶ月前後）</span><span class="ds">検査方法と時期を踏まえてHIV相談を案内（他の性感染症があると同時感染リスク）。</span></div>
+      <div class="r"><span class="b" style="background:var(--good)">5</span><span class="nm">既定（シグナルなし）</span><span class="ds">必要な情報と検査・相談先を提示し、次の行動を選べるよう支える。</span></div>
+    </div>
+
+    <h3 class="disp" style="font-size:16px;margin:28px 0 10px">すべての経路で守る設計上の原則</h3>
+    <div class="inv">
+      <div class="i"><h3>どの入口でも相談・受診先を確認できる</h3><p>必要なときに検査・相談・受診先を確認できる導線を確保する。</p></div>
+      <div class="i"><h3>診断しない</h3><p>症状から病名を判定しない。受診勧奨・情報提供にとどめる。</p></div>
+      <div class="i"><h3>健康情報は最小限に扱う</h3><p>検査結果は原則保存しない。通知先や行動履歴の取扱いも明示する。</p></div>
+      <div class="i"><h3>回答に必要な情報を過不足なく含める</h3><p>今できること、分からないこと、受診が必要なサイン、次の確認の目安、つらい場合の相談先を状況に応じて示す。</p></div>
+      <div class="i"><h3>通知はカモフラ配慮</h3><p>通知の内容・送信元・表示方法を利用者が選べるようにし、第三者に相談内容が推測されにくい設計とする。</p></div>
+      <div class="i"><h3>非難せず、不安を過度にあおらない</h3><p>利用者の意思を尊重し、必要な注意喚起は明確に伝える。</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>（仮称）STI医療アクセス支援アプリ ／ 設計ノート v0.2（文言見直し案） ／ 茨城県委託事業<br>
+    関連：企画書（Why）・全体設計図（What）・立場と境界（出すもの／出さないもの）・機能ガイド・デモ集。</p>
+    <p><strong>アプリ：<a href="https://tnk48.github.io/STIsupport/" target="_blank" rel="noopener noreferrer">sotto+（STI相談支援ツール）を開く ↗</a></strong><br>https://tnk48.github.io/STIsupport/</p>
+    <p class="note">本ノートは開発・医療者・倫理審査での共有用。検査時期、緊急時の案内、通知・データ管理、医療機関への導線は、関係する医療専門職および事業主体による確認後に確定する。</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var KEY="sotto-theme";
+  var root=document.documentElement, btn=document.getElementById("tbtn");
+  try{var s=localStorage.getItem(KEY); if(s)root.setAttribute("data-theme",s);}catch(e){}
+  btn.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var next=dark?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  });
+  document.querySelectorAll('a.jump').forEach(function(a){
+    a.addEventListener("click",function(e){
+      var el=document.querySelector(a.getAttribute("href"));
+      if(el){e.preventDefault();el.scrollIntoView({behavior:"smooth",block:"start"});}
+    });
+  });
+})();
+</script>
+
+</body></html>
