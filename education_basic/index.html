@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- 制作用の仮ページ：検索エンジンに載せない。公開時に削除 -->
+<title>化学物質の安全衛生 Web版テキスト（下書き）</title>
+<style>
+  :root{
+    --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --bg:#ffffff; --soft:#f5f7fa;
+    --accent:#b4441c; --accent-soft:#fdf1ec; --link:#1f5fa8;
+    --note:#fff8e1; --note-line:#e0b400; --warn:#fdecea; --warn-line:#c62828;
+    --law:#eef4fb; --law-line:#1f5fa8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+  a{color:var(--link)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+  /* レイアウト：左に固定の目次、右に本文 */
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:280px;background:#f7f7f5;border-right:1px solid var(--line);
+           overflow-y:auto;padding:24px 18px 32px;z-index:20}
+  .sidebar .org{font-size:12px;color:var(--sub);margin:0}
+  .sidebar .title{font-size:17px;font-weight:700;line-height:1.5;margin:4px 0 6px}
+  .sidebar .tag{display:inline-block;font-size:11px;border:1px solid #999;border-radius:4px;padding:0 6px;color:var(--sub)}
+  .sidebar nav{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+  .sidebar ol{list-style:none;margin:0;padding:0}
+  .sidebar > nav > ol > li{margin:10px 0 2px}
+  .sidebar > nav > ol > li > a{font-weight:700;font-size:14px}
+  .sidebar ol ol{margin:2px 0 4px}
+  .sidebar ol ol a{font-size:13px;padding-left:16px}
+  .sidebar a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:4px;line-height:1.5;border-left:3px solid transparent}
+  .sidebar a:hover{background:#ebebe6}
+  .sidebar a.active{background:#e9e4df;border-left-color:var(--accent)}
+  .sidebar .wip{font-size:11px;font-weight:400;color:var(--sub);margin-left:4px}
+  .sidebar .side-tools{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  .draft-note-small{font-size:11px;color:var(--sub);margin:6px 0 0;line-height:1.5}
+  .memo-toggle{font-size:12px;padding:6px 10px;border:1px solid var(--note-line);background:var(--note);border-radius:6px;cursor:pointer;width:100%}
+  .page{margin-left:280px}
+  .mobile-bar{display:none}
+
+  /* ヘッダー */
+  .draft-banner{background:#333;color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+  header.site{border-bottom:1px solid var(--line);padding:28px 0 20px}
+  header.site .org{font-size:13px;color:var(--sub);margin:0}
+  header.site h1{font-size:28px;line-height:1.4;margin:6px 0 8px}
+  header.site .lead{color:var(--sub);margin:0}
+
+  /* 執筆者 */
+  .authors{margin:28px 0 8px}
+  h2.plain{border:none;padding:0;font-size:18px;margin:0 0 8px}
+  .authors table{font-size:14px}
+  .authors td:first-child{white-space:nowrap}
+  .byline{font-size:14px;color:var(--sub);margin:-6px 0 18px}
+
+  /* 本文 */
+  section.chapter{padding-top:12px;margin-bottom:56px}
+  h2{font-size:24px;border-left:6px solid var(--accent);padding:4px 0 4px 12px;margin:48px 0 16px}
+  h3{font-size:20px;border-bottom:2px solid var(--line);padding-bottom:4px;margin:40px 0 12px}
+  h4{font-size:17px;margin:28px 0 8px}
+  h2,h3,h4{scroll-margin-top:16px;line-height:1.5}
+  p{margin:0 0 1em}
+  .chapter-lead{font-size:17px}
+  .goals{background:var(--accent-soft);border-radius:8px;padding:14px 20px;margin:16px 0 24px}
+  .goals p{margin:0 0 4px;font-weight:700}
+  .goals ul{margin:0;padding-left:1.3em}
+  .placeholder{background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:16px 20px;color:var(--sub)}
+
+  /* 囲み3種（執筆要項：注意／法令のポイント／コラム） */
+  .box{border-radius:8px;padding:14px 18px;margin:20px 0;border-left:5px solid}
+  .box .box-title{font-weight:700;margin:0 0 6px}
+  .box ul,.box ol{margin:0;padding-left:1.3em}
+  .box p:last-child{margin-bottom:0}
+  .box.caution{background:var(--warn);border-color:var(--warn-line)}
+  .box.law{background:var(--law);border-color:var(--law-line)}
+  .box.column{background:var(--soft);border-color:#8a9aa9}
+  .todo{background:#e8f5e9;border-left:5px solid #2e7d32;border-radius:8px;padding:14px 18px;margin:20px 0}
+  .todo .box-title{font-weight:700;margin:0 0 6px}
+  .todo ul{margin:0;padding-left:1.3em}
+
+  /* 章の冒頭の場面と、章末での答え */
+  .scene{border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:8px;padding:12px 18px;margin:18px 0 22px;background:#fff}
+  .scene-label{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 4px}
+  .scene p:last-child{margin-bottom:0}
+  .scene-answer{background:var(--soft);border-radius:8px;padding:12px 18px;margin:12px 0 16px}
+  .scene-answer p{margin:0}
+  /* 発展 */
+  details.advanced{border:1px solid var(--line);border-radius:8px;padding:8px 16px;margin:18px 0;background:#fff}
+  details.advanced summary{font-weight:700;color:var(--ink)}
+  /* 確認問題のタイプ */
+  .qtype{display:inline-block;font-size:12px;border:1px solid #999;border-radius:4px;padding:0 6px;margin-right:6px;color:var(--sub);vertical-align:1px}
+  /* スライドとの差異・版管理（作業用。公開版では削除） */
+  details.diff{border:1px dashed #8a9aa9;background:#f4f6f8;border-radius:8px;padding:6px 14px;margin:8px 0 18px;font-size:13px}
+  details.diff summary{color:#3e4c59;font-weight:700}
+  details.diff table{font-size:13px}
+  .draft-only{border:1px dashed #8a9aa9;background:#f4f6f8;border-radius:8px;padding:6px 18px 12px;margin:40px 0}
+  body.hide-memo .diff, body.hide-memo .draft-only, body.hide-memo .draft-only-link{display:none}
+
+  /* 下書きメモ（執筆者向け。公開時に削除） */
+  .memo{background:var(--note);border:1px dashed var(--note-line);border-radius:6px;padding:8px 12px;
+        font-size:13px;color:#5d4a00;margin:12px 0}
+  .memo::before{content:"下書きメモ：";font-weight:700}
+  body.hide-memo .memo{display:none}
+
+  /* 表・図・動画 */
+  .table-wrap{overflow-x:auto;margin:16px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  caption{text-align:left;font-weight:700;padding:0 0 6px}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:var(--soft)}
+  figure{margin:20px 0}
+  figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+  .fig-placeholder{background:var(--soft);border:1px dashed #9aa5b1;border-radius:8px;padding:28px;text-align:center;color:var(--sub)}
+  .video{position:relative;aspect-ratio:16/9;background:#1f2933;border-radius:8px;display:flex;align-items:center;
+         justify-content:center;color:#cbd2d9;font-size:14px;text-align:center;padding:12px}
+  .video video{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;background:#000}
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .eq{font-family:"Times New Roman",serif;font-size:18px;background:var(--soft);padding:10px 16px;border-radius:6px;
+      text-align:center;margin:12px 0;overflow-x:auto}
+  .cyl{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #888;vertical-align:-2px;margin-right:6px}
+
+  /* 確認問題 */
+  .quiz li{margin-bottom:14px}
+  details{background:var(--soft);border-radius:6px;padding:6px 12px;margin-top:6px}
+  summary{cursor:pointer;color:var(--link)}
+
+  .back-top{display:inline-block;font-size:13px;margin-top:8px}
+  footer{border-top:1px solid var(--line);padding:20px 0 60px;color:var(--sub);font-size:13px}
+  .refs{font-size:14px}
+  .refs li{margin-bottom:4px;word-break:break-all}
+
+  @media (max-width:900px){
+    .page{margin-left:0}
+    .sidebar{transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 12px rgba(0,0,0,.15)}
+    body.toc-open .sidebar{transform:none}
+    .mobile-bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;background:#fff;
+                border-bottom:1px solid var(--line);padding:8px 14px;font-size:13px}
+    .mobile-bar button{font-size:13px;padding:5px 10px;border:1px solid #999;background:#fff;border-radius:6px}
+    h2,h3,h4{scroll-margin-top:56px}
+  }
+  @media (max-width:600px){
+    body{font-size:15px}
+    header.site h1{font-size:22px}
+    h2{font-size:21px} h3{font-size:18px}
+  }
+  @media print{
+    .draft-banner,.sidebar,.mobile-bar,.memo,.diff,.draft-only{display:none} .page{margin-left:0}
+    details{display:block} details>*{display:block}
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar" aria-label="目次">
+  <p class="title">化学物質の安全衛生<br>Web版テキスト</p>
+  <span class="tag">下書き v0.5（2026年12月15日）</span>
+  <nav>
+  <ol>
+    <li><a href="#authors">執筆者</a></li>
+    <li><a href="#ch1">第1章 化学物質の危険性・有害性とリスク</a>
+      <ol>
+        <li><a href="#s1-1">1.1 ハザードとリスク</a></li>
+        <li><a href="#s1-2">1.2 化学物質に関わる法令の全体像</a></li>
+        <li><a href="#s1-3">1.3 事故事例に学ぶ</a></li>
+        <li><a href="#s1-4">1.4 自律的な管理へ</a></li>
+        <li><a href="#s1-sum">第1章のまとめ</a></li>
+        <li><a href="#s1-quiz">確認問題</a></li>
+      </ol>
+    </li>
+    <li><a href="#ch2">第2章 発火・爆発のリスク</a>
+      <ol>
+        <li><a href="#s2-1">2.1 化学物質が燃えるしくみ</a></li>
+        <li><a href="#s2-2">2.2 消防法の「危険物」</a></li>
+        <li><a href="#s2-3">2.3 火を消すしくみ</a></li>
+        <li><a href="#s2-4">2.4 禁水性物質（アルカリ金属）</a></li>
+        <li><a href="#s2-5">2.5 高圧ガスと液化ガス</a></li>
+        <li><a href="#s2-6">2.6 爆発を防ぐ</a></li>
+        <li><a href="#s2-sum">第2章のまとめ</a></li>
+        <li><a href="#s2-quiz">確認問題</a></li>
+      </ol>
+    </li>
+    <li><a href="#ch3">第3章 健康へのリスク</a>
+      <ol>
+        <li><a href="#s3-1">3.1 中毒と化学熱傷</a></li>
+        <li><a href="#s3-2">3.2 ばく露経路</a></li>
+        <li><a href="#s3-3">3.3 実験室でのばく露の実態</a></li>
+        <li><a href="#s3-4">3.4 酸素欠乏</a></li>
+        <li><a href="#s3-sum">第3章のまとめ</a></li>
+        <li><a href="#s3-quiz">確認問題</a></li>
+      </ol>
+    </li>
+    <li><a href="#ch4">第4章 環境へのリスク</a>
+      <ol>
+        <li><a href="#s4-1">4.1 公害の歴史と環境基本法</a></li>
+        <li><a href="#s4-2">4.2 水質汚濁と排水のルール</a></li>
+        <li><a href="#s4-3">4.3 大気汚染・悪臭・土壌汚染</a></li>
+        <li><a href="#s4-4">4.4 廃棄物と排出事業者責任</a></li>
+        <li><a href="#s4-sum">第4章のまとめ</a></li>
+        <li><a href="#s4-quiz">確認問題</a></li>
+      </ol>
+    </li>
+    <li><a href="#ch5">第5章 リスク管理</a>
+      <ol>
+        <li><a href="#s5-1">5.1 局所排気装置とドラフトチャンバー</a></li>
+        <li><a href="#s5-2">5.2 保護具</a></li>
+        <li><a href="#s5-3">5.3 GHSとラベル・SDS</a></li>
+        <li><a href="#s5-4">5.4 リスクアセスメント</a></li>
+        <li><a href="#s5-5">5.5 事故を防ぐために</a></li>
+        <li><a href="#s5-sum">第5章のまとめ</a></li>
+        <li><a href="#s5-quiz">確認問題</a></li>
+      </ol>
+    </li>
+    <li class="draft-only-link"><a href="#versions">改訂履歴（作業用）</a></li>
+  </ol>
+  </nav>
+  <div class="side-tools">
+    <button class="memo-toggle" type="button" id="memoToggle">作業用の情報を隠す</button>
+    <p class="draft-note-small">隠すと、公開版に近い見た目になる（下書きメモ・スライドとの差異・改訂履歴）。</p>
+  </div>
+</aside>
+
+<div class="mobile-bar">
+  <button type="button" id="tocToggle" aria-controls="sidebar" aria-expanded="false">☰ 目次</button>
+  <span>化学物質の安全衛生 Web版テキスト</span>
+</div>
+
+<div class="page">
+<div class="draft-banner">制作用の仮ページ（下書き）。内容は確定していない。</div>
+
+<div class="wrap">
+<header class="site" id="top">
+  <h1>化学物質の安全衛生<br>Web版テキスト</h1>
+  <p class="lead">化学物質の安全衛生を初めて学ぶ人（例えば高専生、大学1〜2年生、この分野を学び始めた社会人）のためのテキストである。「なぜ危ないのか」を理解し、実験の前に何を確かめ、異常に気づいたらどう行動するかを、理由とともに説明できるようになることを目指す。</p>
+</header>
+
+<section class="authors" id="authors" aria-labelledby="authors-title">
+  <h2 class="plain" id="authors-title">執筆者</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">担当</th><th scope="col">氏名</th><th scope="col">所属</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#ch1">第1章</a></td><td>（調整中）</td><td>—</td></tr>
+        <tr><td><a href="#ch2">第2章</a></td><td>貴志 孝洋</td><td>筑波大学 環境安全管理室</td></tr>
+        <tr><td><a href="#ch3">第3章</a></td><td>（調整中）</td><td>—</td></tr>
+        <tr><td><a href="#ch4">第4章</a></td><td>（調整中）</td><td>—</td></tr>
+        <tr><td><a href="#ch5">第5章</a></td><td>（調整中）</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="memo">氏名・所属・担当は仮。所属の書き方（部局名まで／職名を入れるか）は執筆者間でそろえる。</div>
+</section>
+
+
+
+<main>
+
+<!-- ===================== 第1章（外枠のみ） ===================== -->
+<section class="chapter" id="ch1" aria-labelledby="ch1-title">
+  <h2 id="ch1-title">第1章 化学物質の危険性・有害性とリスク</h2>
+  <p class="byline">執筆：（調整中）</p>
+  <details class="diff">
+    <summary>スライド「化学物質安全衛生教育」との差異（作業用・公開版では非表示）</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">箇所</th><th scope="col">スライド</th><th scope="col">本テキスト</th><th scope="col">理由</th></tr></thead>
+      <tbody>
+        <tr><td>章の冒頭</td><td>なし</td><td>規制のない溶媒を渡される場面と問いを追加</td><td>章の型（執筆要項1章）</td></tr>
+        <tr><td>1.1 用語</td><td>「潜在リスク」「危険リスク」「健康リスク」</td><td>「ハザード（危険性・有害性）」と「リスク」に整理</td><td>性質と起こりやすさ・大きさを区別するため（執筆要項4章）</td></tr>
+        <tr><td>1.1 リスクの定義</td><td>なし</td><td>「どんな被害が、どのくらい起こりやすく、起きたらどれほど大きいか」。アセトンの例で説明</td><td>レビューの指摘（ばく露と起こりやすさの混同、被害の大きさの欠落）</td></tr>
+        <tr><td>1.2 法令</td><td>女性労働基準規則を労働安全衛生法の下に配置</td><td>労働基準法に基づく規則として整理</td><td>根拠法の誤り</td></tr>
+        <tr><td>1.3 UCLA事故</td><td>白衣未着用・シリンジの形式・化繊の服</td><td>訓練・手順・保護具の管理の不備も追加</td><td>器具を替えれば防げたと読まれないため</td></tr>
+        <tr><td>1.3 シラン事故</td><td>「漏れて充満、自然発火」</td><td>「モノシラン容器の爆発・破裂」（詳細は第2章）</td><td>事故データベースの記載と異なっていたため</td></tr>
+        <tr><td>1.3 胆管がん</td><td>「ジクロロプロペン」「労災認定17名」</td><td>「1,2-ジクロロプロパン」。人数は時点を確認して記載</td><td>物質名の誤記。人数の時点が不明</td></tr>
+        <tr><td>1.4 自律的な管理</td><td>「化学物質管理責任者」</td><td>「化学物質管理者」。主語（事業者と読者の役割）を明記</td><td>法令上の名称の誤り。初学者に判断を委ねると誤読されないため</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <div class="scene">
+    <p class="scene-label">場面</p>
+    <p>研究室の先輩から、実験で使う溶媒の瓶を渡された。「これは法律で特に規制されていない物質だから、気にしなくて大丈夫」と言われた。本当にそう言えるだろうか。</p>
+  </div>
+
+  <p class="chapter-lead">実験室で扱う化学物質の多くは、燃える、爆発する、体に害を与える、環境を汚すといった性質をもっている。しかし、危ない性質をもつ物質を使うことが、そのまま事故や病気につながるわけではない。本章では、「物質の性質」と「実際に被害が起こる可能性」を分けて考える見方と、化学物質を扱う人を守る法令の全体像を学ぶ。</p>
+
+  <div class="goals">
+    <p>この章で学ぶこと</p>
+    <ul>
+      <li>ハザード（危険性・有害性）とリスクの違い</li>
+      <li>化学物質の保管・使用・廃棄に関わる法令の全体像</li>
+      <li>大学の研究室で実際に起きた事故と、そこから得られる教訓</li>
+      <li>「法令で決められた物質だけを守る」管理から、自ら調べて対策を決める「自律的な管理」への転換</li>
+    </ul>
+  </div>
+
+  <!-- 1.1 -->
+  <h3 id="s1-1">1.1 ハザードとリスク</h3>
+  <p>化学物質がもっている、火災や健康障害などを引き起こしうる性質を<strong>ハザード</strong>（危険性・有害性）という。「燃えやすい」「吸い込むと中毒を起こす」といった性質がこれにあたる。</p>
+  <p>一方、<strong>リスク</strong>を考えるときは、その物質を実際に使う場面で、<strong>どんな被害が、どのくらい起こりやすく、起きたらどれほど大きいか</strong>を考える。同じ物質でも、使う量や場所、扱い方によってリスクは変わる。</p>
+  <p>たとえば、アセトンで器具を洗う場面を考えてみよう。健康への影響を考えるなら、蒸気をどのくらい、どれだけの時間吸い込むかに注目する。火災を防ぎたいなら、蒸気がどこに広がり、近くに点火源があるかに注目する。同じ試薬でも、防ぎたい被害によって確かめることが変わる。ハザードは物質を変えない限り変わらないが、リスクは扱い方によって小さくできる。</p>
+  <details class="advanced">
+    <summary>発展：国際的な考え方との関係</summary>
+    <p>ハザードとリスクを区別し、リスクの大きさに応じて対策を決める考え方は、労働安全衛生マネジメントシステムの国際規格（ISO 45001）や、欧州連合（EU）の化学物質規制（REACH）などにも共通している。ただし、それぞれの制度で目的や対象は異なる。</p>
+  </details>
+
+  <p>化学物質のハザードは、本テキストでは次の3つに分けて扱う。</p>
+  <div class="table-wrap">
+    <table>
+      <caption>表1-1　化学物質のハザードとリスクの分類</caption>
+      <thead><tr><th scope="col">ハザード</th><th scope="col">起こりうる被害</th><th scope="col">例</th><th scope="col">扱う章</th></tr></thead>
+      <tbody>
+        <tr><td>危険性</td><td>発火、爆発、その他の重大なけが</td><td>消防法の危険物、水素・酸素・不活性ガスなどの高圧ガス</td><td><a href="#ch2">第2章 発火・爆発のリスク</a></td></tr>
+        <tr><td>有害性</td><td>中毒、疾病、がん</td><td>エタノールによる急性アルコール中毒、メタノールによる失明、一部の有機塩素化合物による発がん</td><td><a href="#ch3">第3章 健康へのリスク</a></td></tr>
+        <tr><td>環境への有害性</td><td>大気・水・土壌の汚染と、それによる健康や生活環境への被害</td><td>メチル水銀による水俣病、カドミウムによるイタイイタイ病</td><td><a href="#ch4">第4章 環境へのリスク</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>注意したいのは、危険性がよく分かっている物質は多い一方で、有害性、特に長い期間をかけて現れる影響（がんなど）が十分に分かっていない物質も多いことである。「有害性の情報がない」ことは「安全である」ことを意味しない。後から有害性が明らかになった例は、1.3で紹介する。</p>
+  <div class="memo">図1-1（ハザードとリスクの関係図）を作るかどうか要検討。</div>
+
+  <!-- 1.2 -->
+  <h3 id="s1-2">1.2 化学物質に関わる法令の全体像</h3>
+  <p>化学物質は、保管から使用、廃棄までの各段階で、目的の異なる複数の法令によって規制されている。1つの物質が、同時にいくつもの法令の対象になることも多い。</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表1-2　化学物質の扱いの段階と主な法令</caption>
+      <thead><tr><th scope="col">段階</th><th scope="col">主な法令</th><th scope="col">主な目的</th></tr></thead>
+      <tbody>
+        <tr><td>保管・流通（管理）</td><td>消防法、高圧ガス保安法、毒物及び劇物取締法（毒劇法）、化学物質排出把握管理促進法（化管法）、化学物質審査規制法（化審法）</td><td>火災・爆発の防止、毒物・劇物の盗難や流出の防止、環境への排出量の把握、新しい化学物質の審査</td></tr>
+        <tr><td>使用</td><td>労働安全衛生法（安衛法）と、その下にある有機溶剤中毒予防規則（有機則）、特定化学物質障害予防規則（特化則）など。労働基準法に基づく女性労働基準規則</td><td>化学物質を扱う人の健康障害や労働災害の防止</td></tr>
+        <tr><td>廃棄</td><td>環境基本法、廃棄物の処理及び清掃に関する法律（廃棄物処理法）、大気汚染防止法、水質汚濁防止法など</td><td>公害の防止、廃棄物の適正な処理</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>たとえばトルエンは、消防法の危険物（第4類）、毒劇法の劇物、有機則の有機溶剤、化管法の指定化学物質にあたる。ある1つの法令の基準だけを見ていると、別の法令で求められていることを見落とす。法令の詳しい内容は、それぞれの章で扱う。</p>
+  <div class="memo">トルエンの該当法令はスライドにない追記。各法令の区分を最新の法令で確認。化管法・化審法の正式名称は脚注にするか担当判断。</div>
+
+  <!-- 1.3 -->
+  <h3 id="s1-3">1.3 事故事例に学ぶ</h3>
+
+  <div class="box column">
+    <p class="box-title">事例1　米国の大学での火災（2008年）</p>
+    <p>2008年12月、米国カリフォルニア大学ロサンゼルス校（UCLA）の研究室で、研究助手（当時23歳）が tert-ブチルリチウムをシリンジで扱っていたところ、試薬が空気に触れて発火し、衣服に燃え移った。研究助手は全身にやけどを負い、翌年1月に死亡した。</p>
+    <p>白衣を着ておらず燃えやすい化学繊維の服を着ていたこと、針が外れにくいルアーロック式ではないシリンジを使っていたことに加え、州の労働安全当局の調査では、危険な試薬を扱うための訓練、手順書、保護具の着用の管理が十分でなかったことが指摘された。器具や服装だけでなく、それを支える大学の仕組みが問われた事故である。</p>
+  </div>
+  <div class="memo">出典はNature誌の記事（参考資料[1]）とカリフォルニア州労働安全衛生局（Cal/OSHA）の調査報告書（参考資料[2]）。指摘事項の書き方は報告書で確認。</div>
+
+  <div class="box column">
+    <p class="box-title">事例2　国内の大学でのモノシラン容器の爆発（1991年）</p>
+    <p>1991年、大阪府内の大学の研究室で、実験中にモノシランの容器が爆発・破裂し、学生2名が死亡、5名が負傷した。別のガスが配管を通って容器に逆流し、混ざったことが原因とされている。詳しくは<a href="#s2-1">第2章 2.1</a>で扱う。</p>
+  </div>
+
+  <div class="box column">
+    <p class="box-title">事例3　印刷事業場での胆管がん（2012年に発覚）</p>
+    <p>2012年、大阪府の印刷事業場で、校正印刷の作業に従事していた元従業員に胆管がんが多発していることが明らかになった。原因として疑われたのは、インクの洗浄に使われていた1,2-ジクロロプロパンやジクロロメタンである。厚生労働省は、これらに長期間、高濃度でばく露したことが原因である可能性が高いとして、労災認定を行った。</p>
+    <p>当時、1,2-ジクロロプロパンについては発がん性の情報が十分になく、法令による個別の規制もなかった。この事例を受けて、1,2-ジクロロプロパンは特化則の対象に加えられ、ジクロロメタンも有機則からより厳しい特化則の対象へと移された。</p>
+  </div>
+  <div class="memo">発覚年、事業場の所在地、労災認定者数、特化則への追加時期は、厚生労働省の資料で確認して数字を入れる。スライドの「労災認定17名」は時点が不明のため本文では使っていない。</div>
+
+  <p>事例3が示すのは、<strong>法令で規制されていないことは、安全であることを意味しない</strong>ということである。実際、化学物質による休業4日以上の労働災害のうち、約8割は特化則などの個別規制の対象外の物質によるものであった（厚生労働省「職場における化学物質等の管理のあり方に関する検討会」報告書、2021年）。</p>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>初めて使う試薬は、法令の規制があるかどうかに関係なく、SDSで危険性・有害性を確認してから使う。</li>
+      <li>有害性の情報が少ない物質ほど、ばく露を減らす扱い方（ドラフトチャンバーの使用、保護手袋の着用）を選ぶ。</li>
+    </ul>
+  </div>
+
+  <!-- 1.4 -->
+  <h3 id="s1-4">1.4 自律的な管理へ</h3>
+  <p>日本の化学物質規制は長い間、有害性の高い一部の物質を法令で指定し、その物質ごとに設備や測定の方法を細かく定める「個別規制」を中心としてきた。しかし、事例3や上の統計が示すように、規制対象外の物質による災害が後を絶たなかった。</p>
+  <p>そこで、2022年（令和4年）の労働安全衛生規則などの改正により、<strong>事業者が自ら化学物質の危険性・有害性を調べ、リスクに応じた対策を選んで実施する「自律的な管理」</strong>へと大きく転換した。改正は2023年（令和5年）4月から段階的に施行されている。</p>
+
+  <div class="box law">
+    <p class="box-title">法令のポイント　自律的な管理の主な内容</p>
+    <ul>
+      <li>リスクアセスメントの実施が義務となる物質（リスクアセスメント対象物）を、従来の674物質から段階的に大幅に増やす。</li>
+      <li>リスクアセスメント対象物にばく露される程度を最小限にすることを義務とし、一部の物質には守るべき濃度（濃度基準値）を設ける。</li>
+      <li>化学物質管理者の選任や、皮膚・眼に障害を与える化学物質を扱うときの保護具の着用を義務とする。</li>
+      <li>SDSで伝える情報を充実させ、化学物質の危険性・有害性の情報が確実に伝わるようにする。</li>
+      <li>化学物質の管理状況を衛生委員会で調査・審議し、雇入れ時の教育をすべての業種で行う。</li>
+      <li>管理の水準が高い事業場では、一部の個別規制の適用を除外できる。</li>
+    </ul>
+  </div>
+  <div class="memo">リスクアセスメント対象物の数は段階的に追加中（最終的に約3,000物質規模の見込み）。本文に数を入れる場合は「○年○月時点」を付ける。各項目の施行時期の確認も必要。</div>
+
+  <p>大学も、この仕組みの例外ではない。教職員は法律上の「労働者」であり、大学は事業者としてこれらの義務を負う。学生は法律上の労働者にあたらない場合が多いが、同じ実験室で同じ物質を扱う以上、教職員と同じ水準の管理が求められる。</p>
+  <p>ここで、「自ら調べて対策を決める」のは事業者（大学）であり、大学が管理の体制や手順を整える。実験をする一人ひとりの役割は、決められた手順を確認して守ること、そして分からないことや「おかしい」と感じたことを指導者に伝えることである。初めて学ぶ人が、一人で危険性を判断して対策を決めるわけではない。</p>
+  <div class="memo">学生の法的な位置づけの書き方は、学内の規程に合わせて調整する。</div>
+
+  <div class="box column">
+    <p class="box-title">コラム　海外の考え方</p>
+    <p>欧州連合（EU）の化学物質規制REACHは「データなくして市場なし（No data, no market）」を原則とし、物質を製造・輸入する事業者に危険性・有害性のデータの提出を求めている。英国では、有害物質を扱う事業者にリスク評価を義務づける規則（COSHH）が早くから運用されてきた。日本の自律的な管理への転換は、こうした「リスクに基づく管理」の流れに沿ったものといえる。</p>
+  </div>
+  <div class="memo">コラムは概要の紹介。制度名や年の詳細を入れる場合は一次資料で確認。</div>
+
+  <!-- まとめ -->
+  <h3 id="s1-sum">第1章のまとめ</h3>
+  <div class="scene-answer">
+    <p><strong>冒頭の問いに戻ろう。</strong>「法律で規制されていない」ことは「安全である」ことを意味しない。有害性が後から明らかになった例もある。渡された溶媒は、SDSで危険性・有害性を確かめ、分からないことは指導者に聞いてから使う。</p>
+  </div>
+  <ol>
+    <li>ハザード（危険性・有害性）は物質がもつ性質である。リスクは、実際に使う場面で、どんな被害が、どのくらい起こりやすく、起きたらどれほど大きいかで考える。扱い方を変えれば、リスクは小さくできる。</li>
+    <li>化学物質は、保管・使用・廃棄の各段階で複数の法令に規制されている。1つの物質が複数の法令の対象になることが多い。</li>
+    <li>法令で規制されていないことは、安全であることを意味しない。化学物質の管理は、自ら調べて対策を決める「自律的な管理」へと転換している。</li>
+  </ol>
+
+  <!-- 確認問題 -->
+  <h3 id="s1-quiz">確認問題</h3>
+  <ol class="quiz">
+    <li><span class="qtype">用語</span>ハザードとリスクの違いは何か。
+      <details><summary>答えを見る</summary>ハザードは、物質がもつ、火災や健康障害などを引き起こしうる性質である。リスクは、その物質を実際に使う場面で、どんな被害が、どのくらい起こりやすく、起きたらどれほど大きいかで考えるものである。</details>
+    </li>
+    <li><span class="qtype">場面の判断</span>アセトンで器具を洗う。健康への影響と火災のそれぞれについて、何に注目すればよいか。
+      <details><summary>答えを見る</summary>健康への影響については、蒸気をどのくらい、どれだけの時間吸い込むか。火災については、蒸気がどこに広がり、近くに点火源があるか。</details>
+    </li>
+    <li><span class="qtype">次の行動</span>法令による個別の規制がない溶媒を、初めて使うことになった。使う前に何をするべきか。
+      <details><summary>答えを見る</summary>SDSで危険性・有害性を確認する。規制がないことは安全であることを意味しない。分からないことは指導者に聞き、ばく露を減らす扱い方（ドラフトチャンバーの使用、保護手袋の着用など）を選ぶ。</details>
+    </li>
+  </ol>
+
+  <h4 id="s1-refs">参考資料</h4>
+  <ol class="refs">
+    <li>Nature, "A death in the lab", Nature 472, 270 (2011). <a href="https://www.nature.com/articles/472270a">https://www.nature.com/articles/472270a</a></li>
+    <li>California Division of Occupational Safety and Health (Cal/OSHA)、UCLA事故の調査報告書 <a href="https://cen.acs.org/content/dam/cen/static/pdfs/Article_Assets/90/CalOSHA-report-UCLA.pdf">https://cen.acs.org/content/dam/cen/static/pdfs/Article_Assets/90/CalOSHA-report-UCLA.pdf</a></li>
+    <li>厚生労働省「職場における化学物質等の管理のあり方に関する検討会 報告書」（2021年7月）</li>
+    <li>厚生労働省「化学物質による労働災害防止のための新たな規制について」<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000099121_00005.html">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000099121_00005.html</a></li>
+  </ol>
+  <div class="memo">[3]のURL、[4]のページ名を確認して記載。閲覧日も付ける。</div>
+
+  <a class="back-top" href="#top">▲ ページの先頭へ</a>
+</section>
+
+<!-- ===================== 第2章（下書き） ===================== -->
+<section class="chapter" id="ch2" aria-labelledby="ch2-title">
+  <h2 id="ch2-title">第2章 発火・爆発のリスク</h2>
+  <p class="byline">執筆：貴志 孝洋（筑波大学 環境安全管理室）</p>
+  <details class="diff">
+    <summary>スライド「発火・爆発リスク」との差異（作業用・公開版では非表示）</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">箇所</th><th scope="col">スライド</th><th scope="col">本テキスト</th><th scope="col">理由</th></tr></thead>
+      <tbody>
+        <tr><td>章の冒頭</td><td>なし</td><td>ボンベの場面と問いを追加</td><td>章の型（執筆要項1章）</td></tr>
+        <tr><td>2.1 シラン事故</td><td>「漏れて充満し、自然発火の上爆発炎上」</td><td>「モノシラン容器の爆発・破裂。共用パージラインから亜酸化窒素が逆流・混合」</td><td>事故データベースの記載と異なっていたため</td></tr>
+        <tr><td>2.1 点火源</td><td>「潜熱（反応熱など）」</td><td>「反応熱」「摩擦や衝撃」など</td><td>潜熱は相変化の熱で誤用のため</td></tr>
+        <tr><td>2.3 消火</td><td>禁水性物質は乾燥砂で窒息消火</td><td>消火剤は物質ごとに異なると明記。学生の行動は「知らせる・通報する」</td><td>ナトリウムの例を禁水性物質全般に広げないため。初期消火の判断を初学者に委ねないため</td></tr>
+        <tr><td>2.4 反応式</td><td>AM + 2R-OH → H<sub>2</sub> + 2R-OAM</td><td>2Na + 2ROH → 2RONa + H<sub>2</sub></td><td>係数の誤り</td></tr>
+        <tr><td>2.4 失活処理</td><td>学生向けに注意点を説明</td><td>学生向けの本文から外し、「自分で処理せず担当者に知らせる」に</td><td>処理は担当者が施設の手順で行う作業のため</td></tr>
+        <tr><td>2.5 液体窒素</td><td>「液化窒素が液化酸素に置換し爆発」</td><td>空気中の酸素が凝縮・濃縮したしくみで説明。「開けたままにしない」「青っぽく見えたら」は削除</td><td>用語とメカニズムの誤り。密閉や見た目での判断を促さないため</td></tr>
+        <tr><td>2.5 圧力調整器</td><td>「パッキンがあるので軽い力で十分」</td><td>「ガスと容器に適合したものを使い、機種の説明書と担当者の指導に従う」</td><td>機種によって取付方法が異なるため</td></tr>
+        <tr><td>2.6 爆発範囲</td><td>三角図（個人ブログから引用）</td><td>自作図を作成予定</td><td>著作権のため</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <div class="scene">
+    <p class="scene-label">場面</p>
+    <p>実験室の壁際に、ねずみ色のガスボンベが3本並んでいる。これから使うのは窒素だ。どのボンベが窒素なのか、どうすれば分かるだろうか。そして、ガスを流し始める前に、ほかに何を確かめておくべきだろうか。</p>
+  </div>
+
+  <p class="chapter-lead">実験室の火災や爆発は、一瞬で取り返しのつかない結果をもたらす。しかし、その多くは「燃えるしくみ」と「その物質の性質」を知っていれば防ぐことができる。本章では、化学物質が燃えたり爆発したりするしくみと、実験室で注意すべき物質や操作を学ぶ。</p>
+
+  <div class="goals">
+    <p>この章で学ぶこと</p>
+    <ul>
+      <li>燃焼の三要素と、それを断つ消火の考え方</li>
+      <li>消防法の「危険物」の6つの分類と、実験室での代表例</li>
+      <li>禁水性物質・高圧ガス・可燃性ガスを扱うときの具体的な注意点</li>
+    </ul>
+  </div>
+
+  <!-- 2.1 -->
+  <h3 id="s2-1">2.1 化学物質が燃えるしくみ</h3>
+
+  <div class="box column">
+    <p class="box-title">事例　大学の研究室でのモノシラン容器の爆発（1991年）</p>
+    <p>1991年（平成3年）10月、大阪府内の大学の研究室で、プラズマCVD装置を使ってシリコン膜を作る実験をしていたところ、モノシランの容器が突然爆発・破裂した。爆風と飛び散った破片に加え、都市ガスや有機溶剤に火が燃え移って火災となり、学生2名が死亡、5名が負傷した。</p>
+    <p>事故の原因は、別のガス（亜酸化窒素）が、ガスを追い出すための共用の配管（パージライン）を通ってモノシランの容器に逆流し、容器の中で燃えやすい混合気ができたためと考えられている。配管の逆流を防ぐ弁も、亜酸化窒素に対して正しく働かない形式だった。どこで火がついたのかは特定されていない。</p>
+    <p>モノシラン（シラン）は、空気に触れるだけで燃え出す「自然発火性」のガスである。この事故は、そうした物質の性質に加えて、ガス設備の設計という仕組みの問題が重なると、大きな被害につながることを示している。</p>
+  </div>
+  <div class="memo">出典は失敗知識データベース（参考資料[1]）。大学名は出さない方針。</div>
+
+  <h4 id="s2-1-1">燃焼の三要素</h4>
+  <p>燃焼とは、物質が酸素と結びつき、熱と光を出しながら進む反応（酸化反応）である。燃焼が起こるには、次の3つがそろう必要がある。これを<strong>燃焼の三要素</strong>という。</p>
+
+  <figure>
+    <svg viewBox="0 0 520 330" width="100%" style="max-width:520px;display:block;margin:0 auto" role="img" aria-labelledby="fig21t fig21d">
+      <title id="fig21t">燃焼の三要素</title>
+      <desc id="fig21d">三角形の3つの頂点に、可燃物、酸素供給源、点火源が配置され、中央に燃焼と書かれている図</desc>
+      <polygon points="260,40 470,290 50,290" fill="#fdf1ec" stroke="#b4441c" stroke-width="3"/>
+      <text x="260" y="200" text-anchor="middle" font-size="26" font-weight="700" fill="#b4441c">燃焼</text>
+      <rect x="185" y="6" width="150" height="56" rx="8" fill="#fff" stroke="#1f2933"/>
+      <text x="260" y="31" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2933">可燃物</text>
+      <text x="260" y="51" text-anchor="middle" font-size="12" fill="#52606d">有機溶剤・水素・紙など</text>
+      <rect x="4" y="270" width="170" height="56" rx="8" fill="#fff" stroke="#1f2933"/>
+      <text x="89" y="295" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2933">酸素供給源</text>
+      <text x="89" y="315" text-anchor="middle" font-size="12" fill="#52606d">空気中の酸素・酸化性物質</text>
+      <rect x="346" y="270" width="170" height="56" rx="8" fill="#fff" stroke="#1f2933"/>
+      <text x="431" y="295" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2933">点火源</text>
+      <text x="431" y="315" text-anchor="middle" font-size="12" fill="#52606d">火花・静電気・反応熱など</text>
+    </svg>
+    <figcaption>図2-1　燃焼の三要素。どれか1つでも欠ければ燃焼は起こらない。</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>可燃物</strong>：燃えるもの。有機溶剤、水素などの可燃性ガス、紙や木材、金属の粉など。</li>
+    <li><strong>酸素供給源</strong>：燃焼に必要な酸素を与えるもの。通常は空気中の酸素であるが、物質そのものが酸素を出す場合（酸化性物質）もある。</li>
+    <li><strong>点火源</strong>：燃焼のきっかけになるエネルギー。裸火のほか、電気の火花、静電気、摩擦や衝撃、熱くなった表面、化学反応で出る熱（反応熱）などがある。</li>
+  </ul>
+  <p>実験室では、点火源は「火を使っていないから大丈夫」とは限らない。ホットプレートの表面、スイッチを入れたときの火花、衣服の静電気なども点火源になる。</p>
+
+  <h4 id="s2-1-2">引火点と発火点</h4>
+  <p>液体が燃えるとき、実際に燃えているのは液体から出た<strong>蒸気</strong>である。燃えやすさを表す目安として、次の2つの温度がよく使われる。</p>
+  <ul>
+    <li><strong>引火点</strong>：火を近づけたときに燃え出す最も低い温度。液体から燃えるのに十分な量の蒸気が出始める温度である。</li>
+    <li><strong>発火点</strong>：火を近づけなくても、加熱されただけで自ら燃え出す最も低い温度である。</li>
+  </ul>
+  <p>たとえばジエチルエーテルは、引火点が室温よりずっと低く、発火点も比較的低い物質である。冷蔵庫の中でも燃える量の蒸気が出ており、熱いホットプレートに蒸気が触れるだけで燃え出すおそれがある。</p>
+  <div class="memo">代表的な物質の引火点・発火点の表を入れるか検討（ジエチルエーテル、アセトン、エタノール、トルエン、二硫化炭素など）。数値はSDSか便覧で出典つきで記載。</div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>使う溶剤の引火点をSDSで確認してから実験を始める。</li>
+      <li>引火性の溶剤を使うときは、近くのホットプレートや火花の出る機器を止めるか離す。</li>
+    </ul>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="s2-2">2.2 消防法の「危険物」</h3>
+  <p>火災や爆発のおそれが大きい物質の多くは、消防法で<strong>危険物</strong>に指定されている。危険物は性質によって第1類から第6類に分けられている。なお本テキストでは、「危険物」という言葉を消防法上の危険物に限って用いる。</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表2-1　消防法の危険物の分類と実験室での例</caption>
+      <thead>
+        <tr><th scope="col">類</th><th scope="col">性質</th><th scope="col">どんな危険があるか</th><th scope="col">実験室での例</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">第1類</th><td>酸化性固体</td><td>自分は燃えないが、可燃物と混ざると、熱・衝撃・摩擦で激しく燃焼させる</td><td>過マンガン酸カリウム、硝酸カリウム、塩素酸カリウム</td></tr>
+        <tr><th scope="row">第2類</th><td>可燃性固体</td><td>火がつきやすい、または40 ℃未満で引火しやすい固体。燃え広がりが速く、消しにくい</td><td>硫黄、赤りん、マグネシウム粉</td></tr>
+        <tr><th scope="row">第3類</th><td>自然発火性物質および禁水性物質</td><td>空気に触れると自然に発火する、または水と反応して発火・可燃性ガスを出す</td><td>ナトリウム、カリウム、tert-ブチルリチウム、黄りん</td></tr>
+        <tr><th scope="row">第4類</th><td>引火性液体</td><td>引火性のある液体。実験で使う有機溶剤の多くがここに入る</td><td>ジエチルエーテル、アセトン、エタノール、トルエン、n-ヘキサン</td></tr>
+        <tr><th scope="row">第5類</th><td>自己反応性物質</td><td>加熱などで分解し、比較的低い温度で大量の熱を出す、または爆発的に反応する</td><td>過酸化ベンゾイル、ピクリン酸</td></tr>
+        <tr><th scope="row">第6類</th><td>酸化性液体</td><td>自分は燃えないが、混ざった可燃物の燃焼を強める</td><td>過酸化水素水（高濃度）、硝酸、過塩素酸</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="memo">「実験室での例」は代表例として追加したもの。各物質の類別を危険物の品名一覧で確認。濃度で非該当になるもの（過酸化水素など）の注記の要否も検討。</div>
+
+  <div class="box law">
+    <p class="box-title">法令のポイント</p>
+    <p>消防法では、危険物ごとに「指定数量」が決められており、一定以上の量を貯蔵したり取り扱ったりする場合は届出や許可、設備の基準が必要になる。研究室ごとに保管量のルールがある場合は、それに従うこと。</p>
+  </div>
+  <div class="memo">学内の危険物保管ルール（少量危険物の扱い、保管庫の基準など）へのリンクを入れる。</div>
+
+  <p>特に注意すべきは、<strong>酸化性のもの（第1類・第6類）と燃えやすいもの（第2類・第4類など）の組み合わせ</strong>である。それぞれ単独では安定していても、混ざったり近くに置かれたりすることで、激しい燃焼の原因になる。</p>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>酸化性の試薬と有機溶剤を、同じ棚や同じトレーに置かない。</li>
+      <li>新しい試薬を使う前に、SDSで危険物の類別と「混ぜてはいけないもの」を確認する。</li>
+    </ul>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="s2-3">2.3 火を消すしくみ</h3>
+  <p>燃焼の三要素のどれか1つを取り除けば、火は消える。取り除く要素によって、消火の方法は次の3つに分けられる。</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表2-2　消火の3つの方法</caption>
+      <thead>
+        <tr><th scope="col">方法</th><th scope="col">取り除く要素</th><th scope="col">例</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">除去消火</th><td>可燃物</td><td>周りの燃えるものを取り除き、燃え尽きるのを待つ。ガスの元栓を閉める</td></tr>
+        <tr><th scope="row">窒息消火</th><td>酸素供給源</td><td>ふたをして空気を断つ。二酸化炭素消火器を使う。乾燥砂をかける</td></tr>
+        <tr><th scope="row">冷却消火</th><td>点火源（熱）</td><td>水をかけて温度を下げる</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="memo">抑制消火（燃焼の連鎖反応を断つ）に触れるかは担当判断。粉末消火器の説明を入れるならここ。</div>
+
+  <h4 id="s2-3-1">いつもの消し方が使えない物質</h4>
+  <p>物質によっては、通常の消火方法がかえって危険になる。</p>
+  <ul>
+    <li><strong>禁水性物質</strong>（ナトリウムやカリウムなどのアルカリ金属、有機金属化合物など）：水と激しく反応して発熱・発火するため、<strong>水をかけてはならない</strong>。どの消火剤が使えるかは物質によって異なり、例えばナトリウムの火災には乾燥砂や専用の粉末消火剤が用いられる。</li>
+    <li><strong>酸化性物質</strong>：物質そのものが酸素を出すため、ふたをしても窒息消火の効果が期待できない。燃えているものの性質に合わせて、冷却消火や除去消火を考える。</li>
+  </ul>
+
+  <div class="box caution">
+    <p class="box-title">注意</p>
+    <ul>
+      <li>火災に気づいたら、大きな声で周囲に知らせ、安全な場所から119番と学内の緊急連絡先へ通報すること。</li>
+      <li>通報するときは、部屋にある薬品の性質（禁水性物質があるかなど）も伝えること。消火の方法が変わるためである。</li>
+    </ul>
+  </div>
+  <div class="memo">ナトリウムの消火剤は国際化学物質安全性カード（ICSC）で確認。初期消火を誰が行うか（訓練を受けた担当者など）は学内の消防計画に合わせて書く。学内の通報先・連絡フローへのリンクを入れる。</div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>実験を始める前に、消火器と消火砂の場所、避難経路を確認する。</li>
+      <li>その部屋にどんな消火器具（消火器の種類、消火砂など）があるかを確認しておく。</li>
+    </ul>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="s2-4">2.4 禁水性物質（アルカリ金属）</h3>
+  <p>リチウム、ナトリウム、カリウムなどのアルカリ金属は、水と激しく反応して水素を出し、そのとき出る熱で水素が燃え出すことがある。ナトリウムと水の反応は次のとおりである。</p>
+  <p class="eq">2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub>　（発熱）</p>
+  <p>アルコールとも同じように反応し、アルコキシドと水素が生じる（R はアルキル基）。</p>
+  <p class="eq">2Na + 2ROH → 2RONa + H<sub>2</sub>　（発熱）</p>
+
+  <h4 id="s2-4-1">反応の激しさは何で決まるか</h4>
+  <ul>
+    <li><strong>金属の種類</strong>：Li &lt; Na &lt; K &lt; Rb の順に激しくなる。周期表で下にある元素ほど反応しやすい。</li>
+    <li><strong>相手の種類</strong>：水 &gt; メタノール &gt; エタノール &gt; 2-プロパノール の順に激しくなる。アルキル基が大きくなるほど反応は穏やかになる。</li>
+  </ul>
+  <div class="memo">反応性の順序の理由（イオン化エネルギー、アルコールの酸性度）をどこまで説明するか担当判断。1〜2年生向けなら1文程度の補足で十分か。</div>
+
+  <h4 id="s2-4-2">実演動画</h4>
+  <p>下の動画は、教員の管理のもとで、ごく少量を使って行った実演である。<strong>絶対に真似をしないこと。</strong></p>
+  <div class="video-grid">
+    <figure>
+      <div class="video" data-file="mov2-1.mp4">
+        動画ファイル（mov2-1.mp4）を配置予定
+        <video controls preload="metadata" playsinline aria-label="ナトリウムと水の反応の実演">
+          <source src="media/mov2-1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>動画2-1　ナトリウムと水</figcaption>
+    </figure>
+    <figure>
+      <div class="video" data-file="mov2-2.mp4">
+        動画ファイル（mov2-2.mp4）を配置予定
+        <video controls preload="metadata" playsinline aria-label="リチウムとエタノール・水の混合液の反応の実演">
+          <source src="media/mov2-2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>動画2-2　リチウムとエタノール・水の混合液</figcaption>
+    </figure>
+    <figure>
+      <div class="video" data-file="mov2-3.mp4">
+        動画ファイル（mov2-3.mp4）を配置予定
+        <video controls preload="metadata" playsinline aria-label="ナトリウムとエタノールの反応の実演">
+          <source src="media/mov2-3.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>動画2-3　ナトリウムとエタノール</figcaption>
+    </figure>
+    <figure>
+      <div class="video" data-file="mov2-4.mp4">
+        動画ファイル（mov2-4.mp4）を配置予定
+        <video controls preload="metadata" playsinline aria-label="カリウムと2-プロパノールの反応の実演">
+          <source src="media/mov2-4.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>動画2-4　カリウムと2-プロパノール</figcaption>
+    </figure>
+  </div>
+  <div class="memo">動画はページ内で直接再生（外部リンクなし）。ファイルは media フォルダに mov2-1.mp4 のように置けば表示される。Web用に圧縮してから置く（1本あたりの容量の目安は学内サーバーの担当部署に確認）。動画の中でも「真似をしない」旨を表示する。</div>
+
+  <h4 id="s2-4-3">使い残した禁水性物質は自分で処理しない</h4>
+  <p>使い残したアルカリ金属などを無害にする作業（失活処理、クエンチ）は、反応熱で発生した水素や溶媒の蒸気に火がつきやすく、実験室で火災が起きやすい作業の1つである。この作業は、担当者が施設の手順と設備に従って行う。</p>
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>禁水性物質が残ったら、自分で処理せず、担当者（指導教員など）に知らせる。</li>
+      <li>禁水性物質に水を加えると、なぜ危険なのかを説明できるようにしておく。</li>
+    </ul>
+  </div>
+  <div class="memo">担当者向けの失活処理の手順は、対象物・設備・施設の承認手順に合わせて、学生向け本文とは別に管理する。</div>
+
+  <!-- 2.5 -->
+  <h3 id="s2-5">2.5 高圧ガスと液化ガス</h3>
+  <p>実験室では、窒素やアルゴン、水素、酸素などのガスをボンベで使う。一定以上の圧力のガスは<strong>高圧ガス保安法</strong>で「高圧ガス」として規制されている。</p>
+
+  <div class="box law">
+    <p class="box-title">法令のポイント　高圧ガスの主な定義（高圧ガス保安法第2条）</p>
+    <ul>
+      <li><strong>圧縮ガス</strong>：ふだん使う温度で1 MPa以上になっているもの、または35 ℃で1 MPa以上になるもの。</li>
+      <li><strong>液化ガス</strong>：ふだん使う温度で0.2 MPa以上になっているもの、または0.2 MPaになる温度が35 ℃以下のもの。</li>
+      <li><strong>溶解アセチレン</strong>：アセチレンは分解爆発しやすいため、溶媒に溶かした状態で容器に入っており、0.2 MPa以上で高圧ガスになる。</li>
+    </ul>
+  </div>
+  <div class="memo">条文は要約。原文と照合（e-Gov、参考資料[3]）。</div>
+
+  <h4 id="s2-5-1">ガスボンベの色</h4>
+  <p>ガスボンベは、中身のガスによって塗装の色が決められている。</p>
+  <div class="table-wrap">
+    <table>
+      <caption>表2-3　高圧ガス容器の塗色</caption>
+      <thead><tr><th scope="col">ガスの種類</th><th scope="col">容器の色</th></tr></thead>
+      <tbody>
+        <tr><td>酸素ガス</td><td><span class="cyl" style="background:#111"></span>黒色</td></tr>
+        <tr><td>水素ガス</td><td><span class="cyl" style="background:#d32f2f"></span>赤色</td></tr>
+        <tr><td>液化炭酸ガス</td><td><span class="cyl" style="background:#2e7d32"></span>緑色</td></tr>
+        <tr><td>液化アンモニア</td><td><span class="cyl" style="background:#fff"></span>白色</td></tr>
+        <tr><td>液化塩素</td><td><span class="cyl" style="background:#f9d71c"></span>黄色</td></tr>
+        <tr><td>アセチレンガス</td><td><span class="cyl" style="background:#795548"></span>かっ色</td></tr>
+        <tr><td>上記以外（窒素、アルゴン、ヘリウムなど）</td><td><span class="cyl" style="background:#9e9e9e"></span>ねずみ色</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>窒素もアルゴンもヘリウムも、同じねずみ色である。<strong>色だけで中身を判断せず、必ず容器に書かれたガスの名前を確認すること。</strong></p>
+  <div class="memo">容器保安規則の規定と照合。ボンベの写真は自前で撮影したものに差し替え（商用サイト画像は使わない）。</div>
+
+  <h4 id="s2-5-2">ボンベの取扱い</h4>
+  <ol>
+    <li><strong>ボンベは倒れないように固定する。</strong>チェーンやスタンドで固定する。倒れてバルブが壊れると、ガスが一気に噴き出す。</li>
+    <li><strong>バルブはゆっくり開ける。</strong>圧力調整器についている圧力計は、急な圧力変化に弱く、壊れることがある。</li>
+    <li><strong>圧力調整器（レギュレーター）は、ガスと容器に適合したものを使う。</strong>取付けは担当者の指導を受け、その機種の説明書に従う。</li>
+    <li><strong>使わなくなったボンベは、すぐに業者へ返却する。</strong>バルブ部分は壊れやすく、古いボンベは腐食で容器の壁が薄くなっていることがあり、非常に危険である。</li>
+  </ol>
+  <div class="memo">高圧ガス保安協会の事故事例（参考資料[4]）から、学生向けに1件を短く紹介すると効果的。</div>
+
+  <h4 id="s2-5-3">液体窒素の事故</h4>
+  <p>液体窒素は、それ自体は燃えないが、使い方を誤ると重大な事故につながる。</p>
+  <div class="box column">
+    <p class="box-title">事例1　液体窒素の中に酸素がたまって爆発（1991年、岐阜県）</p>
+    <p>ベンゼンを含むセラミックスの粉末を液体窒素で冷やしながら扱っていたところ、激しい爆発が起こり、従業員2名が死亡した。液体窒素（沸点 −196 ℃）は、酸素の沸点（−183 ℃）よりも低い。そのため、開放された容器では空気中の酸素が液体窒素の中に凝縮してたまっていく。濃縮した液体酸素とベンゼン（有機物）が反応して爆発したと考えられている。</p>
+  </div>
+  <div class="box column">
+    <p class="box-title">事例2　液体窒素による酸素欠乏（1992年、北海道）</p>
+    <p>冷凍機が故障して低温実験室の温度が上がったため、室温を0 ℃以下に保とうとして大量の液体窒素をまいたところ、気化した窒素で室内の酸素濃度が下がり、2名が死亡した。</p>
+    <p>酸素欠乏の危険とそのしくみは、<a href="#s3-4">第3章 3.4 酸素欠乏</a>で詳しく説明する。</p>
+  </div>
+  <div class="memo">2つの事例の出典がスライドにないため、一次資料（事故報告・報道）を特定して記載する。</div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>液体窒素は、指定された専用容器を使う。気化したガスの逃げ道をふさがない（ふたを固く閉めた容器に入れない）。見た目で安全を判断しない。</li>
+      <li>狭い部屋や換気の悪い部屋で、液体窒素を大量にまいたり捨てたりしない。</li>
+      <li>大量の高圧ガス・液化ガスがある部屋では、酸素モニターの場所と、警報が鳴ったときの行動（<a href="#s3-4">第3章 3.4</a>）を確認しておく。</li>
+    </ul>
+  </div>
+  
+  <!-- 2.6 -->
+  <h3 id="s2-6">2.6 爆発を防ぐ</h3>
+  <p>可燃性のガスや溶剤の蒸気は、空気（酸素）と混ざったときに、ある濃度の範囲でのみ爆発する。この範囲を<strong>爆発範囲</strong>（燃焼範囲）という。下限の濃度を<strong>爆発下限界</strong>（LEL）、上限を<strong>爆発上限界</strong>（UEL）とよぶ。</p>
+  <p>濃度が爆発下限界より低ければ「燃えるものが足りない」、爆発上限界より高ければ「酸素が足りない」ため、爆発は起こらない。ただし、濃度が高すぎる状態でも、空気が入ってきて薄まれば爆発範囲に入る。</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表2-4　主な物質の爆発範囲（空気中、vol%）</caption>
+      <thead><tr><th scope="col">物質</th><th scope="col">爆発下限界（%）</th><th scope="col">爆発上限界（%）</th></tr></thead>
+      <tbody>
+        <tr><td>水素</td><td>4.0</td><td>75</td></tr>
+        <tr><td>アセチレン</td><td>2.5</td><td>81</td></tr>
+        <tr><td>ジエチルエーテル</td><td>1.9</td><td>36</td></tr>
+        <tr><td>アセトン</td><td>2.5</td><td>12.8</td></tr>
+        <tr><td>エタノール</td><td>3.3</td><td>19</td></tr>
+        <tr><td>n-ヘキサン</td><td>1.1</td><td>7.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="memo">数値は仮置きの代表値。出典（便覧やSDS）によって値が異なるため、採用する出典を1つに決めて差し替える。</div>
+
+  <figure>
+    <div class="fig-placeholder">図2-2　可燃性ガス・酸素・不活性ガスの三角図（爆発範囲の図）<br>※自作図を作成予定</div>
+    <figcaption>図2-2　三角図で見る爆発範囲（作成予定）</figcaption>
+  </figure>
+  <div class="memo">スライドの三角図は個人ブログからの引用のため使わない。水素-酸素-窒素などで自作する。</div>
+
+  <h4 id="s2-6-1">爆発を防ぐ2つの原則</h4>
+  <ol>
+    <li><strong>濃度を爆発範囲に入れない。</strong>可燃性ガスと酸素を混ぜる操作や、有機溶剤をスプレーしたり吹き付けたりする操作は特に注意が必要である。混ぜた直後や吹き付けた直後のガスは、爆発範囲に入っている可能性がある。</li>
+    <li><strong>点火源と触れさせない。</strong>思わぬものが点火源になる。静電気、金属どうしがぶつかったときの火花、反応熱などである。化学繊維の服は静電気を起こしやすいので注意すること。</li>
+  </ol>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>可燃性ガスや溶剤については、空気と混ざったときの爆発範囲（燃焼範囲）をSDSで確認する。酸素を扱うときは、周りのものの燃焼を強める性質に注意する。</li>
+      <li>有機溶剤を扱う実験では、化学繊維ではなく綿などの燃えにくい服の上に白衣を着る。</li>
+      <li>可燃性の溶剤はドラフトチャンバーの中で扱い、蒸気を室内にためない。</li>
+    </ul>
+  </div>
+  <div class="memo">白衣の素材（綿／難燃）、ドラフトチャンバーの使い方は第5章と重複するので、ここは1行にとどめて第5章へリンクする形でもよい。</div>
+
+  <!-- まとめ -->
+  <h3 id="s2-sum">第2章のまとめ</h3>
+  <div class="scene-answer">
+    <p><strong>冒頭の問いに戻ろう。</strong>ねずみ色のボンベは、色だけでは中身が分からない。容器に書かれたガスの名前を読んで確かめる。流し始める前には、ボンベが固定されているか、圧力調整器がそのガスと容器に合ったものかも確かめる。</p>
+  </div>
+  <ol>
+    <li>燃焼には「可燃物・酸素供給源・点火源」の3つが必要である。どれか1つを断てば、燃焼を防ぐことができ、火を消すこともできる。</li>
+    <li>禁水性物質や酸化性物質のように、通常の消火方法が使えない物質がある。扱う物質の性質を、使う前に必ず確認する。使い残した禁水性物質は自分で処理しない。</li>
+    <li>「もしも」を常に想定すること。消火器具と避難経路を事前に確認し、異常に気づいたら周囲に知らせ、安全な場所から通報する。</li>
+  </ol>
+
+  <!-- 確認問題 -->
+  <h3 id="s2-quiz">確認問題</h3>
+  <ol class="quiz">
+    <li><span class="qtype">用語</span>引火点と発火点の違いは何か。
+      <details><summary>答えを見る</summary>引火点は、火を近づけたときに燃え出す最も低い温度。発火点は、火を近づけなくても加熱されただけで自ら燃え出す最も低い温度。</details>
+    </li>
+    <li><span class="qtype">場面の判断</span>実験室にねずみ色のガスボンベがある。中身は窒素だと判断してよいか。
+      <details><summary>答えを見る</summary>判断してはならない。窒素・アルゴン・ヘリウムなど多くのガスがねずみ色なので、容器に書かれたガスの名前を確認する。</details>
+    </li>
+    <li><span class="qtype">次の行動</span>実験の後片付け中に、使い残したナトリウムが容器に入っているのを見つけた。どうするべきか。
+      <details><summary>答えを見る</summary>自分で処理しない。担当者（指導教員など）に知らせる。ナトリウムは水と激しく反応して水素と熱を出すため、水で洗ったり流しに捨てたりしてはならない。</details>
+    </li>
+    <li><span class="qtype">用語</span>液体窒素で冷やしている開いた容器の中に、酸素がたまるのはなぜか。
+      <details><summary>答えを見る</summary>液体窒素の温度（−196 ℃）が酸素の沸点（−183 ℃）より低いため、空気中の酸素が凝縮して液体として容器の中にたまるから。</details>
+    </li>
+  </ol>
+  <div class="memo">確認問題は「用語」「場面の判断」「次の行動」の3タイプで作成（執筆要項6-9）。選択式にして正答率を集計できる形（Microsoft Forms等）にする案もある。</div>
+
+  <h4 id="s2-refs">参考資料</h4>
+  <ol class="refs">
+    <li>失敗知識データベース「大学の研究室でのモノシラン容器の爆発」<a href="https://www.shippai.org/fkd/cf/CC0000150.html">https://www.shippai.org/fkd/cf/CC0000150.html</a></li>
+    <li>消防法（e-Gov法令検索）<a href="https://laws.e-gov.go.jp/law/323AC0000000186">https://laws.e-gov.go.jp/law/323AC0000000186</a></li>
+    <li>高圧ガス保安法（e-Gov法令検索）<a href="https://laws.e-gov.go.jp/law/326AC0000000204">https://laws.e-gov.go.jp/law/326AC0000000204</a></li>
+    <li>高圧ガス保安協会「最近の高圧ガス事故」<a href="https://www.khk.or.jp/public_information/incident_investigation/hpg_incident/recent_hpg_incident.html">https://www.khk.or.jp/public_information/incident_investigation/hpg_incident/recent_hpg_incident.html</a></li>
+  </ol>
+  <div class="memo">各資料の正式なタイトルと閲覧日を確認して記載。[1]の発行元名、[2][3]のURLはリンク切れがないか確認。</div>
+
+  <a class="back-top" href="#top">▲ ページの先頭へ</a>
+</section>
+
+<!-- ===================== 第3章（外枠のみ） ===================== -->
+<section class="chapter" id="ch3" aria-labelledby="ch3-title">
+  <h2 id="ch3-title">第3章 健康へのリスク</h2>
+  <p class="byline">執筆：（調整中）</p>
+  <details class="diff">
+    <summary>スライド「有害性リスク」との差異（作業用・公開版では非表示）</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">箇所</th><th scope="col">スライド</th><th scope="col">本テキスト</th><th scope="col">理由</th></tr></thead>
+      <tbody>
+        <tr><td>章の冒頭</td><td>なし</td><td>器具洗浄の場面と問いを追加</td><td>章の型（執筆要項1章）</td></tr>
+        <tr><td>3.1 慢性中毒</td><td>「蓄積したことによって発現」。例に「メタノールによる視神経障害」</td><td>長期・繰り返しのばく露に着目。メタノールの例は外した</td><td>蓄積は必須条件ではないため。メタノールの視神経障害は主に急性中毒のため</td></tr>
+        <tr><td>3.1 表3-1</td><td>六価クロム：鼻中隔穿孔のみ</td><td>肺がんを追加</td><td>代表的な健康障害の追加</td></tr>
+        <tr><td>3.2 ばく露経路</td><td>「経気ばく露」「発経生路」「環気汚染」</td><td>「吸入ばく露」「発生経路」。図に「眼や皮膚に直接触れる」経路を追加</td><td>用語の統一と誤字。化学熱傷の説明とつなげるため</td></tr>
+        <tr><td>3.3 測定データ</td><td>個人ばく露の結果を管理濃度（3 ppm）と比較。PIDの値に換算方法の異なる値が混在</td><td>基準値との比較をやめ、「部屋の測定」と「胸元の測定」の違いで説明。PIDは波形1つと作業記録で示す予定</td><td>管理濃度は場所の評価用で、個人ばく露の評価には使えないため。換算方法をそろえるため</td></tr>
+        <tr><td>3.4 酸素欠乏</td><td>「18 %以下」「18 %＝安全限界」</td><td>法令上の定義「18 %未満」と、警報時の行動（退避・入らない・通報）を分けて記載</td><td>法令の定義の誤り。数値だけで入室を判断させないため</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <div class="scene">
+    <p class="scene-label">場面</p>
+    <p>実験が終わり、アセトンで器具を洗っている。この部屋の空気は定期的に測定されていて、結果はいつも「問題なし」だ。では、器具を洗っている自分は、化学物質の蒸気をほとんど吸い込んでいないと言えるだろうか。</p>
+  </div>
+
+  <p class="chapter-lead">化学物質による健康障害は、火災や爆発と違って目に見えにくい。においがしない、すぐには症状が出ない、何年もたってから病気として現れる、ということも多い。本章では、化学物質が体に入る道筋（ばく露経路）と、実際の研究室でどのようなときにばく露が起きているかを学び、健康障害を防ぐための考え方を身につける。</p>
+
+  <div class="goals">
+    <p>この章で学ぶこと</p>
+    <ul>
+      <li>中毒（急性・慢性）と化学熱傷の違い</li>
+      <li>吸入・経皮・経口の3つのばく露経路と、それを断つ考え方</li>
+      <li>研究室での実測データから分かる、ばく露が起きやすい作業</li>
+      <li>酸素欠乏のしくみと、その危険性</li>
+    </ul>
+  </div>
+
+  <!-- 3.1 -->
+  <h3 id="s3-1">3.1 中毒と化学熱傷</h3>
+  <p>化学物質による健康障害にはさまざまなものがあるが、ここでは<strong>中毒</strong>と<strong>化学熱傷</strong>を取り上げる。</p>
+  <ul>
+    <li><strong>中毒</strong>：化学物質を吸い込む、飲み込む、皮膚や眼・鼻・口の粘膜から吸収するなどして体内に入り、有害な作用を起こすこと。</li>
+    <li><strong>化学熱傷</strong>（薬傷、化学やけど）：化学物質に触れることで、皮膚などがやけどに似た損傷を受けること。主に酸やアルカリなど反応性の高い物質で起こり、眼に入った場合は失明のおそれもある。</li>
+  </ul>
+
+  <h4 id="s3-1-1">急性中毒と慢性中毒</h4>
+  <ul>
+    <li><strong>急性中毒</strong>：短い時間に高い濃度・多い量の有害物質が体内に入ることで現れる症状。有機溶剤による酩酊（よったような状態）や頭痛などがある。</li>
+    <li><strong>慢性中毒</strong>：比較的低い濃度の有害物質に、長い期間にわたって繰り返しばく露することで現れる症状。有機水銀による水俣病などがある。</li>
+  </ul>
+  <p>物質の種類によって、主に障害を受ける臓器（<strong>標的臓器</strong>）が異なる。</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表3-1　主な化学物質の標的臓器と健康障害</caption>
+      <thead><tr><th scope="col">化学物質</th><th scope="col">標的臓器</th><th scope="col">主な健康障害</th></tr></thead>
+      <tbody>
+        <tr><td>メタノール</td><td>眼（視神経）</td><td>視神経障害、失明</td></tr>
+        <tr><td>ベンゼン</td><td>骨髄・造血器</td><td>白血病</td></tr>
+        <tr><td>ジクロロメタン</td><td>神経系、肝臓</td><td>麻酔作用、胆管がん</td></tr>
+        <tr><td>クロロホルム</td><td>中枢神経系、肝臓、腎臓</td><td>麻酔作用、肝・腎機能障害</td></tr>
+        <tr><td>ホルムアルデヒド</td><td>呼吸器、神経系、眼</td><td>呼吸困難、肺水腫、めまい、結膜炎</td></tr>
+        <tr><td>n-ヘキサン</td><td>神経系（末梢神経・中枢神経）</td><td>多発性神経炎（末梢神経障害）</td></tr>
+        <tr><td>マンガン</td><td>中枢神経系、呼吸器</td><td>パーキンソン病に似た症状、マンガン肺炎</td></tr>
+        <tr><td>六価クロム</td><td>呼吸器、腎臓、肝臓</td><td>鼻中隔穿孔、肺がん</td></tr>
+        <tr><td>金属水銀</td><td>中枢神経系（脳）</td><td>精神神経障害</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="memo">表の内容はSDSなどで確認のうえ適宜修正。</div>
+
+  <div class="box caution">
+    <p class="box-title">注意</p>
+    <ul>
+      <li>化学物質が眼に入ったときは、すぐに流水で十分に（15分以上を目安に）洗い流し、医療機関を受診すること。</li>
+      <li>アルカリは組織の奥まで入り込みやすく、酸よりも重い障害になることがある。少量でも油断しないこと。</li>
+    </ul>
+  </div>
+  <div class="memo">物質などによって変わってくるので、どう書くかは要検討。</div>
+
+  <!-- 3.2 -->
+  <h3 id="s3-2">3.2 ばく露経路</h3>
+  <p>化学物質が体内に入る道筋を<strong>ばく露経路</strong>という。ばく露経路には次の3つがある。</p>
+  <ul>
+    <li><strong>吸入ばく露</strong>：蒸気、ミスト、粉じんを呼吸とともに吸い込む。実験室で最も多い経路である。</li>
+    <li><strong>経皮ばく露</strong>：皮膚に付いた化学物質が、皮膚から吸収される。多くの有機溶剤は皮膚から吸収されやすい。</li>
+    <li><strong>経口ばく露</strong>：汚れた手で飲食するなどして、口から入る。</li>
+  </ul>
+  <p>化学物質は、容器から蒸気や粉じんとして発散し、室内に拡散して、呼吸や皮膚を通じて体内に入る。体内では代謝・蓄積・排泄の過程を経て、場合によっては健康障害を引き起こす。また、はねた液滴が眼や皮膚に直接触れると、その場所に化学熱傷などの障害が起こる。<strong>この道筋のどこかを断てば、健康障害は防げる。</strong></p>
+
+  <figure>
+    <div class="fig-placeholder">図3-1　有害物質の発散から健康障害までの流れ（作成予定）<br>容器 → 発散 → 拡散 → 吸入・経皮・経口 → 代謝・蓄積・排泄 → 健康障害<br>容器 → 液滴が眼や皮膚に直接触れる → その場所の障害（化学熱傷など）</div>
+    <figcaption>図3-1　有害物質が健康障害を引き起こすまでの道筋（作成予定）</figcaption>
+  </figure>
+
+  <div class="box law">
+    <p class="box-title">法令のポイント　ばく露を減らす義務</p>
+    <ul>
+      <li>リスクアセスメント対象物：ばく露される程度を最小限にしなければならない（義務）。</li>
+      <li>濃度基準値が定められた物質：屋内作業場でのばく露を、濃度基準値以下にしなければならない（義務）。</li>
+      <li>それ以外の物質：ばく露される程度を最小限にするよう努めなければならない（努力義務）。</li>
+    </ul>
+  </div>
+  <div class="memo">根拠条文（労働安全衛生規則第577条の2など）を確認して記載。</div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>揮発しやすい物質は、ドラフトチャンバーの中で扱う。</li>
+      <li>有機溶剤を扱うときは、物質に合った保護手袋を着ける（<a href="#s5-2">第5章 5.2</a>）。</li>
+      <li>実験室では飲食をしない。実験が終わったら手を洗う。</li>
+    </ul>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="s3-3">3.3 実験室でのばく露の実態</h3>
+  <p>実験室で化学物質を扱う量は、工場に比べると少ない。そのため、「研究室ではばく露はほとんど起きていない」と考えられがちである。ここでは、ある大学の5つの研究室で行った測定の結果から、実際のばく露の様子を見ていく。</p>
+  <div class="memo">測定データ／事例はPPTスライドから作成？測定者など（まずは水口さん？）と相談のうえ書きぶりを決定する。</div>
+
+  <h4 id="s3-3-1">部屋の空気と、実験者の胸元の空気</h4>
+  <p>部屋の中の決められた場所で空気中の濃度を測るのが<strong>作業環境測定</strong>（場の測定）である。これに対し、実験者の胸元に小さな採取器（サンプラー）を付けて、本人が吸い込む可能性のある空気を測るのが<strong>個人ばく露測定</strong>である。</p>
+  <p>5つの研究室で、同じ日に両方の測定を行った。部屋の決められた場所で測ったクロロホルムの濃度は、0.15 ppm未満（検出できる下限より低い）であった。一方、実験者の胸元で採取した試料からは、5例すべてでクロロホルムが検出された（0.6〜1.9 ppm）。</p>
+  <p>部屋の空気に問題がなくても、実験者の口元では化学物質を吸い込んでいることがある。実験者がどんな空気を吸う可能性があるかを知るには、どこで、どんな作業をしていたかにも目を向ける必要がある。</p>
+
+  <h4 id="s3-3-2">どの作業で濃度が上がったか</h4>
+  <p>さらに、濃度の変化を連続して記録できる測定器（PID式のリアルタイムモニター）を実験者に付け、作業の記録と重ね合わせた（図3-2）。</p>
+  <figure>
+    <div class="fig-placeholder">図3-2　ある実験者の1日の測定値の変化と作業記録（測定担当者が作成予定）</div>
+    <figcaption>図3-2　どの作業で測定値が上がったか（作成予定）</figcaption>
+  </figure>
+  <div class="memo">PIDの値は換算方法（イソブチレン換算か物質ごとの換算か）をそろえる。図は1人分の波形を選び、作業の区切りを書き込む。図の下に「どの作業で測定値が上がっただろうか」と問いかけるなどとしてはどうか？</div>
+  <p>測定から分かったことは、次の3点にまとめられる。</p>
+  <ol>
+    <li><strong>ばく露は、実験の本来の作業より、器具の洗浄・溶媒の補充・廃液の移し替えなどの作業で起きやすい。</strong>片付けの時間も、ばく露の時間である。</li>
+    <li><strong>エバポレーターからフラスコを外した直後は要注意。</strong>フラスコの中に残った溶媒の蒸気が一気に出てくる。</li>
+    <li><strong>使用量が少ないことは、ばく露しないことを意味しない。</strong>少量でも、扱い方によっては高い濃度の蒸気を吸い込む。</li>
+  </ol>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>エバポレーターからフラスコを外したら、すぐに栓やふたをする。</li>
+      <li>器具の洗浄や溶媒の補充、廃液の移し替えも、ドラフトチャンバーの中で行う。</li>
+      <li>一斗缶などの大きな容器は、顔を近づけずに開ける。</li>
+    </ul>
+  </div>
+
+  <!-- 3.4 -->
+  <h3 id="s3-4">3.4 酸素欠乏</h3>
+  <p>空気中の酸素濃度は通常約21 %である。酸素欠乏症等防止規則（酸欠則）では、空気中の酸素濃度が<strong>18 %未満</strong>の状態を<strong>酸素欠乏</strong>と定めている。酸素欠乏の空気を吸うと、めまいや意識を失うなどの症状が現れ、死に至ることもある（酸素欠乏症）。</p>
+  <p>酸素欠乏が怖いのは、酸素の少ない空気を吸うと、肺の中で血液中の酸素が逆に奪われてしまうことである。酸素濃度が非常に低い空気では、1〜2回呼吸しただけで意識を失うこともある。窒素などの不活性ガスには色もにおいもないため、異常に気づいたときには手遅れになりやすい。</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表3-2　酸素濃度と人体への影響</caption>
+      <thead><tr><th scope="col">酸素濃度</th><th scope="col">影響</th></tr></thead>
+      <tbody>
+        <tr><td>21 %</td><td>通常の空気</td></tr>
+        <tr><td>18 %</td><td>これを下回ると、法令上の「酸素欠乏」（18 %未満）</td></tr>
+        <tr><td>16 %</td><td>頭痛、吐き気</td></tr>
+        <tr><td>12 %</td><td>めまい、筋力の低下</td></tr>
+        <tr><td>8 %</td><td>失神して倒れ、7〜8分以内に死亡</td></tr>
+        <tr><td>6 %</td><td>瞬時に倒れ、呼吸が止まり、死亡</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>表3-2の数値は一般的な目安であり、測定値を見て部屋に入ってよいかを自分で判断するためのものではない。</p>
+  <div class="memo">表は一般的に用いられる目安。出典（中央労働災害防止協会の資料など）を明記する。</div>
+
+  <p>実験室では、液体窒素や高圧ガスが酸素欠乏の主な原因になる。液体窒素は気化すると体積が約700倍になるため、換気の悪い部屋で大量にこぼしたりまいたりすると、短い時間で酸素濃度が下がる。実際に死亡事故も起きている（<a href="#s2-5-3">第2章 2.5</a>）。</p>
+
+  <div class="box caution">
+    <p class="box-title">注意</p>
+    <ul>
+      <li>酸素モニターの警報が鳴ったら、室内にいる人はすぐに退避する。室外にいる人は入らない。</li>
+      <li>中に人が倒れていても、救助のために入らない。救助に入った人が続けて倒れる二次災害が多い。安全な場所から119番と学内の緊急連絡先へ知らせる。</li>
+    </ul>
+  </div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>大量の液化ガスや高圧ガスがある部屋では、酸素モニターの場所と、警報が鳴ったときの行動を確認しておく。</li>
+      <li>液体窒素は換気のよい場所で扱い、狭い部屋で大量に気化させない。</li>
+    </ul>
+  </div>
+
+  <!-- まとめ -->
+  <h3 id="s3-sum">第3章のまとめ</h3>
+  <div class="scene-answer">
+    <p><strong>冒頭の問いに戻ろう。</strong>部屋の空気の測定結果に問題がなくても、器具を洗っている自分の口元では、化学物質を吸い込んでいることがある。洗浄や溶媒の補充もドラフトチャンバーの中で行い、蒸気を吸い込まない扱い方を選ぶ。</p>
+  </div>
+  <ol>
+    <li>化学物質による健康障害を防ぐには、ばく露を避けることが最も重要である。</li>
+    <li>吸入・経皮・経口の3つのばく露経路を理解し、そのどこかを断つ。</li>
+    <li>研究室でも、洗浄や移液などの作業でばく露は起きている。物質の有害性と性状を正しく理解すれば、対策できる。</li>
+  </ol>
+
+  <!-- 確認問題 -->
+  <h3 id="s3-quiz">確認問題</h3>
+  <ol class="quiz">
+    <li><span class="qtype">用語</span>化学物質が体内に入る3つのばく露経路は何か。
+      <details><summary>答えを見る</summary>吸入ばく露、経皮ばく露、経口ばく露。</details>
+    </li>
+    <li><span class="qtype">場面の判断</span>部屋の作業環境測定の結果は「問題なし」だった。この部屋で実験をする人は、化学物質を吸い込んでいないと言えるか。
+      <details><summary>答えを見る</summary>言えない。作業環境測定は部屋の決められた場所の空気を測るもので、実験者の口元の空気とは違うことがある。洗浄や移し替えなどの作業中に、実験者の口元だけ濃度が高くなることがある。</details>
+    </li>
+    <li><span class="qtype">次の行動</span>実験室の前を通りかかると、酸素モニターの警報が鳴っていて、中で人が倒れているのが見えた。どうするべきか。
+      <details><summary>答えを見る</summary>部屋に入らない。救助のために入ると、自分も倒れるおそれがある。大きな声で周囲に知らせ、安全な場所から119番と学内の緊急連絡先へ通報する。</details>
+    </li>
+  </ol>
+
+  <h4 id="s3-refs">参考資料</h4>
+  <ol class="refs">
+    <li>厚生労働省 職場のあんぜんサイト（化学物質のリスクアセスメント、濃度基準値）</li>
+    <li>酸素欠乏症等防止規則（e-Gov法令検索）</li>
+    <li>中央労働災害防止協会の酸素欠乏症に関する資料</li>
+  </ol>
+  <div class="memo">各資料の正式なタイトル、URL、閲覧日を記載する。</div>
+
+  <a class="back-top" href="#top">▲ ページの先頭へ</a>
+</section>
+
+<!-- ===================== 第4章（外枠のみ） ===================== -->
+<section class="chapter" id="ch4" aria-labelledby="ch4-title">
+  <h2 id="ch4-title">第4章 環境へのリスク</h2>
+  <p class="byline">執筆：（調整中）</p>
+  <details class="diff">
+    <summary>スライド「環境リスク」との差異（作業用・公開版では非表示）</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">箇所</th><th scope="col">スライド</th><th scope="col">本テキスト</th><th scope="col">理由</th></tr></thead>
+      <tbody>
+        <tr><td>章の冒頭</td><td>なし</td><td>すすぎ液の場面と問いを追加</td><td>章の型（執筆要項1章）</td></tr>
+        <tr><td>4.1 四大公害病</td><td>新潟水俣病の原因物質が空欄。四日市ぜんそくの症状に「肝障害」</td><td>メチル水銀を記入。「肝障害」を削除</td><td>記入漏れと誤り</td></tr>
+        <tr><td>4.1 環境基本法</td><td>「1993年（平成11年）公布、1994年（平成12年）施行」</td><td>1993年（平成5年）公布・施行</td><td>年の誤り</td></tr>
+        <tr><td>4.1 法令一覧</td><td>「土壌汚染防止法」</td><td>「土壌汚染対策法」</td><td>法令名の誤り</td></tr>
+        <tr><td>4.2 下水処理場</td><td>「有害物質は除去されない」</td><td>「実験で使う物質を十分に除去できるとは限らない」</td><td>言い過ぎを避けるため</td></tr>
+        <tr><td>4.3 大気の環境基準</td><td>光化学オキシダント「1時間値0.06 ppm以下」を含む表</td><td>表を削除し、環境省の最新の表へ案内</td><td>2026年1月30日告示で基準が改定されたため。改定に追従するため</td></tr>
+        <tr><td>4.4 豊島事件</td><td>「香川県庄戸郡」「1965年頃」。出典は青森県の資料</td><td>「小豆郡」。年や数値は確認中</td><td>地名の誤り。出典を香川県・環境省の資料に差し替えるため</td></tr>
+        <tr><td>4.4 産業廃棄物</td><td>20種類の詳細表（業種限定を含む）</td><td>分類の表に要約</td><td>初めて学ぶ人には情報が多すぎるため</td></tr>
+        <tr><td>4.4 排出事業者責任</td><td>「委託事業者の違反であっても排出事業者が責を負う」</td><td>委託後も続く責任と、措置命令などの対象になる場合を書き分け</td><td>法的な要件を正確に書くため</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <div class="scene">
+    <p class="scene-label">場面</p>
+    <p>実験に使ったビーカーを洗いたい。中には、反応に使った溶液が少しだけ残っている。最初のすすぎ液は、そのまま流しに流してよいだろうか。</p>
+  </div>
+
+  <p class="chapter-lead">実験室から出た化学物質は、排水や排気、廃棄物となって研究室の外へ出ていく。その先で適切に処理されなければ、大気・水・土壌を汚し、遠く離れた人々の健康や暮らしを損なう。日本はかつて、化学物質による深刻な公害を経験した。本章では、その歴史と、環境を守るための法令、そして実験室から出す排水・廃棄物の扱い方を学ぶ。</p>
+
+  <div class="goals">
+    <p>この章で学ぶこと</p>
+    <ul>
+      <li>四大公害病と、環境基本法が定める「典型七公害」</li>
+      <li>環境基準・排水基準・下水排除基準の違い</li>
+      <li>大気汚染・悪臭・土壌汚染に関わる法令の考え方</li>
+      <li>廃棄物処理法の分類と「排出事業者責任」</li>
+    </ul>
+  </div>
+
+  <!-- 4.1 -->
+  <h3 id="s4-1">4.1 公害の歴史と環境基本法</h3>
+  <p>日本では、1950年代から1960年代の高度経済成長期に、工場から排出された化学物質による深刻な健康被害が各地で起きた。特に被害の大きかった4つは<strong>四大公害病</strong>とよばれる。</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表4-1　四大公害病</caption>
+      <thead><tr><th scope="col">名称</th><th scope="col">地域</th><th scope="col">原因物質</th><th scope="col">主な症状</th></tr></thead>
+      <tbody>
+        <tr><td>水俣病</td><td>熊本県・鹿児島県（八代海沿岸）</td><td>メチル水銀</td><td>手足のしびれ、運動失調、視野の狭まり</td></tr>
+        <tr><td>新潟水俣病</td><td>新潟県（阿賀野川流域）</td><td>メチル水銀</td><td>水俣病と同様</td></tr>
+        <tr><td>イタイイタイ病</td><td>富山県（神通川流域）</td><td>カドミウム</td><td>腎臓の障害、骨がもろくなる、激しい痛み</td></tr>
+        <tr><td>四日市ぜんそく</td><td>三重県四日市市</td><td>硫黄酸化物</td><td>ぜんそく、気管支炎</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="memo">発生・公式確認の年を入れる場合は、環境省などの資料で確認する。</div>
+
+  <p>これらの公害の背景には、化学物質の有害性についての理解が今よりずっと乏しかったことと、急速な経済成長に伴う生産の拡大があった。こうした被害を二度と起こさないため、1967年（昭和42年）に公害対策基本法が制定された。その後、地球環境問題などにも対応するため、1993年（平成5年）に<strong>環境基本法</strong>が制定され、公害対策基本法は廃止された。</p>
+
+  <div class="box law">
+    <p class="box-title">法令のポイント　公害とは（環境基本法第2条第3項）</p>
+    <p>事業活動などの人の活動に伴って、相当範囲にわたって生じる大気の汚染、水質の汚濁、土壌の汚染、騒音、振動、地盤の沈下、悪臭によって、人の健康や生活環境に被害が生じることをいう。この7つを<strong>典型七公害</strong>という。</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表4-2　環境基本法と主な環境関係法令</caption>
+      <thead><tr><th scope="col">法令</th><th scope="col">公布</th><th scope="col">施行</th><th scope="col">備考</th></tr></thead>
+      <tbody>
+        <tr><td>環境基本法</td><td>1993年</td><td>1993年</td><td>公害対策基本法（1967年）に代わって制定</td></tr>
+        <tr><td>水質汚濁防止法</td><td>1970年</td><td>1971年</td><td></td></tr>
+        <tr><td>下水道法</td><td>1958年</td><td>1959年</td><td>前身は1900年制定の旧下水道法</td></tr>
+        <tr><td>大気汚染防止法</td><td>1968年</td><td>1968年</td><td></td></tr>
+        <tr><td>悪臭防止法</td><td>1971年</td><td>1972年</td><td></td></tr>
+        <tr><td>土壌汚染対策法</td><td>2002年</td><td>2003年</td><td></td></tr>
+        <tr><td>廃棄物の処理及び清掃に関する法律（廃棄物処理法）</td><td>1970年</td><td>1971年</td><td>前身は1954年制定の清掃法</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="memo">年はスライドの和暦を西暦に直したもの。騒音規制法・振動規制法は本テキストでは扱わないため表から外したがどうか？</div>
+
+  <!-- 4.2 -->
+  <h3 id="s4-2">4.2 水質汚濁と排水のルール</h3>
+  <p>工場や事業場の排水の行き先は、大きく2つに分かれる。1つは、自ら排水処理施設で処理してから川や海などの<strong>公共用水域</strong>に直接流す場合。もう1つは、<strong>下水道</strong>に流して下水処理場で処理する場合である。多くの大学は、一般の家庭と同じく下水道に排水を流している。</p>
+  <p>ここで重要なのは、<strong>下水処理場は家庭などから出る一般的な汚水の処理を想定しており、実験で使う物質を十分に取り除けるとは限らない</strong>ということである。実験室の流しに流した物質は、十分に処理されないまま川や海へ出ていくおそれがある。</p>
+
+  <figure>
+    <div class="fig-placeholder">図4-1　排水の流れ（作成予定）<br>工場など → 排水処理施設 → 公共用水域　／　大学・家庭 → 下水道 → 下水処理場 → 公共用水域</div>
+    <figcaption>図4-1　事業場からの排水の2つの流れ（作成予定）</figcaption>
+  </figure>
+
+  <p>水質に関する基準には、目的の異なる3種類がある。数値や項目は似ていても、何のための基準かが違うことに注意したい。</p>
+  <div class="table-wrap">
+    <table>
+      <caption>表4-3　水質に関する3つの基準</caption>
+      <thead><tr><th scope="col">基準</th><th scope="col">根拠となる法令</th><th scope="col">何を定めているか</th></tr></thead>
+      <tbody>
+        <tr><td>環境基準</td><td>環境基本法第16条</td><td>人の健康を守り、生活環境を保全するうえで維持されることが望ましい水準。行政が目指す目標であり、個々の事業場への規制ではない</td></tr>
+        <tr><td>排水基準</td><td>水質汚濁防止法</td><td>工場・事業場から公共用水域に流してよい水質の上限。有害物質ごとに許容される限度が定められている</td></tr>
+        <tr><td>下水排除基準</td><td>下水道法、各自治体の条例</td><td>下水道に流してよい水質の上限。下水処理場が受け入れられる水準として定められている</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>実験廃液を流しに流さない。決められた区分ごとに回収する。</li>
+      <li>器具を洗い始める前に、すすぎ液を何回目まで、どの区分で回収するかを学内のルールで確認する。</li>
+    </ul>
+  </div>
+  <div class="memo">すすぎ液の回収ルールは大学ごとに違うため、どのように記載するか？筑波大学のルール／東大のルールを明記するか？（令和〇年現在の記載や大学サイドへの確認などは必須）</div>
+
+  <!-- 4.3 -->
+  <h3 id="s4-3">4.3 大気汚染・悪臭・土壌汚染</h3>
+
+  <h4 id="s4-3-1">大気汚染</h4>
+  <p><strong>大気汚染防止法</strong>は、工場・事業場から出るばい煙、揮発性有機化合物（VOC）、粉じん、水銀などの排出を規制し、国民の健康を守ることを目的としている。また、健康への影響が認められる物質を中心に、大気の環境基準が定められている。基準は見直されることがあるため、最新の値は環境省のページ（参考資料[2]）で確認してほしい。</p>
+  <p>ここで注意したいのは、<strong>屋外の環境を評価する基準と、実験者が吸う空気を評価する値とは、目的が違う</strong>ということである。大気の環境基準は、地域の人々の健康や生活環境を守るための目標であり、実験室で働く人のばく露を評価するものではない（実験者のばく露については<a href="#s3-3">第3章 3.3</a>）。</p>
+  <div class="memo">光化学オキシダントの環境基準は2026年1月30日告示で改定された（オゾンとして8時間値0.07 ppm以下、かつ日最高8時間値の1年平均値0.04 ppm以下）。数値表を載せる場合は改定後の値にする。</div>
+
+  <h4 id="s4-3-2">悪臭</h4>
+  <p><strong>悪臭防止法</strong>は、事業活動に伴って発生する悪臭を規制し、生活環境を守ることを目的としている。規制の基準は自治体ごとに定められており、基準を守らず周辺の生活環境が損なわれていると認められる場合は、改善の勧告や命令が出されることがある。大学では、ドラフトチャンバーの排気が屋外に出ていくため、においの強い物質を扱うときは周辺への影響にも配慮が必要である。基準を満たしていても、近隣からの苦情によって対応が必要になることもある。</p>
+
+  <h4 id="s4-3-3">土壌汚染</h4>
+  <p><strong>土壌汚染対策法</strong>は、土壌の有害物質による汚染の状況を把握し、それによる健康被害を防ぐことを目的としている。他の環境法令が汚染の「予防」に重点を置いているのに対し、この法律は<strong>すでに起きてしまった汚染の把握と被害の防止</strong>に重点を置いている点が特徴である。</p>
+  <p>土壌汚染が明らかになると、地下水の定期的な測定、汚染土壌の除去、汚染が広がるのを防ぐ構造物の設置、汚染物質を溶け出しにくくする処理（不溶化）、盛土・舗装・立入禁止などの対策が必要になる。これらには一般に多額の費用がかかる。大学でも、廃液の漏えいなどがあれば、土壌汚染を引き起こすおそれがある。</p>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>廃液のタンクは、ふたを閉め、倒れたり漏れたりしない場所に置く。</li>
+      <li>においの強い物質を扱うときは、扱う量と時間をできるだけ減らす。</li>
+    </ul>
+  </div>
+
+  <!-- 4.4 -->
+  <h3 id="s4-4">4.4 廃棄物と排出事業者責任</h3>
+
+  <div class="box column">
+    <p class="box-title">事例　豊島（てしま）の産業廃棄物不法投棄事件</p>
+    <p>香川県小豆郡土庄町の豊島で、長年にわたり有害な産業廃棄物が大量に不法投棄された、日本最大級の産業廃棄物事件である。野焼きによると考えられる住民の健康被害も訴えられた。住民による公害調停は2000年に成立し、その後、廃棄物の撤去と処理が長い年月と多額の費用をかけて行われた。</p>
+  </div>
+  <div class="memo">投棄の時期、処理量、事業費を入れるかどうか？入れるのであれば香川県や環境省の資料で確認のうえリンクを張るなどの対応が必要かも。</div>
+
+  <p><strong>廃棄物処理法</strong>は、廃棄物の排出を抑え、適正に分別・保管・収集・運搬・再生・処分することで、生活環境の保全と公衆衛生の向上を図ることを目的としている。この法律でいう廃棄物は、ごみ、燃え殻、汚泥、廃油、廃酸、廃アルカリなどの不要物のうち、<strong>固形状または液状のもの</strong>であり、気体は含まれない。</p>
+
+  <h4 id="s4-4-1">廃棄物の分類</h4>
+  <div class="table-wrap">
+    <table>
+      <caption>表4-4　廃棄物処理法による廃棄物の分類</caption>
+      <thead><tr><th scope="col">分類</th><th scope="col">内容</th></tr></thead>
+      <tbody>
+        <tr><td>産業廃棄物</td><td>事業活動に伴って生じた廃棄物のうち、法令で定める20種類（燃え殻、汚泥、廃油、廃酸、廃アルカリ、廃プラスチック類、ガラスくずなど）</td></tr>
+        <tr><td>特別管理産業廃棄物</td><td>産業廃棄物のうち、爆発性・毒性・感染性など特に有害なもの（引火性の廃油、強い酸性の廃酸、強いアルカリ性の廃アルカリ、感染性産業廃棄物、PCBや廃石綿などの特定有害産業廃棄物）</td></tr>
+        <tr><td>一般廃棄物</td><td>産業廃棄物以外の廃棄物。事業活動に伴うもの（事業系一般廃棄物）と、家庭から出るもの（家庭系一般廃棄物）がある</td></tr>
+        <tr><td>特別管理一般廃棄物</td><td>一般廃棄物のうち、特に有害なもの</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>実験室から出る廃液の多くは、廃油・廃酸・廃アルカリなどの産業廃棄物にあたり、性状によっては特別管理産業廃棄物になる。なお、放射性物質とそれに汚染されたものは、廃棄物処理法の対象外であり、別の法令で管理される。</p>
+  <div class="memo">産業廃棄物20種類の全種類を示す場合は、環境省の資料へのリンクで対応する案。</div>
+
+  <h4 id="s4-4-2">排出事業者責任</h4>
+  <div class="box law">
+    <p class="box-title">法令のポイント　事業者の責務（廃棄物処理法第3条）</p>
+    <p>事業者は、その事業活動に伴って生じた廃棄物を、自らの責任において適正に処理しなければならない。</p>
+  </div>
+  <p>この考え方を<strong>排出事業者責任</strong>という。処理を専門の業者に委託しても、排出事業者の責任はなくならない。排出事業者は、委託先が必要な許可をもっているかを確認し、契約を結び、産業廃棄物管理票（マニフェスト）で処理が最後まで行われたことを確認する必要がある。こうした委託の基準を守らなかった場合などには、委託先が不法投棄をしたときに、排出事業者も原状回復などの措置命令の対象となることがある。</p>
+  <p>大学の場合、排出事業者は大学である。しかし、廃液の中身を最もよく知っているのは、それを出した研究室の実験者である。委託先が受け入れられない物を混ぜたり、中身を正しく書かなかったりすれば、運搬や処理の途中での事故につながる。<strong>廃液の中身を正確に書くことが、次に運ぶ人・処理する人を守る。</strong></p>
+  <div class="memo">措置命令の要件は環境省の資料（排出事業者等に対する措置命令）で確認し、表現を調整する。</div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>廃液は学内で決められた区分に従って分別し、混ぜてはいけない物を混ぜない。</li>
+      <li>廃液の容器には、中身の物質名とおおよその量を正しく書く。中身の分からない廃液を作らない。</li>
+    </ul>
+  </div>
+
+  <!-- まとめ -->
+  <h3 id="s4-sum">第4章のまとめ</h3>
+  <div class="scene-answer">
+    <p><strong>冒頭の問いに戻ろう。</strong>最初のすすぎ液には、反応に使った物質が多く含まれている。下水処理場で十分に取り除けるとは限らないため、流しに流さず、学内のルールで決められた区分で回収する。洗い始める前に、何回目まで回収するかを確かめておく。</p>
+  </div>
+  <ol>
+    <li>環境基本法は、大気汚染・水質汚濁・土壌汚染・騒音・振動・地盤沈下・悪臭の「典型七公害」を定めている。</li>
+    <li>環境基準・排水基準・下水排除基準は、数値が似ていても目的が異なる。下水処理場で実験に使う物質を十分に取り除けるとは限らないため、実験廃液を流しに流してはならない。</li>
+    <li>廃棄物は、処理を委託しても排出事業者が責任を負う。廃液を出す実験者一人ひとりの正しい分別と表示が、適正な処理を支えている。</li>
+  </ol>
+
+  <!-- 確認問題 -->
+  <h3 id="s4-quiz">確認問題</h3>
+  <ol class="quiz">
+    <li><span class="qtype">用語</span>環境基本法が定める「典型七公害」とは何か。
+      <details><summary>答えを見る</summary>大気汚染、水質汚濁、土壌汚染、騒音、振動、地盤沈下、悪臭の7つ。</details>
+    </li>
+    <li><span class="qtype">場面の判断</span>下水排除基準の表を見て、「この廃液の濃度は基準より低いから流せる」と考えた学生がいる。流す前に何を確かめるべきか。
+      <details><summary>答えを見る</summary>学内のルールで、その廃液を流しに流してよいかを確かめる。下水排除基準は下水処理場が受け入れられる水準であり、実験廃液を流してよいことを示すものではない。多くの大学では、実験廃液は区分ごとに回収することになっている。</details>
+    </li>
+    <li><span class="qtype">次の行動</span>廃液のタンクに廃液を入れる。容器のラベルには何を書くべきか。
+      <details><summary>答えを見る</summary>中身の物質名とおおよその量を正しく書く。中身が正確に分かることが、運搬や処理をする人の安全を守る。</details>
+    </li>
+  </ol>
+
+  <h4 id="s4-refs">参考資料</h4>
+  <ol class="refs">
+    <li>環境省「環境基準」<a href="https://www.env.go.jp/kijun/">https://www.env.go.jp/kijun/</a></li>
+    <li>環境省「大気汚染に係る環境基準」<a href="https://www.env.go.jp/kijun/taiki.html">https://www.env.go.jp/kijun/taiki.html</a></li>
+    <li>環境省「一般排水基準」<a href="https://www.env.go.jp/water/impure/haisui.html">https://www.env.go.jp/water/impure/haisui.html</a></li>
+    <li>東京都下水道局「下水排除基準」<a href="https://www.gesui.metro.tokyo.lg.jp/contractor/d4/information/3kijyun/">https://www.gesui.metro.tokyo.lg.jp/contractor/d4/information/3kijyun/</a></li>
+  </ol>
+  <div class="memo">下水排除基準は自治体ごとに違うため、大学の所在地の基準に差し替える。閲覧日を付ける。</div>
+
+  <a class="back-top" href="#top">▲ ページの先頭へ</a>
+</section>
+
+<!-- ===================== 第5章（外枠のみ） ===================== -->
+<section class="chapter" id="ch5" aria-labelledby="ch5-title">
+  <h2 id="ch5-title">第5章 リスク管理</h2>
+  <p class="byline">執筆：（調整中）</p>
+  <details class="diff">
+    <summary>スライド「リスク管理」との差異（作業用・公開版では非表示）</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">箇所</th><th scope="col">スライド</th><th scope="col">本テキスト</th><th scope="col">理由</th></tr></thead>
+      <tbody>
+        <tr><td>章の冒頭</td><td>なし</td><td>初めて使う試薬の場面と問いを追加。リスク低減措置の優先順位を追加</td><td>章の型（執筆要項1章）。保護具の位置づけを示すため</td></tr>
+        <tr><td>5.1 見出し</td><td>「健康リスクとは」のまま。「局所的に補足」</td><td>「局所排気装置とドラフトチャンバー」。「捕捉」</td><td>見出しの誤り。誤字</td></tr>
+        <tr><td>5.1 制御風速</td><td>有機溶剤0.4、特化物ガス0.5、粉体1.0 m/s の表</td><td>表は「発展」に移し、対象物質・フード型式・測定位置で値が変わることを明記。本文は使い方を中心に</td><td>全物質共通の値に見えるため。特化則には抑制濃度で性能を定める物質もあるため</td></tr>
+        <tr><td>5.1 図</td><td>生成AIで作成した図</td><td>学内のドラフトチャンバーの写真に差し替え予定</td><td>実物と異なる可能性があるため</td></tr>
+        <tr><td>5.2 保護具</td><td>特定の絵表示があれば手袋・保護衣を着用。「浸透性」</td><td>共通の装備と、作業に応じて選ぶ保護具を区別。「透過」と「浸透」を区別</td><td>絵表示がなければ不要と読まれないため。用語の誤り</td></tr>
+        <tr><td>5.3 小分け</td><td>同じ試薬の瓶に分ける。名称とGHSラベルを表示</td><td>法令の対象と適用場面を明記。次に手に取る人が中身と危険性を確かめられる表示に</td><td>古いラベルを残せば足りると誤解されないため</td></tr>
+        <tr><td>5.4 リスクアセスメント</td><td>根拠は安衛法第28条の2（努力義務）のみ。実験ごとに行う必要性</td><td>第57条の3（対象物は義務）を追加。事業者の義務と、読者が毎回確かめることを区別</td><td>法令の記載漏れ。初学者に判断を委ねると誤読されないため</td></tr>
+        <tr><td>5.4 ツール</td><td>特定の民間ツールを紹介</td><td>一般的な説明にとどめた</td><td>特定製品の宣伝に見えないため（執筆要項5章）</td></tr>
+        <tr><td>5.5 事故の防止</td><td>「防げる事故＝ヒューマンエラー」。シラン事故の実験者に関する噂</td><td>仕組みで防ぐ視点を追加。噂は削除。シラン事故は設備の問題として記載</td><td>個人の責任に帰さないため（執筆要項6章）。未確認情報のため</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <div class="scene">
+    <p class="scene-label">場面</p>
+    <p>明日、初めて使う試薬で実験をする。ドラフトチャンバー、手袋、白衣、保護めがね。どれを、どう使えばよいだろうか。そもそも、何から確かめればよいだろうか。</p>
+  </div>
+
+  <p class="chapter-lead">第2章から第4章では、化学物質がもつさまざまなハザードを見てきた。本章では、それらのリスクを実際に小さくするための方法を学ぶ。ドラフトチャンバーや保護具といった「道具」の正しい使い方、ラベルやSDSによる「情報」の読み方、そしてリスクを見積もって対策を決める「リスクアセスメント」の手順である。</p>
+
+  <div class="goals">
+    <p>この章で学ぶこと</p>
+    <ul>
+      <li>リスク低減措置の優先順位と、保護具が「最後の手段」である理由</li>
+      <li>ドラフトチャンバーと保護具の正しい使い方</li>
+      <li>GHSのラベルとSDSから必要な情報を読み取る方法</li>
+      <li>リスクアセスメントの手順と、事故を仕組みで防ぐ考え方</li>
+    </ul>
+  </div>
+
+  <div class="box column">
+    <p class="box-title">リスク低減措置の優先順位</p>
+    <p>リスクを下げる方法には優先順位がある。国の指針では、次の順に検討することとされている。</p>
+    <ol>
+      <li>危険性・有害性の低い物質への代替、または使用をやめる</li>
+      <li>工学的対策（局所排気装置の設置、装置の密閉化など）</li>
+      <li>管理的対策（作業手順の改善、立入禁止、教育など）</li>
+      <li>保護具の使用</li>
+    </ol>
+    <p>保護具は、着け忘れや選び間違いがあれば効果がないため、最後の手段と位置づけられている。ただし、上位の対策をとったうえでも残るリスクに対しては、保護具が欠かせない。</p>
+  </div>
+  <div class="memo">優先順位は「化学物質等による危険性又は有害性等の調査等に関する指針」の記述と照合する。</div>
+
+  <!-- 5.1 -->
+  <h3 id="s5-1">5.1 局所排気装置とドラフトチャンバー</h3>
+  <p><strong>局所排気装置</strong>は、有害物質が作業場全体に拡散する前に、発生源の近くで、できるだけ濃度の高い状態のまま空気ごと吸い込んで捕捉し、清浄にしてから屋外に排出する装置である。発生源を囲う形の<strong>囲い式フード</strong>と、発生源の外側から吸い込む<strong>外付け式フード</strong>（上方吸引・側方吸引・下方吸引）に大きく分けられる。実験室のドラフトチャンバーは、囲い式フードにあたる。</p>
+
+  <figure>
+    <div class="fig-placeholder">図5-1　ドラフトチャンバーと卓上フード（写真を撮影予定）</div>
+    <figcaption>図5-1　実験室の局所排気装置の例（撮影予定）</figcaption>
+  </figure>
+  <div class="memo">スライドの生成AI画像は使わず、学内のドラフトチャンバーを撮影した写真に差し替える。</div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>使い始める前に、ドラフトチャンバーの運転表示や警報を確かめる。</li>
+      <li>前面の窓（サッシ）は、指定された高さで使う。使わないときは閉める。</li>
+      <li>中に物を詰め込みすぎない。空気の流れが乱れ、蒸気が外に漏れやすくなる。</li>
+      <li>吸い込みが弱い、警報が鳴るなどの異常があるときは、作業を始めずに担当者に知らせる。</li>
+      <li>使い終わったら、中を清掃する。</li>
+    </ul>
+  </div>
+
+  <details class="advanced" id="s5-1-1">
+    <summary>発展：制御風速と定期自主検査</summary>
+    <p>局所排気装置が有害物質を確実に捕捉するために必要な風速を<strong>制御風速</strong>という。有機溶剤中毒予防規則（有機則）では、フードの型式ごとに次の値が定められている。</p>
+    <div class="table-wrap">
+      <table>
+        <caption>表5-1　有機溶剤の局所排気装置の制御風速（有機則）</caption>
+        <thead><tr><th scope="col">フードの型式</th><th scope="col">制御風速</th></tr></thead>
+        <tbody>
+          <tr><td>囲い式フード</td><td>0.4 m/s</td></tr>
+          <tr><td>外付け式フード（側方吸引・下方吸引）</td><td>0.5 m/s</td></tr>
+          <tr><td>外付け式フード（上方吸引）</td><td>1.0 m/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>制御風速を測る位置は、フードの型式によって異なる。また、特定化学物質障害予防規則（特化則）では、物質によって制御風速ではなく、フードの外側の濃度（抑制濃度）で性能を定めているものもあり、すべての物質に共通の値があるわけではない。局所排気装置は、1年以内ごとに1回、定期自主検査を行う必要がある。</p>
+  </details>
+  <div class="memo">制御風速の値・測定位置、特化則の性能要件は、厚生労働省の資料（参考資料[1]）と条文で確認する。</div>
+
+  <!-- 5.2 -->
+  <h3 id="s5-2">5.2 保護具</h3>
+  <p>個人用保護具（PPE：personal protective equipment）には、主に次のものがある。</p>
+  <ul>
+    <li><strong>呼吸用保護具</strong>：防じんマスクや防毒マスクなど、吸入ばく露を防ぐもの。防毒マスクの吸収缶には使用できる時間に限りがあり、物質ごとに適した種類を選ぶ必要がある。<strong>酸素欠乏の場所では、防じんマスクや防毒マスクは役に立たない。</strong></li>
+    <li><strong>化学防護手袋</strong>：経皮ばく露を防ぐもの。手袋の素材によっては、化学物質が素材を通り抜けてしまうため、物質に合った素材を選ぶ必要がある。</li>
+    <li><strong>保護めがね</strong>：化学物質が眼に入るのを防ぐもの。眼に入ると、視力障害や失明のおそれがある。</li>
+    <li><strong>保護衣・白衣</strong>：皮膚や衣服に化学物質が付くのを防ぐもの。衣服に付いた化学物質は、気づかないうちにばく露の時間を長くする。なお、一般的な白衣は化学防護服ではない。</li>
+    <li><strong>履物</strong>：足を化学物質や落下物から守る。サンダルなど足が露出する履物で実験をしてはならない。</li>
+  </ul>
+
+  <h4 id="s5-2-1">手袋選びで知っておきたい「透過」と「浸透」</h4>
+  <p>手袋に穴や縫い目のすき間があって、そこから化学物質が入り込むことを<strong>浸透</strong>という。一方、穴のない手袋でも、化学物質の分子が手袋の素材そのものを通り抜けてしまうことがあり、これを<strong>透過</strong>という。透過は目に見えないため、気づかないうちに手が化学物質にさらされる。手袋のメーカーが公開している耐透過性の情報で、使う物質に合った素材を選ぶ必要がある。薄い使い捨て手袋は、多くの場合、短時間のはねを防ぐためのものであり、化学物質に触れたらすぐに交換する。</p>
+  <div class="memo">手袋の耐透過性表の例として、メーカーの資料へのリンクを参考資料に入れるか検討（特定製品の宣伝に見えないよう複数社を並べる）。</div>
+
+  <div class="box law">
+    <p class="box-title">法令のポイント　保護具の着用義務（2024年4月から）</p>
+    <p>皮膚や眼への刺激性・腐食性がある化学物質や、皮膚から吸収されて健康障害を起こすおそれが明らかな化学物質を扱うときは、保護めがね、不浸透性の保護衣、保護手袋、履物などの適切な保護具を使用させることが事業者に義務づけられた（労働安全衛生規則第594条の2）。</p>
+  </div>
+
+  <p>保護具は、実験室に入るときにいつも身に着ける<strong>共通の装備</strong>と、扱う物質や作業に応じて選ぶ<strong>作業ごとの保護具</strong>に分けて考えるとよい。</p>
+  <div class="table-wrap">
+    <table>
+      <caption>表5-2　共通の装備と、作業に応じて選ぶ保護具</caption>
+      <thead><tr><th scope="col">区分</th><th scope="col">例</th><th scope="col">選び方</th></tr></thead>
+      <tbody>
+        <tr><td>共通の装備</td><td>白衣、保護めがね、足を覆う靴</td><td>実験室では、扱う物質にかかわらず身に着ける（具体的な装備は学内・研究室のルールに従う）</td></tr>
+        <tr><td>作業ごとの保護具</td><td>化学防護手袋、ゴーグル型の保護めがね、呼吸用保護具など</td><td>扱う物質と作業内容から、SDSや手袋の耐透過性の情報を見て選ぶ。迷ったら担当者に聞く</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>実験室では、共通の装備をいつも身に着ける。</li>
+      <li>手袋は「何でもよい」と考えず、使う物質に合った素材を、耐透過性の情報で確かめて選ぶ。</li>
+      <li>手袋に化学物質が付いたら、すぐに交換する。</li>
+    </ul>
+  </div>
+  <div class="memo">共通の装備の内容は、各校の実習のルールに合わせる必要があるため例としておくべきか？</div>
+
+  <!-- 5.3 -->
+  <h3 id="s5-3">5.3 GHSとラベル・SDS</h3>
+  <p><strong>GHS</strong>（化学品の分類および表示に関する世界調和システム）は、化学品の危険有害性（ハザード）の分類の基準と、ラベルや安全データシート（SDS）の内容を世界的にそろえるために、国際連合が定めた仕組みである。危険有害性は、その種類と程度に応じて分類され、9種類の絵表示（ピクトグラム）で示される。</p>
+
+  <figure>
+    <div class="fig-placeholder">図5-2　GHSの9種類の絵表示（作成予定）<br>炎、円上の炎、爆弾の爆発、ガスボンベ、腐食性、どくろ、感嘆符、健康有害性、環境</div>
+    <figcaption>図5-2　GHS絵表示とその意味（作成予定）</figcaption>
+  </figure>
+  <div class="memo">絵表示の画像は、厚生労働省や国連の公開資料の利用条件を確認してから使う。</div>
+
+  <h4 id="s5-3-1">ラベルとSDS</h4>
+  <p>試薬瓶のラベルには、製品名、注意喚起語（「危険」または「警告」）、絵表示、危険有害性情報、注意書き、供給者などが記載されている。毒劇法の対象となる物質には、「医薬用外劇物」などの表示もある。ラベルは、危険有害性の情報が最も身近に得られる場所である。</p>
+  <p>より詳しい情報は<strong>SDS</strong>（安全データシート）に記載されている。SDSは16の項目で構成され、危険有害性の要約、応急措置、火災時の措置、漏出時の措置、取扱いと保管、ばく露防止と保護措置、物理的・化学的性質、有害性情報などを確認できる。新しい化学物質を使うときは、必ず事前にSDSを確認する。</p>
+
+  <figure>
+    <div class="fig-placeholder">図5-3　試薬瓶のラベルの例（写真を撮影予定）</div>
+    <figcaption>図5-3　試薬瓶のラベルの見方（撮影予定）</figcaption>
+  </figure>
+  <div class="memo">スライドの試薬メーカーの商品画像は使わず、自前で撮影した写真に差し替える。ラベルの各要素に説明を付ける。</div>
+
+  <h4 id="s5-3-2">小分けするときの表示</h4>
+  <p>大きな容器の試薬を小さな容器に移す（小分けする）と、元の容器のラベルの情報が失われてしまう。次にその容器を手に取る人は、中身が何で、どんな危険性・有害性があるのかが分からなくなる。</p>
+  <div class="box law">
+    <p class="box-title">法令のポイント　小分けした容器の表示（労働安全衛生規則第33条の2）</p>
+    <p>ラベル表示の対象となる物質を、表示のない容器に入れて<strong>保管するとき</strong>は、その容器に名称と人体に及ぼす作用を表示するなどして、扱う人に明示しなければならない（要旨）。</p>
+  </div>
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>小分けには、中身に適した容器を使う。</li>
+      <li>次に手に取る人が中身とその危険性・有害性を確かめられるよう、学内のルールに従って表示する。たとえば希釈液を保管するときは、溶液名と濃度が分かるようにする。</li>
+      <li>古いラベルが残った容器を使い回さない。中身とラベルが食い違う原因になる。</li>
+    </ul>
+  </div>
+  <div class="memo">学内ルールはあるのか？筑波大学はなさそう。法令の対象と適用場面は厚生労働省の解説資料で確認した方がいいかも。</div>
+
+  <!-- 5.4 -->
+  <h3 id="s5-4">5.4 リスクアセスメント</h3>
+  <p><strong>リスクアセスメント</strong>とは、①危険性・有害性の特定、②リスクの見積り、③優先度の設定、④リスク低減措置の決定、という一連の手順をいう。その結果に基づいて、適切な対策を実施する。</p>
+
+  <figure>
+    <div class="fig-placeholder">図5-4　リスクアセスメントの手順（作成予定）<br>危険性・有害性の特定（SDSでGHS分類を確認）→ リスクの見積り（使用量や頻度など）→ 優先度の設定 → リスク低減措置の決定 → 実施・記録</div>
+    <figcaption>図5-4　リスクアセスメントの流れ（作成予定）</figcaption>
+  </figure>
+
+  <div class="box law">
+    <p class="box-title">法令のポイント　リスクアセスメントの義務</p>
+    <ul>
+      <li>一般の危険性・有害性については、労働安全衛生法第28条の2により、リスクアセスメントと、その結果に基づく措置の実施が努力義務とされている。</li>
+      <li>リスクアセスメント対象物（<a href="#s1-4">第1章 1.4</a>）については、労働安全衛生法第57条の3により、リスクアセスメントの実施が義務とされている。</li>
+    </ul>
+  </div>
+  <div class="memo">スライドでは第28条の2（努力義務）だけが示されていたため、第57条の3（義務）を追記した。</div>
+
+  <h4 id="s5-4-1">いつ行うか</h4>
+  <p>国の指針では、新しい物質や設備、作業方法を採用・変更するとき、労働災害が起きて過去の調査に問題があったとき、前回から一定の期間がたち、設備の劣化や人の入れ替わりがあったときなどに行うこととされている。</p>
+  <p>大学の研究活動には、工場と違って同じ作業の繰り返しが少なく、構成員が卒業や修了によって毎年入れ替わるという特徴がある。リスクアセスメントを実施し、その結果に基づいて対策を決めるのは事業者（大学）の義務であるが、実験をする一人ひとりにも役割がある。<strong>前回の実験から物質・量・操作が変わったら、始める前に担当者と対策を見直す</strong>ことである。</p>
+
+  <h4 id="s5-4-2">どの方法で行うか</h4>
+  <p>法令は、特定の方法を指定していない。化学物質については、主に次のような方法がある。</p>
+  <div class="table-wrap">
+    <table>
+      <caption>表5-3　化学物質のリスクアセスメントの主な方法</caption>
+      <thead><tr><th scope="col">方法</th><th scope="col">概要</th></tr></thead>
+      <tbody>
+        <tr><td>コントロール・バンディング</td><td>国際労働機関（ILO）が、開発途上国の中小企業向けに開発した簡単で実用的な手法。有害性の区分と取扱量などから、必要な管理の方法を示す</td></tr>
+        <tr><td>CREATE-SIMPLE（クリエイト・シンプル）</td><td>厚生労働省が公開している、サービス業などを含むあらゆる業種向けの簡単なリスクアセスメントツール</td></tr>
+        <tr><td>マトリクス法</td><td>けがや病気の「重篤度」と「発生の可能性」を縦横の軸とした表で、リスクの程度を見積もる方法</td></tr>
+        <tr><td>数値化法</td><td>「重篤度」「発生の可能性」「頻度」をそれぞれ数値にし、足し合わせてリスクを見積もる方法</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>このほか、大学の実験者が自分で行えるよう、GHS区分と使用量から危険有害性を数値にし、作業の内容に応じて評価を加減する実験者向けのツールも開発されている。</p>
+  <div class="memo">スライドでは特定の民間ツール（開発元名・URLあり）を紹介していた。執筆要項5章に従い、紹介する場合は複数を並べ、開発元と無償かどうか、執筆者との利害関係の有無は各担当に確認（たぶんないと思うけど）。あと、スライドの「KUCRS」は正式名称を確認しておく。コントロール・バンディングについては、本来コントロール・バンディングは考え方であって、それを化学物質に落とし込んで厚生労働省が出しているのが「厚生労働省版コントロール・バンディング」（てか、そう記載しろと厚生労働省に昔貴志が指摘）。書きぶりは要相談。</div>
+
+  <!-- 5.5 -->
+  <h3 id="s5-5">5.5 事故を防ぐために</h3>
+  <p>事故は、なぜ起こるのだろうか。事故の原因としてよく挙げられるのが<strong>ヒューマンエラー</strong>と<strong>不安全行動</strong>である。</p>
+  <ul>
+    <li><strong>ヒューマンエラー</strong>：自分がとった行動が、意図しない結果をもたらすこと（うっかりミス、勘違いなど）。</li>
+    <li><strong>不安全行動</strong>：本人や周りの人の安全を損なうおそれのある行動を、意図して行うこと（手順の省略、保護具を着けないなど）。</li>
+  </ul>
+  <p>その背景には、「これくらいなら大丈夫だろう」という<strong>過信</strong>、「前回大丈夫だったから今回も大丈夫」という<strong>怠慢</strong>、危険性・有害性をそもそも知らないという<strong>無知</strong>がある。危険性・有害性を知っていれば避けられた事故は少なくない。</p>
+
+  <p>ただし、事故を個人の不注意だけに帰してはならない。安全科学では、ヒューマンエラーは事故の「原因」ではなく、設備・手順・教育・組織など背後にある問題の「結果」として捉えるのが主流である。人は誰でも間違える。だからこそ、間違えても事故にならない仕組み（物質の代替、装置の安全設計、分かりやすい手順、ダブルチェックなど）を何重にも用意することが重要になる。1991年のモノシラン容器の爆発事故（<a href="#s2-1">第2章 2.1</a>）でも、共用のガス配管の設計という設備の問題が指摘されている。</p>
+  
+  <div class="box column">
+    <p class="box-title">コラム　「安全」と「衛生」</p>
+    <p>「安全」とは、安心して物事を全うできる「状態」であり、それが守られないと、不安全な行動によってけがや事故が起こる。「衛生」とは、生（いのち）を衛（まも）ることができる「環境」であり、それが守られないと、不衛生な環境によって病気や中毒が起こる。安全は行動に、衛生は環境に、それぞれ深く関わっている。</p>
+  </div>
+  <div class="memo">このコラムはスライドの執筆者の考え方（「私の考え方」）。執筆者の見解として載せるか、表現を調整するかは担当判断。</div>
+
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>使う試薬・機器・器具について、実験の前に調べる。分からないことは、教員や先輩に聞く。</li>
+      <li>「ヒヤリ」とした、「ハッ」としたことは、小さなことでも報告して共有する。</li>
+      <li>研究室・実験室を整理整頓し、不衛生な環境を作らない。</li>
+    </ul>
+  </div>
+
+  <!-- まとめ -->
+  <h3 id="s5-sum">第5章のまとめ</h3>
+  <div class="scene-answer">
+    <p><strong>冒頭の問いに戻ろう。</strong>最初に確かめるのは、試薬のラベルとSDSである。そこから、その試薬のハザードと、必要な設備・保護具が分かる。実験室では共通の装備を身に着け、手袋は物質に合った素材を選ぶ。ドラフトチャンバーは運転表示を確かめてから使う。分からないことは、始める前に担当者に聞く。</p>
+  </div>
+  <ol>
+    <li>リスクを下げる方法には優先順位があり、保護具は最後の手段である。ただし、残るリスクに対しては保護具が欠かせない。</li>
+    <li>ドラフトチャンバーと保護具は、正しく使って初めて効果がある。ラベルとSDSで、扱う物質の危険有害性を事前に確認する。</li>
+    <li>大学の実験は内容が変わりやすい。物質・量・操作が変わったら、始める前に担当者と対策を見直す。事故は個人の注意だけでなく、仕組みで防ぐ。</li>
+  </ol>
+
+  <!-- 確認問題 -->
+  <h3 id="s5-quiz">確認問題</h3>
+  <ol class="quiz">
+    <li><span class="qtype">用語</span>手袋の「透過」と「浸透」の違いは何か。
+      <details><summary>答えを見る</summary>浸透は、手袋の穴や縫い目のすき間から化学物質が入り込むこと。透過は、穴がなくても化学物質の分子が手袋の素材そのものを通り抜けること。</details>
+    </li>
+    <li><span class="qtype">場面の判断</span>試薬のラベルに絵表示がなかった。保護具は着けなくてよいと言えるか。
+      <details><summary>答えを見る</summary>言えない。白衣・保護めがねなどの共通の装備は、物質にかかわらず身に着ける。作業ごとの保護具は、SDSなどで物質の性質を確かめて選ぶ。</details>
+    </li>
+    <li><span class="qtype">次の行動</span>先週と同じ実験だが、今回は使う溶媒の量を5倍に増やすことになった。始める前に何をするべきか。
+      <details><summary>答えを見る</summary>実験を始める前に、担当者と対策を見直す。量が変わるとリスクも変わるため、ドラフトチャンバーの能力や保護具、廃液の量などを確かめる。</details>
+    </li>
+  </ol>
+
+  <h4 id="s5-refs">参考資料</h4>
+  <ol class="refs">
+    <li>厚生労働省 局所排気装置に関する資料（PDF） <a href="https://anzeninfo.mhlw.go.jp/user/anzen/kag/pdf/taisaku/common_Ventilating.pdf">https://anzeninfo.mhlw.go.jp/user/anzen/kag/pdf/taisaku/common_Ventilating.pdf</a></li>
+    <li>厚生労働省 職場のあんぜんサイト「コントロール・バンディング」<a href="https://anzeninfo.mhlw.go.jp/user/anzen/kag/ankgc07_1.htm">https://anzeninfo.mhlw.go.jp/user/anzen/kag/ankgc07_1.htm</a></li>
+    <li>厚生労働省 職場のあんぜんサイト「CREATE-SIMPLE」<a href="https://anzeninfo.mhlw.go.jp/user/anzen/kag/ankgc07_3.htm">https://anzeninfo.mhlw.go.jp/user/anzen/kag/ankgc07_3.htm</a></li>
+    <li>厚生労働省 職場のあんぜんサイト「リスクアセスメント等の実施」<a href="https://anzeninfo.mhlw.go.jp/risk/risk_index.html">https://anzeninfo.mhlw.go.jp/risk/risk_index.html</a></li>
+    <li>Reason, J. "Human error: models and management", BMJ 320, 768–770 (2000).</li>
+  </ol>
+  <div class="memo">[1]〜[4]はスライドに記載のURL。各ページの正式なタイトルと閲覧日を確認する。[5]は5.5の「仕組みで防ぐ」考え方の出典として追加。</div>
+
+  <a class="back-top" href="#top">▲ ページの先頭へ</a>
+</section>
+
+<section class="draft-only" id="versions" aria-labelledby="versions-title">
+  <h2 class="plain" id="versions-title">改訂履歴（作業用・公開版では削除）</h2>
+  <p>記録の起点はv0.5（2026年12月15日）。次の版から、変更のたびに1行ずつ追記する。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">版</th><th scope="col">日付</th><th scope="col">主な変更</th></tr></thead>
+      <tbody>
+        <tr><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>v0.5（下書き）　最終更新：2026年12月15日</p>
+</footer>
+</div>
+</div><!-- /.page -->
+
+
+<script>
+  // 下書きメモの表示切り替え（公開時はメモごと削除）
+  (function(){
+    var btn = document.getElementById('memoToggle');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var hidden = document.body.classList.toggle('hide-memo');
+      btn.textContent = hidden ? '作業用の情報を表示する' : '作業用の情報を隠す';
+    });
+  })();
+
+  // スマホ：目次の開閉
+  (function(){
+    var btn = document.getElementById('tocToggle');
+    var side = document.getElementById('sidebar');
+    function setOpen(open){
+      document.body.classList.toggle('toc-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', function(){ setOpen(!document.body.classList.contains('toc-open')); });
+    side.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+    document.querySelector('.page').addEventListener('click', function(){ if(document.body.classList.contains('toc-open')) setOpen(false); });
+  })();
+
+  // 目次の現在地を強調し、目次側も追従させる
+  (function(){
+    var side = document.getElementById('sidebar');
+    var links = Array.prototype.slice.call(side.querySelectorAll('nav a[href^="#"]'));
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); })
+                       .filter(Boolean);
+    function update(){
+      var y = window.scrollY + 120, current = targets[0];
+      for (var i = 0; i < targets.length; i++){
+        if (targets[i].getBoundingClientRect().top + window.scrollY <= y) current = targets[i]; else break;
+      }
+      links.forEach(function(a){
+        var on = current && a.getAttribute('href') === '#' + current.id;
+        a.classList.toggle('active', on);
+        if (on){
+          var top = a.offsetTop, h = side.clientHeight;
+          if (top < side.scrollTop + 40 || top > side.scrollTop + h - 80) side.scrollTop = top - h / 3;
+        }
+      });
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (!ticking){ ticking = true; requestAnimationFrame(function(){ update(); ticking = false; }); }
+    });
+    update();
+  })();
+
+  // 動画ファイルがまだ無いときは、プレーヤーを隠して「配置予定」の表示にする
+  document.querySelectorAll('.video video').forEach(function(v){
+    var src = v.querySelector('source');
+    function fail(){ v.style.display = 'none'; }
+    if (src) src.addEventListener('error', fail);
+    v.addEventListener('error', fail);
+  });
+</script>
+</body>
+</html>
