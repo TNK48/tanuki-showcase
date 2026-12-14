@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>安全経営評価フレームワーク v0.2</title><style>body{margin:0;background:#edf2f4;color:#20343f;font-family:system-ui,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.85}main{max-width:940px;margin:auto;background:white;padding:clamp(18px,5vw,62px);box-sizing:border-box}h1{font-size:clamp(24px,4vw,34px);color:#17475a;border-bottom:3px solid #137c75;padding-bottom:12px;margin-top:2em;scroll-margin-top:15px}h1:first-child{margin-top:0}h2{font-size:23px;color:#17475a;margin-top:2em}h3{color:#35649a}p{overflow-wrap:anywhere}blockquote{border-left:4px solid #137c75;margin:1.3em 0;padding:8px 20px;background:#f0f7f5}table{border-collapse:collapse;width:100%;font-size:.92em;display:block;overflow-x:auto}th,td{padding:10px 13px;border:1px solid #dce5e8;vertical-align:top}th{background:#e8f1f3;text-align:left}pre{background:#f3f6f7;padding:14px;overflow:auto;font-size:.85em}svg{width:100%;height:auto;display:block;margin:20px auto 0;border:1px solid #dce5e8;border-radius:14px;box-sizing:border-box}p:has(>svg){margin-bottom:0}p:has(>svg)+p{font-size:.85em;color:#526775;margin-top:4px}a{color:#166a79}nav{display:grid;gap:5px;background:#f1f5f6;padding:20px;border-radius:12px;margin-bottom:35px}nav a{text-decoration:none;font-size:.9em}hr{border:0;border-top:1px solid #dce5e8;margin:35px 0}@media print{body{background:white}main{padding:0}nav{display:none}svg,table,blockquote{break-inside:avoid}}img{display:block;width:100%;height:auto;border:1px solid #dce5e8;border-radius:14px;box-sizing:border-box}p:has(>img)+p{font-size:.85em;color:#526775} @media print{img{break-inside:avoid}}
+
+/* Shared publication layout */
+html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:#fff;color:#20343f;font-family:system-ui,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.85}.workspace{margin-left:280px;background:#fff;min-height:100vh}main{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,60px);background:#fff;box-shadow:none;box-sizing:border-box}.sidebar{position:fixed;top:0;bottom:0;left:0;width:280px;box-sizing:border-box;padding:34px 22px;overflow-y:auto;overscroll-behavior:contain;z-index:5}.sidebar .brand{font-size:24px;line-height:1.6;font-weight:700;letter-spacing:.02em;margin-bottom:28px}.sidebar .brand a{color:inherit;text-decoration:none}.sidebar nav{display:grid;gap:6px;padding:0;margin:0;background:none;border-radius:0}.sidebar nav a{display:block;color:inherit;text-decoration:none;font-size:13px;line-height:1.7;padding:10px 12px;border-radius:6px;overflow-wrap:anywhere}.sidebar nav a span{display:block;font-size:11px;opacity:.75;margin:0 0 3px}.sidebar nav a:hover,.sidebar nav a.active{background:rgba(255,255,255,.12)}h1,h2,h3{line-height:1.55}h1{font-size:34px;color:#17475a}h2{font-size:25px;color:#17475a}h3{font-size:21px;color:#35649a}p{overflow-wrap:anywhere}.mobile-contents{display:none}.mobile-contents nav{display:grid;gap:7px;background:#f1f5f6;padding:15px}.mobile-contents a{font-size:13px;text-decoration:none}.mobile-contents summary{padding:12px 0;cursor:pointer}.source-list{padding-left:25px}.source-list li{padding:14px 0 18px 5px;border-bottom:1px solid #dce5e8;line-height:1.8}.source-list li p{margin:6px 0;font-size:13px;color:#526775}.source-list a{overflow-wrap:anywhere}.source-kind{font-size:11px;color:#526775}.reference-note{font-size:13px;background:#f1f5f6;padding:16px 20px;border-left:3px solid #137c75}.table-wrap{max-width:100%}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b98043;outline-offset:3px}
+@media(max-width:1100px) and (min-width:801px){.sidebar{width:240px;padding:28px 18px}.workspace{margin-left:240px}main{padding:35px 28px}}
+@media(max-width:800px){html{scroll-padding-top:20px}.sidebar{display:none}.workspace{margin-left:0}main{padding:22px 20px}.mobile-contents{display:block;margin:0 0 25px;border:1px solid #dce5e8;border-radius:6px;padding:0 14px}.mobile-contents[open]{padding-bottom:14px}h1{font-size:28px}h2{font-size:23px}h3{font-size:20px}}
+@media print{body,.workspace,main{background:white}.sidebar,.mobile-contents{display:none!important}.workspace{margin:0}main{max-width:none;padding:0}h1,h2,h3{break-after:avoid}h1{font-size:24pt}h2{font-size:18pt}.source-list li{break-inside:avoid}a{color:inherit}}
+
+.sidebar{background:#34364f;color:#f3f0f8}.sidebar nav a{color:#e4e2ee}.sidebar nav a span{color:#c8c1df}.sidebar .brand{font-size:23px}.sidebar nav a.active{background:#4d4e6c}main>h1{margin-top:1.7em;scroll-margin-top:25px}main>h1#section-1{margin-top:0}main>h2{margin-top:1.8em}main>nav{display:none}main table{box-sizing:border-box}.mobile-contents nav{background:#f3f2f7}.mobile-contents a{color:#4b4b71}#references{scroll-margin-top:30px}@media(max-width:800px){main>h1#section-1{margin-top:.7em}.sidebar{display:none}}@media print{main>h1#section-1{margin-top:0}}
+
+.history-entry{border-top:1px solid #dce5e8;padding:10px 0 18px}.history-entry h2{margin:12px 0 0}.history-entry h3{margin:4px 0 16px}.history-entry dl{margin:0}.history-entry dt{font-weight:700;color:#137c75;margin-top:12px;font-size:.9em}.history-entry dd{margin:4px 0 12px;padding-left:16px;border-left:2px solid #dce5e8}.source-ref{white-space:nowrap}
+.concept-detail{border:1px solid #dce5e8;border-radius:8px;padding:12px 18px;margin:12px 0;background:#f8fafb}.concept-detail summary{font-weight:700;color:#17475a;cursor:pointer}.concept-detail[open] summary{margin-bottom:10px}.citation{font-size:.88em;text-decoration:none;white-space:normal}.doc-switch{border-top:1px solid #686981;padding-top:14px;margin-top:22px}.doc-switch a{color:inherit;display:block;font-size:13px;text-decoration:none}.trial{border:1px solid #dce5e8;border-radius:12px;padding:16px;background:#f8fafb}.trial label{font-weight:600;display:block;font-size:14px}.trial input,.trial select,.trial textarea{font:inherit;color:#20343f;background:white;border:1px solid #b9c7cd;border-radius:5px;box-sizing:border-box;padding:8px;max-width:100%}.trial input,.trial textarea{width:100%}.trial textarea{min-height:58px;resize:vertical}.trial .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}.trial details{margin:10px 0;border:1px solid #dce5e8;border-radius:7px;background:white;padding:10px}.trial summary{cursor:pointer;font-weight:700;color:#17475a}.trial .entry{border-top:1px solid #dce5e8;padding:12px 0;display:grid;grid-template-columns:minmax(160px,1.1fr) minmax(140px,.65fr) minmax(180px,1.2fr);gap:10px;align-items:start}.trial .entry small{display:block;line-height:1.6;color:#526775}.trial .buttons{display:flex;gap:10px;flex-wrap:wrap}.trial button{font:inherit;padding:8px 15px;border-radius:6px;border:1px solid #137c75;background:#137c75;color:white;cursor:pointer}.trial button.secondary{color:#17475a;background:white}.trial .notice{background:#e8f1f3;padding:12px;border-radius:6px;margin:12px 0}.trial .status{font-size:.9em;color:#526775}.trial .entry select{width:100%}.trial h3{font-size:18px}.trial .missing{outline:2px solid #a86c22}.trial .small{font-size:13px;color:#526775}.trial .entry label{font-size:12px}.trial .entry b{font-size:14px}.trial .entry .evidence{display:grid;gap:6px}.trial details summary{padding:5px}.trial input[type=checkbox]{width:auto}.trial .check{display:flex;gap:8px;align-items:center}.trial .check label{font-weight:400}.trial .actions{position:relative}.trial .status strong{color:#17475a} .trial .status{overflow-wrap:anywhere}
+@media(max-width:800px){.trial{padding:10px}.trial .entry{grid-template-columns:1fr}.trial .meta{grid-template-columns:1fr}.sidebar{display:none}}
+@media print{.trial .buttons{display:none}.trial .entry{break-inside:avoid}.trial details{break-inside:auto}}
+
+/* Persistent mobile navigation */
+.mobile-topbar,#mobile-toc-dialog{display:none}
+@media (max-width:1000px), (max-width:1200px) and (pointer:coarse){
+  html{scroll-padding-top:calc(64px + env(safe-area-inset-top, 0px))}
+  .sidebar{display:none!important}.workspace{margin-left:0;padding-top:calc(54px + env(safe-area-inset-top, 0px))}
+  main{padding:22px 20px}.mobile-topbar{display:flex;align-items:center;gap:12px;position:fixed;inset:0 0 auto;z-index:20;min-height:54px;padding:env(safe-area-inset-top, 0px) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));box-sizing:border-box;background:#34364f;color:#f3f0f8;box-shadow:0 2px 8px #17182c26}
+  .mobile-topbar button,.mobile-toc-head button{font:inherit;font-weight:600;line-height:1.4;min-height:44px;padding:8px 13px;border:1px solid #85859c;border-radius:7px;background:#4d4e6c;color:white;cursor:pointer;white-space:nowrap}
+  .mobile-topbar .mobile-doc-title{font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  #mobile-toc-dialog[open]{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;margin:0;padding:0;border:0;width:min(88vw,380px);height:100%;height:100dvh;max-height:none;max-width:none;background:#34364f;color:#f3f0f8;box-sizing:border-box;overflow:hidden}
+  #mobile-toc-dialog::backdrop{background:rgba(20,26,39,.62)}
+  .mobile-toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid #686981;flex-shrink:0}
+  .mobile-toc-head strong{font-size:18px}.mobile-toc-body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:12px 14px calc(24px + env(safe-area-inset-bottom,0px));flex:1}
+  .mobile-toc-body nav{display:grid;background:none;padding:0;margin:0;gap:3px}.mobile-toc-body nav a,.mobile-toc-body .doc-switch a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 12px;color:#f3f0f8;font-size:14px;line-height:1.5;border-radius:6px;text-decoration:none;overflow-wrap:anywhere}
+  .mobile-toc-body nav a.active,.mobile-toc-body nav a:hover{background:#4d4e6c}.mobile-toc-body .doc-switch{margin-top:15px;padding-top:10px}
+  body.mobile-toc-open{overflow:hidden}
+  main>h1,main>h2,.visual-diagram,#references{scroll-margin-top:8px}
+}
+@media print{.mobile-topbar,#mobile-toc-dialog{display:none!important}.workspace{padding-top:0!important}html{scroll-padding-top:0}}
+</style></head><body><header class="mobile-topbar"><button type="button" id="mobile-toc-open" aria-controls="mobile-toc-dialog" aria-expanded="false">☰ 目次</button><span class="mobile-doc-title">安全経営評価フレームワーク</span></header><dialog id="mobile-toc-dialog" aria-labelledby="mobile-toc-title"><div class="mobile-toc-head"><strong id="mobile-toc-title">目次</strong><button type="button" id="mobile-toc-close" autofocus>閉じる ×</button></div><div class="mobile-toc-body"><nav aria-label="目次"><a href="#section-1">評価システムの概要</a><a href="#assessment-0">0. 目的と位置づけ</a><a href="#assessment-1">1. 基本思想</a><a href="#assessment-2">2. 既存制度との関係</a><a href="#assessment-3">3. 評価の基本構造</a><a href="#assessment-4">4. 共通評価軸・チェックリスト</a><a href="#assessment-5">5. リスク特性別専門評価軸</a><a href="#assessment-6">6. 規模・リスク特性に応じた評価</a><a href="#assessment-7">7. 評価方法・試行入力</a><a href="#assessment-8">8. 評価者の専門性と評価ガバナンス</a><a href="#assessment-9">9. 金融・保険・調達との接続</a><a href="#assessment-10">10. 民間主導による実証・社会実装</a><a href="#assessment-11">11. 未解決の問い・今後の検討課題</a><a href="#assessment-12">12. 参考資料・改訂履歴</a></nav><div class="doc-switch"><a href="../">← エコシステム構想 v4.2</a></div></div></dialog><aside class="sidebar"><div class="brand"><a href="#section-1">安全経営評価フレームワーク</a></div><nav aria-label="目次"><a href="#section-1">評価システムの概要</a><a href="#assessment-0">0. 目的と位置づけ</a><a href="#assessment-1">1. 基本思想</a><a href="#assessment-2">2. 既存制度との関係</a><a href="#assessment-3">3. 評価の基本構造</a><a href="#assessment-4">4. 共通評価軸・チェックリスト</a><a href="#assessment-5">5. リスク特性別専門評価軸</a><a href="#assessment-6">6. 規模・リスク特性に応じた評価</a><a href="#assessment-7">7. 評価方法・試行入力</a><a href="#assessment-8">8. 評価者の専門性と評価ガバナンス</a><a href="#assessment-9">9. 金融・保険・調達との接続</a><a href="#assessment-10">10. 民間主導による実証・社会実装</a><a href="#assessment-11">11. 未解決の問い・今後の検討課題</a><a href="#assessment-12">12. 参考資料・改訂履歴</a></nav><div class="doc-switch"><a href="../">← エコシステム構想 v4.2</a></div></aside><div class="workspace"><main><h1 id="section-1">安全経営評価フレームワーク v0.2</h1>
+<h2>Safety Management Assessment Framework（SMAF）</h2>
+<h3>安全経営評価 ― 評価思想・評価軸・試行・実証</h3>
+<p>2026年12月12日｜安全経営エコシステム 各論資料01｜共同検討用・未検証の試作版</p>
+<p><a href="../">安全経営エコシステム構想 v4.2 に戻る</a></p>
+<blockquote>
+<p><strong>評価は、優良企業を見つけるだけでなく、改善を必要とする企業を見つけ、その改善を支えるための営みである。</strong></p>
+</blockquote>
+<p>本資料は制度・認証・信用評価の完成版ではない。試行結果は法令適合、安全性、融資適格性、取引継続を保証しない。評価項目・判定例・試行入力は共同設計のための仮案である。</p>
+<h2 id="assessment-0">0. 目的と位置づけ</h2>
+<p>安全経営エコシステムの社会実装に向けて、企業の安全衛生の実効性、組織として機能させる能力、改善の過程を評価する枠組みを試作する。評価者と評価結果の利用者を区別し、金融・保険・調達等へ信頼できる情報を接続する。民間主導で試行し、学術・実務・労働者の視点から検証する。</p>
+<p>本フレームワークでいう安全衛生は労働安全・労働衛生の双方を含む。狭義の事故防止に限定せず、職業性疾病、作業環境、身体的・心理社会的負荷等も評価対象とする。化学物質管理は先行モジュールであり、評価対象全体を代表しない。</p>
+<p>評価単位は事業場・業務・企業グループを区別する。現場の実態を確認できる単位から開始し、複数事業場を持つ企業の経営機能との対応を記録する。評価範囲外を企業全体に外挿しない。雇用形態や請負関係も把握する。</p>
+<h2 id="assessment-1">1. 基本思想</h2>
+<ul>
+<li>安全で健康的な作業環境はすべての労働者の基本的権利であり、経済合理性のみで可否を決めない。</li>
+<li>事故件数や認証、書類の保有のみで判断しない。予防、対応、学習、残存リスク、改善実績を区別する。</li>
+<li>規模ではなくリスク特性で専門評価の必要性を判断し、組織の複雑性に応じて方法・負担を調整する。</li>
+<li>重大な法令違反、切迫した危険、隠蔽は他の高評価で相殺しない。事故発生それ自体を機械的に減点しない。</li>
+<li>資格・役職名ではなく機能と能力を確認する。法定の資格・選任義務は別途遵守する。</li>
+<li>評価は改善の支援に使う。適格性に問題がある場合も、必要な安全確保・是正支援を排除しない。</li>
+</ul>
+<h2 id="assessment-2">2. 既存制度との関係</h2>
+<table>
+<thead>
+<tr>
+<th>参照枠組み</th>
+<th>参照する観点</th>
+<th>本構想で別途設計するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISO 45001［<a class="citation" href="#ref-1" title="ISO. ISO 45001:2018. https://www.iso.org/standard/45001">ISO, 1</a>］</td>
+<td>労働安全衛生マネジメントシステム</td>
+<td>現場実効性・評価利用・改善支援の接続</td>
+</tr>
+<tr>
+<td>ILO-OSH 2001［<a class="citation" href="#ref-2" title="ILO. Guidelines on occupational safety and health management systems, ILO-OSH 2001. https://www.ilo.org/publications/guidelines-occupational-safety-and-health-management-systems-ilo-osh-2001">ILO, 2</a>］</td>
+<td>労働安全衛生管理の指針</td>
+<td>企業規模・リスクに応じた評価と運用</td>
+</tr>
+<tr>
+<td>安全衛生優良企業公表制度［<a class="citation" href="#ref-3" title="厚生労働省「安全衛生優良企業公表制度」 https://anzeninfo.mhlw.go.jp/shindan/shindan_index.html">厚労省, 3</a>］</td>
+<td>国内の安全衛生活動の評価</td>
+<td>認証の有無と独立した評価・動的評価</td>
+</tr>
+<tr>
+<td>健康経営優良法人認定制度［<a class="citation" href="#ref-4" title="経済産業省「健康経営優良法人認定制度」 https://www.meti.go.jp/press/2025/03/20260309002/20260309002.html">経産省, 4</a>］</td>
+<td>健康と経営の接続</td>
+<td>業務リスクの専門的確認・現場対策の実効性</td>
+</tr>
+<tr>
+<td>第14次労働災害防止計画［<a class="citation" href="#ref-5" title="厚生労働省「第14次労働災害防止計画」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000197308.html">厚労省, 5</a>］</td>
+<td>取組と成果の検証</td>
+<td>企業の改善・資源供給・取引への接続</td>
+</tr>
+<tr>
+<td>UNEP FI Impact Protocol［<a class="citation" href="#ref-6" title="UNEP FI. Impact Protocol. https://www.unepfi.org/impact/impact-protocol/">UNEP FI, 6</a>］</td>
+<td>金融機関による正負の影響の把握</td>
+<td>安全衛生の専門評価と信用評価との関係の実証</td>
+</tr>
+</tbody>
+</table>
+<p>既存の制度を置き換えず、既存の評価資料を証拠として活用できる可能性を検討する。規格本文の要求事項との逐条照合は未実施であり、同等性・適合性は主張しない。</p>
+<h3>健康経営との相互補完と評価資料の再利用</h3>
+<p>健康経営優良法人2027の大規模・中小規模法人部門の認定要件には、健康施策だけでなく経営体制、教育、働き方、長時間労働、感染症、効果検証、法令遵守の確認が含まれる。［<a class="citation" href="#ref-8" title="健康経営優良法人認定事務局「健康経営優良法人2027（大規模法人部門）認定要件」 https://kenko-keiei.jp/wp-content/themes/kenko_keiei_cms/files/2027_dai_ninteiyoken.pdf">認定事務局, 8</a>；<a class="citation" href="#ref-9" title="健康経営優良法人認定事務局「健康経営優良法人2027（中小規模法人部門）認定要件」 https://kenko-keiei.jp/wp-content/themes/kenko_keiei_cms/files/2027_chu_ninteiyoken.pdf">認定事務局, 9</a>］ これらの既存資料は、評価範囲・時点・内容・証拠の妥当性を確認した上でSMAFの評価に再利用する候補となる。労働衛生の三管理（作業環境・作業・健康管理）を踏まえ、健康管理だけでなく発生源・作業条件への対策を確認する。［<a class="citation" href="#ref-10" title="厚生労働省「職場のあんぜんサイト：労働衛生の3管理」 https://anzeninfo.mhlw.go.jp/yougo/yougo28_1.html">厚労省, 10</a>］</p>
+<table>
+<thead>
+<tr>
+<th>健康経営側の資料・取組例</th>
+<th>SMAFの関連項目（候補）</th>
+<th>SMAFで追加確認する内容の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>経営方針・担当者・推進計画</td>
+<td>A01〜04、B01〜02</td>
+<td>業務上の主要リスクが意思決定・資源配分に反映されるか</td>
+</tr>
+<tr>
+<td>教育・職場のコミュニケーション</td>
+<td>D02〜05、E01〜04</td>
+<td>作業別リスクの理解、判断、報告、現場での行動</td>
+</tr>
+<tr>
+<td>長時間労働・心理社会的リスクへの取組</td>
+<td>C01〜05、D05</td>
+<td>作業負荷・組織要因の把握、原因への対策と効果</td>
+</tr>
+<tr>
+<td>健診・感染症予防・受動喫煙対策</td>
+<td>C01〜05、CH09（該当時）</td>
+<td>職業性要因との関連、作業環境・作業管理、必要な事後措置</td>
+</tr>
+<tr>
+<td>効果検証・法令遵守確認</td>
+<td>G01、GATE</td>
+<td>現場証拠、重大な不適合、残存リスク、是正と再評価</td>
+</tr>
+</tbody>
+</table>
+<p>上表は公開認定要件を基にした概念的な対応候補で、調査票・誓約事項との逐条対応表や認定の相互承認ではない。認定をGATEの自動通過やCORE・DOMAINの自動加点に使わない。未認定のみを理由に不利に扱わない。重大な安全上の問題と重大な衛生上の問題はいずれも他領域の高評価で相殺しない。</p>
+<p>評価対象事業場では既存の資料を優先的に確認し、不足する証拠のみ追加で求める。個人の健診結果等を金融機関・発注企業に渡すことを前提とせず、匿名・集計情報、必要な体制・対策の記録を用いる。実証では重複質問数、工数、情報保護、追加評価の有用性を検証し、既存制度への接続・専門モジュール化・独立評価のいずれが適切かを検討する。</p>
+<p>将来の専門モジュールは、機械安全、物理的有害因子、作業負荷・人間工学、心理社会的リスク、職業感染等を候補とし、業種ではなく実際のリスクで選択する。現版で試作済みなのは化学物質管理のみであり、その他の専門評価は未実装である。</p>
+<h2 id="assessment-3">3. 評価の基本構造</h2>
+<table>
+<thead>
+<tr>
+<th>層</th>
+<th>機能</th>
+<th>出力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GATE 基本的適格性</td>
+<td>重大な問題・情報不足の識別</td>
+<td>確認済／精査／保留、理由と是正</td>
+</tr>
+<tr>
+<td>CORE 共通評価</td>
+<td>経営・人材・リスク・情報・教育・事故対応・持続性</td>
+<td>7領域31項目の成熟度・証拠</td>
+</tr>
+<tr>
+<td>DOMAIN 専門評価</td>
+<td>工程・設備・作業等に応じた実効性</td>
+<td>化学物質管理11項目（先行試作）、残存リスク</td>
+</tr>
+<tr>
+<td>DYNAMICS 動的評価</td>
+<td>改善前後、事故対応、学習・効果確認</td>
+<td>改善計画と検証結果、時系列</td>
+</tr>
+</tbody>
+</table>
+<p>4層を単純合算しない。GATEは通常評価の確定可否、COREは組織能力、DOMAINは専門的な現場確認、DYNAMICSは時間変化を扱う。現場の安全水準は成熟度の高さだけでは推定できない。</p>
+<h3>GATE：評価の前提確認（試行）</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>確認項目</th>
+<th>確認の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GT01</td>
+<td>切迫した危険・重大な健康影響のおそれ</td>
+<td>現場の状態、暫定措置、危険作業の停止・隔離等の必要性</td>
+</tr>
+<tr>
+<td>GT02</td>
+<td>重大な法令違反・重大な管理不備</td>
+<td>適用法令、監督上の指摘、是正状況、専門家確認</td>
+</tr>
+<tr>
+<td>GT03</td>
+<td>虚偽・隠蔽・報告への不利益取扱い</td>
+<td>複数の情報源、報告経路、労働者の意見、対応履歴</td>
+</tr>
+<tr>
+<td>GT04</td>
+<td>評価範囲・証拠・評価者の適格性</td>
+<td>範囲明示、重要情報不足、利益相反、専門性の確認</td>
+</tr>
+</tbody>
+</table>
+<p>GT01〜04は専門的・事実的な確認が必要。問題あり・疑い・不明は精査し、重大な問題は通常評価の確定を保留する。切迫した危険への対応は評価や融資を待たない。評価者による法令適合の最終認定ではない。</p>
+<h2 id="assessment-4">4. 共通評価軸・チェックリスト</h2>
+<p>以下の確認証拠は例示であり、指定書式や特定製品の導入を要求しない。面談・現場観察・記録を組み合わせる。記録がないことと取組がないことを混同せず、法定記録は別途確認する。</p>
+<h3>A. 経営・ガバナンス</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>評価項目</th>
+<th>確認する内容</th>
+<th>確認証拠の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>経営層の関与</td>
+<td>主要リスク・改善課題を経営で扱うか</td>
+<td>経営会議、現場確認、決裁事例</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>経営資源の配分</td>
+<td>必要な人員・予算・時間が確保されるか</td>
+<td>改善予算、勤務・配置、未決課題</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>意思決定</td>
+<td>対策提案が適切に判断・実行されるか</td>
+<td>提案から決裁・実施までの事例、却下理由</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>経営責任</td>
+<td>安全衛生の責任と報告先が明確か</td>
+<td>役割図、責任者・現場への聞き取り</td>
+</tr>
+</tbody>
+</table>
+<h3>B. 人的アーキテクチャ</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>評価項目</th>
+<th>確認する内容</th>
+<th>確認証拠の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>専門性</td>
+<td>リスクに必要な知識・能力が確保されるか</td>
+<td>実務経験、教育、判断事例、外部支援</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>役割・権限</td>
+<td>必要な判断・提案・停止等の権限があるか</td>
+<td>権限規程、実際の介入・相談事例</td>
+</tr>
+<tr>
+<td>B03</td>
+<td>評価・処遇</td>
+<td>役割・責任・専門性が適切に評価されるか</td>
+<td>評価方針、職務・処遇の説明（個人給与不要）</td>
+</tr>
+<tr>
+<td>B04</td>
+<td>継続性</td>
+<td>交代・退職後も機能するか</td>
+<td>引継ぎ、代行体制、共有資料</td>
+</tr>
+</tbody>
+</table>
+<h3>C. リスク管理能力</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>評価項目</th>
+<th>確認する内容</th>
+<th>確認証拠の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01</td>
+<td>リスクの把握</td>
+<td>主要な危険源とばく露・作業実態を把握するか</td>
+<td>工程・作業一覧、現場観察、労働者の意見</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>リスク評価</td>
+<td>実態に応じた評価方法・前提を選ぶか</td>
+<td>RA事例、前提・対象・不確実性</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>対策の選択</td>
+<td>リスク低減の優先順位に照らして対策を選ぶか</td>
+<td>代替・工学的対策等の比較と理由</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>対策の実行</td>
+<td>評価結果が設備・作業等の変更につながるか</td>
+<td>改善前後の現場、完了・未完了の記録</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>有効性の確認</td>
+<td>効果と残存リスクを確認し見直すか</td>
+<td>測定・観察、再評価、未解決リスク</td>
+</tr>
+</tbody>
+</table>
+<h3>D. 情報・コミュニケーション</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>評価項目</th>
+<th>確認する内容</th>
+<th>確認証拠の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01</td>
+<td>情報の管理</td>
+<td>必要な情報の入手・更新・利用が可能か</td>
+<td>情報源・更新日、作業場所での参照</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>情報の翻訳</td>
+<td>作業者が理解・判断できる形で届くか</td>
+<td>作業者への聞き取り、表示・指示の実例</td>
+</tr>
+<tr>
+<td>D03</td>
+<td>現場からの還流</td>
+<td>現場の問題・違和感が経営等に届くか</td>
+<td>報告から対応・決裁までの追跡</td>
+</tr>
+<tr>
+<td>D04</td>
+<td>経営判断の還流</td>
+<td>決定と理由が現場に戻るか</td>
+<td>改善通知、現場での理解・実行</td>
+</tr>
+<tr>
+<td>D05</td>
+<td>報告環境</td>
+<td>不利益を恐れず相談・報告できるか</td>
+<td>匿名相談等、労働者の声、是正事例</td>
+</tr>
+</tbody>
+</table>
+<h3>E. 教育・人材育成</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>評価項目</th>
+<th>確認する内容</th>
+<th>確認証拠の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E01</td>
+<td>基礎知識</td>
+<td>役割に応じ必要な知識があるか</td>
+<td>教育記録だけでなく理解の確認</td>
+</tr>
+<tr>
+<td>E02</td>
+<td>判断能力</td>
+<td>具体的な状況で知識を使えるか</td>
+<td>事例問題、実地確認、相談行動</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>想像力</td>
+<td>変化・異常に伴うリスクを想像できるか</td>
+<td>変更時検討、異常時のシナリオ演習</td>
+</tr>
+<tr>
+<td>E04</td>
+<td>継続教育</td>
+<td>知識・判断力を更新できるか</td>
+<td>再教育、変更・事故後の学習</td>
+</tr>
+</tbody>
+</table>
+<h3>F. 事故対応・組織学習</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>評価項目</th>
+<th>確認する内容</th>
+<th>確認証拠の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>緊急時対応</td>
+<td>初動・救助・連絡等が機能するか</td>
+<td>訓練、連絡体制、実際の対応</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>原因分析</td>
+<td>個人の不注意に還元せず構造を調べるか</td>
+<td>事故・ヒヤリハット分析、背景要因</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>再発防止</td>
+<td>必要な改善が実施されるか</td>
+<td>是正計画、完了証拠、効果確認</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>水平展開</td>
+<td>知見を他の関連職場・工程に還元するか</td>
+<td>共有範囲、類似作業の点検</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>誠実性</td>
+<td>事故・不適合を適切に報告し対応するか</td>
+<td>報告記録、労働者の声、法定報告の確認</td>
+</tr>
+</tbody>
+</table>
+<h3>G. 持続性・企業間関係</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>評価項目</th>
+<th>確認する内容</th>
+<th>確認証拠の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G01</td>
+<td>継続的改善</td>
+<td>改善課題が継続的に管理されるか</td>
+<td>計画、期限、責任者、再評価</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>投資と効率化</td>
+<td>技術・業務改善を実効性と負担の面で選ぶか</td>
+<td>導入理由、効果・副作用、再投資</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>取引先への配慮</td>
+<td>発注・納期・価格が安全確保を阻害しないか</td>
+<td>取引条件、相談・是正、支援事例</td>
+</tr>
+<tr>
+<td>G04</td>
+<td>社会的責任</td>
+<td>リスク・負担を他者に不当に転嫁していないか</td>
+<td>請負・周辺影響、苦情対応、改善事例</td>
+</tr>
+</tbody>
+</table>
+<h2 id="assessment-5">5. リスク特性別専門評価軸</h2>
+<p>化学物質管理を先行する。その他（機械安全、産業保健、感染症、人間工学、心理社会的リスク等）は、対象の危険性・有害性に応じて今後専門家と設計する。化学物質管理が該当しない事業場では選択しない。化学物質の専門評価だけで全体の安全性を判断しない。</p>
+<h3>CH. 化学物質管理（先行モジュール）</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>評価項目</th>
+<th>確認する内容</th>
+<th>確認証拠の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH01</td>
+<td>取扱実態</td>
+<td>取扱製品・数量・作業・場所・変化を把握するか</td>
+<td>在庫・工程・現物の照合、非定常作業</td>
+</tr>
+<tr>
+<td>CH02</td>
+<td>SDS等</td>
+<td>安全データシート等の入手・更新・活用ができるか</td>
+<td>製品との対応、更新、現場での利用</td>
+</tr>
+<tr>
+<td>CH03</td>
+<td>法令該当性</td>
+<td>適用法令・管理義務を把握し対応するか</td>
+<td>該当性判断と根拠、対応状況</td>
+</tr>
+<tr>
+<td>CH04</td>
+<td>RA</td>
+<td>実際の作業と危険有害性を踏まえて評価するか</td>
+<td>作業別RA、前提、変更時の見直し</td>
+</tr>
+<tr>
+<td>CH05</td>
+<td>ばく露評価</td>
+<td>選択した評価方法と判断根拠が妥当か</td>
+<td>測定・推定条件、ばらつき、限界、経皮等の経路</td>
+</tr>
+<tr>
+<td>CH06</td>
+<td>対策の選択・実行</td>
+<td>代替、密閉・換気等を含め対策が実行されるか</td>
+<td>選定理由、現場・残存リスク</td>
+</tr>
+<tr>
+<td>CH07</td>
+<td>維持管理</td>
+<td>設備や保護具が想定した性能を保つか</td>
+<td>点検、適合性、使用実態、故障対応</td>
+</tr>
+<tr>
+<td>CH08</td>
+<td>情報の翻訳</td>
+<td>作業者が注意事項を理解し実行できるか</td>
+<td>作業別表示・説明、現場での確認</td>
+</tr>
+<tr>
+<td>CH09</td>
+<td>健康影響</td>
+<td>必要な健康管理と異常時対応を行うか</td>
+<td>産業保健体制・匿名化した対応記録</td>
+</tr>
+<tr>
+<td>CH10</td>
+<td>緊急時対応</td>
+<td>漏えい・火災・ばく露等への備えがあるか</td>
+<td>想定、資機材、訓練、連絡経路</td>
+</tr>
+<tr>
+<td>CH11</td>
+<td>見直し</td>
+<td>作業条件・知見・法令変更に対応するか</td>
+<td>変更管理、再評価、改善履歴</td>
+</tr>
+</tbody>
+</table>
+<h2 id="assessment-6">6. 規模・リスク特性に応じた評価</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>小規模・単純な組織</th>
+<th>大規模・複雑な組織</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>低リスク</td>
+<td>面談・現場確認を中心に簡素に実施</td>
+<td>拠点間の情報循環・権限・統制を確認</td>
+</tr>
+<tr>
+<td>高リスク</td>
+<td>必要な専門評価、外部専門家の活用</td>
+<td>専門評価と全社ガバナンスの双方</td>
+</tr>
+</tbody>
+</table>
+<p>リスク判定は業種・商品名だけでなく、危険源、ばく露条件、非定常作業、被害の重大性、管理状況、情報不足から行う。高リスクか不明なら専門家確認を優先し、低リスクとみなさない。評価の深度は実証で調整し、法令上必要な体制と安全水準は緩和しない。</p>
+<h2 id="assessment-7">7. 評価方法・試行入力</h2>
+<h3>成熟度の暫定判定基準</h3>
+<table>
+<thead>
+<tr>
+<th>値</th>
+<th>状態</th>
+<th>判定の考え方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>未実施</td>
+<td>必要な取組がないことを確認した</td>
+</tr>
+<tr>
+<td>1</td>
+<td>認識・検討</td>
+<td>課題の認識と対応検討の根拠あり</td>
+</tr>
+<tr>
+<td>2</td>
+<td>整備</td>
+<td>対策・体制を整えた根拠あり、運用未確認</td>
+</tr>
+<tr>
+<td>3</td>
+<td>運用</td>
+<td>実際に機能することを確認</td>
+</tr>
+<tr>
+<td>4</td>
+<td>検証・改善</td>
+<td>効果を検証し改善・更新につなげている</td>
+</tr>
+<tr>
+<td>N/A</td>
+<td>対象外</td>
+<td>対象外とする具体的理由を記録</td>
+</tr>
+<tr>
+<td>U</td>
+<td>情報不足</td>
+<td>判定に必要な証拠が不足・未確認</td>
+</tr>
+</tbody>
+</table>
+<p>同じ成熟度でも残存リスクや実効性は異なり得る。項目ごとの判定アンカーは試行により改訂する。未確認を0にせず、N/Aの濫用を防ぐ。高得点による危険の相殺、総合点・順位・信用判定は行わない。</p>
+<h3>試行入力ワークシート</h3>
+<p>HTML版では、共通31項目・専門11項目・適格性4項目について、判定、根拠、改善事項を入力できる。入力はブラウザ内でのみ処理され、保存ボタンによってCSVを出力できる。氏名・個別健康情報・企業秘密を記入しない。ページを閉じると入力は失われるため、必要に応じてCSVを保管する。入力・出力は未検証の自己診断用であり、専門家による評価を代替しない。</p>
+<div id="trial-sheet"><div class="trial"><div class="meta"><label>評価対象コード（任意）<input id="target" placeholder="例：事業場A"/></label><label>評価日<input id="date" type="date"/></label><label>評価範囲（工程・事業場）<input id="scope" placeholder="対象を明記"/></label><label>評価者の立場<select id="role"><option>自己評価</option><option>専門家による試行</option><option>その他</option></select></label></div><div class="notice"><strong>未検証の試行用。</strong> 総合点・認定・融資判定は行いません。根拠と改善事項は匿名化してください。</div><div class="check"><input checked="" id="chem" type="checkbox"/><label for="chem">化学物質管理モジュールを対象に含める（外す場合はCSVに対象外モジュールとして記録）</label></div><details data-group="GT" open=""><summary>GT｜基本的適格性（GATE）（4項目）</summary><div class="entry" data-group="GT" data-id="GT01"><div><b>GT01 切迫した危険・重大な健康影響のおそれ</b><small>現場の状態、暫定措置、危険作業の停止・隔離等の必要性</small></div><label>判定<select aria-label="GT01 判定" class="rating"><option value="U">未確認</option><option value="clear">重大な問題は確認されていない</option><option value="review">疑い・要精査</option><option value="hold">重大な問題・保留</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="GT01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="GT01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="GT" data-id="GT02"><div><b>GT02 重大な法令違反・重大な管理不備</b><small>適用法令、監督上の指摘、是正状況、専門家確認</small></div><label>判定<select aria-label="GT02 判定" class="rating"><option value="U">未確認</option><option value="clear">重大な問題は確認されていない</option><option value="review">疑い・要精査</option><option value="hold">重大な問題・保留</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="GT02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="GT02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="GT" data-id="GT03"><div><b>GT03 虚偽・隠蔽・報告への不利益取扱い</b><small>複数の情報源、報告経路、労働者の意見、対応履歴</small></div><label>判定<select aria-label="GT03 判定" class="rating"><option value="U">未確認</option><option value="clear">重大な問題は確認されていない</option><option value="review">疑い・要精査</option><option value="hold">重大な問題・保留</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="GT03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="GT03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="GT" data-id="GT04"><div><b>GT04 評価範囲・証拠・評価者の適格性</b><small>範囲明示、重要情報不足、利益相反、専門性の確認</small></div><label>判定<select aria-label="GT04 判定" class="rating"><option value="U">未確認</option><option value="clear">重大な問題は確認されていない</option><option value="review">疑い・要精査</option><option value="hold">重大な問題・保留</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="GT04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="GT04 改善事項" class="action"></textarea></label></div></div></details><details data-group="A"><summary>A｜経営・ガバナンス（4項目）</summary><div class="entry" data-group="A" data-id="A01"><div><b>A01 経営層の関与</b><small>主要リスク・改善課題を経営で扱うか</small><small>証拠例：経営会議、現場確認、決裁事例</small></div><label>判定<select aria-label="A01 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="A01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="A01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="A" data-id="A02"><div><b>A02 経営資源の配分</b><small>必要な人員・予算・時間が確保されるか</small><small>証拠例：改善予算、勤務・配置、未決課題</small></div><label>判定<select aria-label="A02 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="A02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="A02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="A" data-id="A03"><div><b>A03 意思決定</b><small>対策提案が適切に判断・実行されるか</small><small>証拠例：提案から決裁・実施までの事例、却下理由</small></div><label>判定<select aria-label="A03 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="A03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="A03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="A" data-id="A04"><div><b>A04 経営責任</b><small>安全衛生の責任と報告先が明確か</small><small>証拠例：役割図、責任者・現場への聞き取り</small></div><label>判定<select aria-label="A04 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="A04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="A04 改善事項" class="action"></textarea></label></div></div></details><details data-group="B"><summary>B｜人的アーキテクチャ（4項目）</summary><div class="entry" data-group="B" data-id="B01"><div><b>B01 専門性</b><small>リスクに必要な知識・能力が確保されるか</small><small>証拠例：実務経験、教育、判断事例、外部支援</small></div><label>判定<select aria-label="B01 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="B01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="B01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="B" data-id="B02"><div><b>B02 役割・権限</b><small>必要な判断・提案・停止等の権限があるか</small><small>証拠例：権限規程、実際の介入・相談事例</small></div><label>判定<select aria-label="B02 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="B02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="B02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="B" data-id="B03"><div><b>B03 評価・処遇</b><small>役割・責任・専門性が適切に評価されるか</small><small>証拠例：評価方針、職務・処遇の説明（個人給与不要）</small></div><label>判定<select aria-label="B03 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="B03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="B03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="B" data-id="B04"><div><b>B04 継続性</b><small>交代・退職後も機能するか</small><small>証拠例：引継ぎ、代行体制、共有資料</small></div><label>判定<select aria-label="B04 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="B04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="B04 改善事項" class="action"></textarea></label></div></div></details><details data-group="C"><summary>C｜リスク管理能力（5項目）</summary><div class="entry" data-group="C" data-id="C01"><div><b>C01 リスクの把握</b><small>主要な危険源とばく露・作業実態を把握するか</small><small>証拠例：工程・作業一覧、現場観察、労働者の意見</small></div><label>判定<select aria-label="C01 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="C01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="C01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="C" data-id="C02"><div><b>C02 リスク評価</b><small>実態に応じた評価方法・前提を選ぶか</small><small>証拠例：RA事例、前提・対象・不確実性</small></div><label>判定<select aria-label="C02 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="C02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="C02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="C" data-id="C03"><div><b>C03 対策の選択</b><small>リスク低減の優先順位に照らして対策を選ぶか</small><small>証拠例：代替・工学的対策等の比較と理由</small></div><label>判定<select aria-label="C03 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="C03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="C03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="C" data-id="C04"><div><b>C04 対策の実行</b><small>評価結果が設備・作業等の変更につながるか</small><small>証拠例：改善前後の現場、完了・未完了の記録</small></div><label>判定<select aria-label="C04 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="C04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="C04 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="C" data-id="C05"><div><b>C05 有効性の確認</b><small>効果と残存リスクを確認し見直すか</small><small>証拠例：測定・観察、再評価、未解決リスク</small></div><label>判定<select aria-label="C05 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="C05 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="C05 改善事項" class="action"></textarea></label></div></div></details><details data-group="D"><summary>D｜情報・コミュニケーション（5項目）</summary><div class="entry" data-group="D" data-id="D01"><div><b>D01 情報の管理</b><small>必要な情報の入手・更新・利用が可能か</small><small>証拠例：情報源・更新日、作業場所での参照</small></div><label>判定<select aria-label="D01 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="D01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="D01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="D" data-id="D02"><div><b>D02 情報の翻訳</b><small>作業者が理解・判断できる形で届くか</small><small>証拠例：作業者への聞き取り、表示・指示の実例</small></div><label>判定<select aria-label="D02 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="D02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="D02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="D" data-id="D03"><div><b>D03 現場からの還流</b><small>現場の問題・違和感が経営等に届くか</small><small>証拠例：報告から対応・決裁までの追跡</small></div><label>判定<select aria-label="D03 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="D03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="D03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="D" data-id="D04"><div><b>D04 経営判断の還流</b><small>決定と理由が現場に戻るか</small><small>証拠例：改善通知、現場での理解・実行</small></div><label>判定<select aria-label="D04 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="D04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="D04 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="D" data-id="D05"><div><b>D05 報告環境</b><small>不利益を恐れず相談・報告できるか</small><small>証拠例：匿名相談等、労働者の声、是正事例</small></div><label>判定<select aria-label="D05 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="D05 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="D05 改善事項" class="action"></textarea></label></div></div></details><details data-group="E"><summary>E｜教育・人材育成（4項目）</summary><div class="entry" data-group="E" data-id="E01"><div><b>E01 基礎知識</b><small>役割に応じ必要な知識があるか</small><small>証拠例：教育記録だけでなく理解の確認</small></div><label>判定<select aria-label="E01 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="E01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="E01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="E" data-id="E02"><div><b>E02 判断能力</b><small>具体的な状況で知識を使えるか</small><small>証拠例：事例問題、実地確認、相談行動</small></div><label>判定<select aria-label="E02 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="E02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="E02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="E" data-id="E03"><div><b>E03 想像力</b><small>変化・異常に伴うリスクを想像できるか</small><small>証拠例：変更時検討、異常時のシナリオ演習</small></div><label>判定<select aria-label="E03 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="E03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="E03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="E" data-id="E04"><div><b>E04 継続教育</b><small>知識・判断力を更新できるか</small><small>証拠例：再教育、変更・事故後の学習</small></div><label>判定<select aria-label="E04 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="E04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="E04 改善事項" class="action"></textarea></label></div></div></details><details data-group="F"><summary>F｜事故対応・組織学習（5項目）</summary><div class="entry" data-group="F" data-id="F01"><div><b>F01 緊急時対応</b><small>初動・救助・連絡等が機能するか</small><small>証拠例：訓練、連絡体制、実際の対応</small></div><label>判定<select aria-label="F01 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="F01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="F01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="F" data-id="F02"><div><b>F02 原因分析</b><small>個人の不注意に還元せず構造を調べるか</small><small>証拠例：事故・ヒヤリハット分析、背景要因</small></div><label>判定<select aria-label="F02 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="F02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="F02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="F" data-id="F03"><div><b>F03 再発防止</b><small>必要な改善が実施されるか</small><small>証拠例：是正計画、完了証拠、効果確認</small></div><label>判定<select aria-label="F03 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="F03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="F03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="F" data-id="F04"><div><b>F04 水平展開</b><small>知見を他の関連職場・工程に還元するか</small><small>証拠例：共有範囲、類似作業の点検</small></div><label>判定<select aria-label="F04 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="F04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="F04 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="F" data-id="F05"><div><b>F05 誠実性</b><small>事故・不適合を適切に報告し対応するか</small><small>証拠例：報告記録、労働者の声、法定報告の確認</small></div><label>判定<select aria-label="F05 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="F05 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="F05 改善事項" class="action"></textarea></label></div></div></details><details data-group="G"><summary>G｜持続性・企業間関係（4項目）</summary><div class="entry" data-group="G" data-id="G01"><div><b>G01 継続的改善</b><small>改善課題が継続的に管理されるか</small><small>証拠例：計画、期限、責任者、再評価</small></div><label>判定<select aria-label="G01 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="G01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="G01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="G" data-id="G02"><div><b>G02 投資と効率化</b><small>技術・業務改善を実効性と負担の面で選ぶか</small><small>証拠例：導入理由、効果・副作用、再投資</small></div><label>判定<select aria-label="G02 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="G02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="G02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="G" data-id="G03"><div><b>G03 取引先への配慮</b><small>発注・納期・価格が安全確保を阻害しないか</small><small>証拠例：取引条件、相談・是正、支援事例</small></div><label>判定<select aria-label="G03 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="G03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="G03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="G" data-id="G04"><div><b>G04 社会的責任</b><small>リスク・負担を他者に不当に転嫁していないか</small><small>証拠例：請負・周辺影響、苦情対応、改善事例</small></div><label>判定<select aria-label="G04 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="G04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="G04 改善事項" class="action"></textarea></label></div></div></details><details data-group="CH"><summary>CH｜化学物質管理（該当時）（11項目）</summary><div class="entry" data-group="CH" data-id="CH01"><div><b>CH01 取扱実態</b><small>取扱製品・数量・作業・場所・変化を把握するか</small><small>証拠例：在庫・工程・現物の照合、非定常作業</small></div><label>判定<select aria-label="CH01 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH01 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH01 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH02"><div><b>CH02 SDS等</b><small>安全データシート等の入手・更新・活用ができるか</small><small>証拠例：製品との対応、更新、現場での利用</small></div><label>判定<select aria-label="CH02 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH02 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH02 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH03"><div><b>CH03 法令該当性</b><small>適用法令・管理義務を把握し対応するか</small><small>証拠例：該当性判断と根拠、対応状況</small></div><label>判定<select aria-label="CH03 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH03 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH03 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH04"><div><b>CH04 RA</b><small>実際の作業と危険有害性を踏まえて評価するか</small><small>証拠例：作業別RA、前提、変更時の見直し</small></div><label>判定<select aria-label="CH04 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH04 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH04 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH05"><div><b>CH05 ばく露評価</b><small>選択した評価方法と判断根拠が妥当か</small><small>証拠例：測定・推定条件、ばらつき、限界、経皮等の経路</small></div><label>判定<select aria-label="CH05 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH05 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH05 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH06"><div><b>CH06 対策の選択・実行</b><small>代替、密閉・換気等を含め対策が実行されるか</small><small>証拠例：選定理由、現場・残存リスク</small></div><label>判定<select aria-label="CH06 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH06 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH06 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH07"><div><b>CH07 維持管理</b><small>設備や保護具が想定した性能を保つか</small><small>証拠例：点検、適合性、使用実態、故障対応</small></div><label>判定<select aria-label="CH07 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH07 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH07 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH08"><div><b>CH08 情報の翻訳</b><small>作業者が注意事項を理解し実行できるか</small><small>証拠例：作業別表示・説明、現場での確認</small></div><label>判定<select aria-label="CH08 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH08 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH08 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH09"><div><b>CH09 健康影響</b><small>必要な健康管理と異常時対応を行うか</small><small>証拠例：産業保健体制・匿名化した対応記録</small></div><label>判定<select aria-label="CH09 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH09 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH09 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH10"><div><b>CH10 緊急時対応</b><small>漏えい・火災・ばく露等への備えがあるか</small><small>証拠例：想定、資機材、訓練、連絡経路</small></div><label>判定<select aria-label="CH10 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH10 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH10 改善事項" class="action"></textarea></label></div></div><div class="entry" data-group="CH" data-id="CH11"><div><b>CH11 見直し</b><small>作業条件・知見・法令変更に対応するか</small><small>証拠例：変更管理、再評価、改善履歴</small></div><label>判定<select aria-label="CH11 判定" class="rating"><option value="U">U 情報不足・未確認</option><option value="0">0 未実施</option><option value="1">1 認識・検討</option><option value="2">2 整備</option><option value="3">3 運用</option><option value="4">4 検証・改善</option><option value="NA">N/A 対象外</option></select></label><div class="evidence"><label>判定根拠・対象外理由<textarea aria-label="CH11 判定根拠" class="reason"></textarea></label><label>改善事項・期限・残存リスク<textarea aria-label="CH11 改善事項" class="action"></textarea></label></div></div></details><div aria-live="polite" class="notice" id="trial-status"></div><div class="buttons"><button id="export" type="button">CSV出力</button><button class="secondary" id="open-all" type="button">すべて開く</button><button class="secondary" id="close-all" type="button">すべて閉じる</button><button class="secondary" id="reset" type="button">入力を消去</button></div><p class="small">入力は送信・自動保存されません。CSVは表計算ソフトで閲覧可能です。出力後も評価の妥当性は保証されません。</p></div></div>
+<h3>動的評価（記録方法）</h3>
+<p>初回の評価範囲、リスク、証拠、改善課題を基準として記録する。優先度は重大性・緊急性・残存リスクで判断し、改善計画には責任機能・期限・必要資源・検証方法を付す。次回に実施状況と効果を再確認し、条件変更があれば再評価する。災害・健康障害等の結果指標は労働時間・事業規模・報告状況等も踏まえ解釈する。事故がないことを安全の証明としない。</p>
+<table>
+<thead>
+<tr>
+<th>課題ID・前回根拠</th>
+<th>改善計画・期限・担当機能</th>
+<th>実施証拠</th>
+<th>効果・残存リスク</th>
+<th>次回確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>例 C05：効果確認が未整備</td>
+<td>対策の有効性確認方法を決定</td>
+<td>評価・測定等の記録</td>
+<td>適用条件と残存課題を確認</td>
+<td>条件変更時に再評価</td>
+</tr>
+</tbody>
+</table>
+<h2 id="assessment-8">8. 評価者の専門性と評価ガバナンス</h2>
+<p>民間主導（金融・産業界）でコンソーシアム等の試行体制を設計し、学術・実務・労働者代表等が基準の検討に参画する。独立した評価機構の設立を選択肢とし、最初から新法人を必須としない。</p>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>主体候補</th>
+<th>独立性・品質の要件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基準策定・更新</td>
+<td>多分野の委員会</td>
+<td>透明な改訂、利害の申告、労働者の参画</td>
+</tr>
+<tr>
+<td>評価</td>
+<td>研修を受けた評価者・専門家</td>
+<td>分野に応じた能力、証拠・判断根拠、現場確認</td>
+</tr>
+<tr>
+<td>品質保証</td>
+<td>評価担当から独立した審査機能</td>
+<td>再評価、評価者間の一致確認、異議申立て</td>
+</tr>
+<tr>
+<td>結果利用</td>
+<td>金融・保険・調達、企業</td>
+<td>利用目的・範囲、守秘、差別・不当な排除防止</td>
+</tr>
+</tbody>
+</table>
+<p>評価と助言・製品販売・融資の利害を管理し、自己の業務の評価や成功報酬型の認定を避ける。費用負担が評価結果に影響しない仕組み、評価者の研修・校正・更新、苦情処理、個人情報保護、アクセス制御を検討する。労働者の意見収集では報告者の保護を前提とする。</p>
+<p>CRO（Chief Risk Officer）・CRM（Chief Risk Manager、本構想での呼称）は企業に必要な機能として評価する。新たな行政資格や一律配置を前提にせず、知識体系（BOK）、能力評価、継続教育、兼務・外部支援等で機能確保を検討する。法令上の資格・選任・事業者責任は維持する。</p>
+<h2 id="assessment-9">9. 金融・保険・調達との接続</h2>
+<table>
+<thead>
+<tr>
+<th>評価</th>
+<th>主な対象</th>
+<th>利用上の注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安全衛生評価</td>
+<td>実効性・組織能力・改善・残存リスク</td>
+<td>専門性、評価範囲、証拠・不確実性を明示</td>
+</tr>
+<tr>
+<td>経営・金融評価</td>
+<td>財務・事業継続・信用・資金需要</td>
+<td>独立した専門判断。安全衛生評価から自動判定しない</td>
+</tr>
+</tbody>
+</table>
+<p>優良企業への評価・優遇と、改善を必要とする企業への資金供給・伴走支援を区別する。調達ではリスクに応じた要求と是正・支援を組み合わせ、重大な不適合や改善拒否は慎重に扱う。評価制度が形骸化したり、費用が取引先に一方的に転嫁されたりしないよう検証する。金融商品、金利、引受条件、認定基準は未決定である。</p>
+<h2 id="assessment-10">10. 民間主導による実証・社会実装</h2>
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>検証内容</th>
+<th>到達条件（案）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>試作（現在）</td>
+<td>項目と判定方法の仮案</td>
+<td>共同検討資料の提示</td>
+</tr>
+<tr>
+<td>レビュー</td>
+<td>安全衛生・金融・産業・労働者の視点</td>
+<td>項目の必要性・理解性・重複・証拠と負担の合意</td>
+</tr>
+<tr>
+<td>パイロット</td>
+<td>規模・リスクの異なる事業場で自己評価と独立評価</td>
+<td>評価者間の差、欠測、所要工数、実態との整合を確認</td>
+</tr>
+<tr>
+<td>改善・追跡</td>
+<td>改善計画と効果・残存リスク</td>
+<td>評価が実際の改善に寄与するか、意図しない影響を検証</td>
+</tr>
+<tr>
+<td>接続実証</td>
+<td>金融・調達上の有用性、情報保護、運営費</td>
+<td>利用条件と独立性を確認、必要に応じて評価制度を再設計</td>
+</tr>
+</tbody>
+</table>
+<p>試行では評価者が独立に判定した結果の一致度（例：順序尺度の重み付きκ等）、証拠の再現性、回答負担、欠測・対象外の偏りを検討する。現場のリスク低減と成熟度の関係、金融指標との関連は交絡・選択バイアスを考慮して分析する。相関を因果効果とみなさない。対象数・期間・費用・日程は共同研究計画で決める。</p>
+<h2 id="assessment-11">11. 未解決の問い・今後の検討課題</h2>
+<ul>
+<li>項目は業種・組織・労働者の多様性に対して妥当か。必要な専門モジュールと境界は何か。</li>
+<li>評価者に必要な専門性は何か。判定基準・証拠・重大不適合の扱いをどう校正するか。</li>
+<li>評価結果を誰にどこまで開示するか。独立した評価機構の財源、人事、審査の仕組みはどうするか。</li>
+<li>改善支援と優遇をどう分け、認証や評価の目的化を防ぐか。中小企業の負担をどう抑えるか。</li>
+<li>安全衛生評価と金融評価の関連をどう検証するか。評価が労働者の安全・健康に寄与したかをどう測るか。</li>
+</ul>
+<h2 id="assessment-12">12. 参考資料・改訂履歴</h2>
+<h3 id="references">参考資料（参照枠組み）</h3>
+<ol class="source-list">
+<li id="ref-1">ISO. ISO 45001:2018. <a href="https://www.iso.org/standard/45001">https://www.iso.org/standard/45001</a></li>
+<li id="ref-2">ILO. Guidelines on occupational safety and health management systems, ILO-OSH 2001. <a href="https://www.ilo.org/publications/guidelines-occupational-safety-and-health-management-systems-ilo-osh-2001">https://www.ilo.org/publications/guidelines-occupational-safety-and-health-management-systems-ilo-osh-2001</a></li>
+<li id="ref-3">厚生労働省「安全衛生優良企業公表制度」 <a href="https://anzeninfo.mhlw.go.jp/shindan/shindan_index.html">https://anzeninfo.mhlw.go.jp/shindan/shindan_index.html</a></li>
+<li id="ref-4">経済産業省「健康経営優良法人認定制度」 <a href="https://www.meti.go.jp/press/2025/03/20260309002/20260309002.html">https://www.meti.go.jp/press/2025/03/20260309002/20260309002.html</a></li>
+<li id="ref-5">厚生労働省「第14次労働災害防止計画」 <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000197308.html">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000197308.html</a></li>
+<li id="ref-6">UNEP FI. Impact Protocol. <a href="https://www.unepfi.org/impact/impact-protocol/">https://www.unepfi.org/impact/impact-protocol/</a></li>
+<li id="ref-7">ILO. A safe and healthy working environment is a fundamental principle and right at work. <a href="https://www.ilo.org/publications/safe-and-healthy-working-environment-fundamental-principle-and-right-work">https://www.ilo.org/publications/safe-and-healthy-working-environment-fundamental-principle-and-right-work</a></li>
+<li id="ref-8">健康経営優良法人認定事務局「健康経営優良法人2027（大規模法人部門）認定要件」 <a href="https://kenko-keiei.jp/wp-content/themes/kenko_keiei_cms/files/2027_dai_ninteiyoken.pdf">https://kenko-keiei.jp/wp-content/themes/kenko_keiei_cms/files/2027_dai_ninteiyoken.pdf</a></li><li id="ref-9">健康経営優良法人認定事務局「健康経営優良法人2027（中小規模法人部門）認定要件」 <a href="https://kenko-keiei.jp/wp-content/themes/kenko_keiei_cms/files/2027_chu_ninteiyoken.pdf">https://kenko-keiei.jp/wp-content/themes/kenko_keiei_cms/files/2027_chu_ninteiyoken.pdf</a></li><li id="ref-10">厚生労働省「職場のあんぜんサイト：労働衛生の3管理」 <a href="https://anzeninfo.mhlw.go.jp/yougo/yougo28_1.html">https://anzeninfo.mhlw.go.jp/yougo/yougo28_1.html</a></li></ol>
+<h3>v0.2｜2026年12月12日</h3>
+<p><strong>新たに生じた問い</strong>：健康経営と重複する評価をどう扱い、労働衛生を含む全産業のリスクをどう評価するか。</p>
+<p><strong>検討を通じて得られた視点</strong>：既存資料を確認の上で再利用し、認定と実効性を区別する。評価負担・情報保護・専門評価の追加価値を検証する。</p>
+<p><strong>構想への反映</strong>：対象範囲、健康経営との対応候補、証拠の再利用と非相殺、将来の専門モジュールを追記。試行46項目と判定ロジックはv0.1を継承し、配点・認証・金融判断は未確定。</p>
+<h3>v0.1｜2026年12月12日</h3>
+<p><strong>新たに生じた問い</strong>：誰が、何を、どのような専門性と独立性の下で評価するのか。民間主導で評価を実装できるか。</p>
+<p><strong>検討を通じて得られた視点</strong>：適格性・共通・専門・動的評価の分離、規模とリスクの区別、評価と利用の機能分離、改善支援、CRO／CRMの機能重視。</p>
+<p><strong>構想への反映</strong>：適格性4項目、共通31項目、化学物質管理11項目、成熟度判定案、証拠例、試行入力・CSV出力、評価ガバナンス・実証ロードマップを初期試作。項目・判定基準・配点・運営主体は未検証・未確定。</p>
+<p><a href="../">エコシステム構想 v4.2へ戻る</a></p></main></div><script>(()=>{const sheet=document.querySelector('.trial');const q=s=>sheet.querySelector(s), all=s=>Array.from(sheet.querySelectorAll(s));const chem=q('#chem');const entries=all('.entry');q('#date').value=new Date().toLocaleDateString('sv-SE');function active(){return entries.filter(e=>e.dataset.group!=='CH'||chem.checked)}function update(){const ch=q('details[data-group="CH"]');ch.hidden=!chem.checked;const es=active();const gate=es.filter(e=>e.dataset.group==='GT').map(e=>e.querySelector('select').value);let gs=gate.includes('hold')?'重大な問題あり：通常評価の確定を保留':gate.some(v=>v!=='clear')?'未確認・要精査：追加確認が必要':'入力上は重大な問題を確認していない（適格性の保証ではない）';let rated=es.filter(e=>e.querySelector('select').value!=='U');let missing=rated.filter(e=>!e.querySelector('.reason').value.trim());entries.forEach(e=>e.classList.toggle('missing',missing.includes(e)));let profiles=['A','B','C','D','E','F','G','CH'].filter(k=>k!=='CH'||chem.checked).map(k=>{let arr=es.filter(e=>e.dataset.group===k).map(e=>e.querySelector('select').value);return k+' '+arr.filter(v=>v!=='U').length+'/'+arr.length+'（対象外 '+arr.filter(v=>v==='NA').length+'）'});q('#trial-status').textContent='適格性：'+gs+'。入力済み '+rated.length+'/'+es.length+' 項目。根拠未記入 '+missing.length+' 件。領域別入力状況：'+profiles.join(' / ');return missing}sheet.addEventListener('input',update);sheet.addEventListener('change',update);q('#open-all').onclick=()=>all('details').filter(d=>!d.hidden).forEach(d=>d.open=true);q('#close-all').onclick=()=>all('details').forEach(d=>d.open=false);q('#reset').onclick=()=>{if(!confirm('入力を消去しますか？'))return;entries.forEach(e=>{e.querySelector('select').value='U';e.querySelectorAll('textarea').forEach(t=>t.value='')});q('#target').value='';q('#scope').value='';q('#role').selectedIndex=0;chem.checked=true;update()};q('#export').onclick=()=>{let missing=update();if(missing.length&&!confirm('根拠未記入の項目があります。未完成の試行記録として出力しますか？'))return;let rows=[['版','評価対象コード','評価日','範囲','評価者の立場','ID','項目','判定','根拠','改善事項','注意']];for(let e of entries){let excluded=e.dataset.group==='CH'&&!chem.checked;rows.push(['SMAF v0.2',q('#target').value,q('#date').value,q('#scope').value,q('#role').value,e.dataset.id,e.querySelector('b').textContent,excluded?'MODULE_NA':e.querySelector('select').value,excluded?'モジュール対象外（入力者選択）':e.querySelector('.reason').value,excluded?'':e.querySelector('.action').value,'未検証の試行記録・認定等に使用不可'])}let csv='\ufeff'+rows.map(row=>row.map(v=>{v=String(v);if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='SMAF_v0.2_trial.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};update()})();
+const links=document.querySelectorAll(".sidebar nav a");if("IntersectionObserver" in window){const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.hash==="#"+e.target.id))},{rootMargin:"0px 0px -70% 0px"});document.querySelectorAll("main h1[id],main h2[id]").forEach(n=>ob.observe(n));}</script><script>
+(()=>{const btn=document.getElementById('mobile-toc-open'),dlg=document.getElementById('mobile-toc-dialog'),close=document.getElementById('mobile-toc-close');const mq=matchMedia('(max-width:1000px), (max-width:1200px) and (pointer:coarse)');
+function shut(){if(dlg.open)dlg.close();}
+btn.addEventListener('click',()=>{if(!dlg.open){dlg.showModal();btn.setAttribute('aria-expanded','true');document.body.classList.add('mobile-toc-open');}});
+close.addEventListener('click',shut);dlg.addEventListener('close',()=>{btn.setAttribute('aria-expanded','false');document.body.classList.remove('mobile-toc-open');});
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut();}const a=e.target.closest('a[href]');if(a)shut();});
+mq.addEventListener('change',e=>{if(!e.matches)shut();});
+const links=Array.from(dlg.querySelectorAll('nav a[href^="#"]'));if('IntersectionObserver' in window){const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));},{rootMargin:'-65px 0px -65% 0px'});links.forEach(a=>{const n=document.getElementById(a.hash.slice(1));if(n)ob.observe(n);});}
+const idx=document.getElementById('diagram-index-title');if(idx&&idx.tagName==='DETAILS'){document.querySelectorAll('a[href="#diagram-index-title"]').forEach(a=>a.addEventListener('click',()=>{idx.open=true;}));if(location.hash==='#diagram-index-title')idx.open=true;}
+})();
+</script></body></html>
