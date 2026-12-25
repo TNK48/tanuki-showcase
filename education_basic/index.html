@@ -149,13 +149,117 @@
     .draft-banner,.sidebar,.mobile-bar,.memo,.diff,.draft-only{display:none} .page{margin-left:0}
     details{display:block} details>*{display:block}
   }
+
+  /* ===== v0.8：スライド表示（試行） ===== */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .slide-only{display:none}
+  .slide-launch-wrap{margin:-4px 0 16px}
+  .slide-launch{font-size:14px;font-weight:700;padding:8px 14px;border:none;background:var(--accent);color:#fff;border-radius:8px;cursor:pointer}
+  .slide-launch:hover{filter:brightness(1.08)}
+  .slide-launch-note{font-size:12px;color:var(--sub);margin-left:8px}
+  .ext-link{display:inline-block;margin-top:4px;padding:6px 12px;border:1px solid var(--link);border-radius:6px;text-decoration:none;font-size:14px}
+  .ext-link::after{content:" ↗"}
+  .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  .numbers div{background:var(--soft);border-radius:8px;padding:12px;text-align:center}
+  .numbers b{display:block;font-size:26px;color:var(--accent);line-height:1.3}
+  .numbers span{font-size:13px;color:var(--sub)}
+  .flow{display:flex;align-items:stretch;gap:10px;margin:16px 0;flex-wrap:wrap}
+  .flow div{flex:1 1 0;min-width:140px;background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.6}
+  .flow .arrow{flex:0 0 auto;min-width:0;background:none;padding:0;align-self:center;font-size:22px;color:var(--accent)}
+  .sim{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 20px;background:#fff}
+  .sim label{display:block;font-size:14px;margin:4px 0 0}
+  .sim input[type=range]{width:100%}
+  .sim .status{font-weight:700;margin:8px 0 0;font-size:15px}
+  .sim .status.ok{color:#2e7d32} .sim .status.ng{color:var(--accent)}
+  .sim button{font-size:13px;padding:3px 10px;border:1px solid #999;background:#fff;border-radius:6px;cursor:pointer;margin-top:6px}
+  @media print{ .slide-launch-wrap,.deck-ui,.sim input,.sim button{display:none !important} }
+
+  body.present{background:#111;overflow:hidden;min-height:max(100vh, calc(100vw * 9 / 16))}
+  body.present .sidebar, body.present .mobile-bar, body.present .draft-banner, body.present header.site,
+  body.present .authors, body.present footer{display:none}
+  body.present .page{margin:0}
+  body.present .wrap{max-width:none;padding:0}
+  body.present main > *:not(.deck-host), body.present .deck-host > *:not(.deck-active),
+  body.present .deck-active > *:not(.slide){display:none}
+  body.present .slide{display:none}
+  body.present .slide.current{
+    display:block;position:fixed;left:50%;top:50%;width:1280px;height:720px;
+    transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;
+    background:#fff;padding:56px 80px 64px;overflow:hidden;font-size:32px;line-height:1.6;color:var(--ink)}
+  body.present .slide, body.present .slide *{-webkit-text-size-adjust:none;text-size-adjust:none}
+  body.present .slide .slide-only{display:block}
+  body.present .slide > p:not(.slide-only):not(.show), body.present .slide > .note,
+  body.present .slide .memo, body.present .slide-launch-wrap{display:none}
+  body.present .slide h3, body.present .slide h4, body.present .slide .slide-head{
+    font-size:1.45em;font-weight:700;border:none;border-left:10px solid var(--accent);padding:0 0 0 18px;margin:0 0 .6em;line-height:1.35}
+  body.present .key{font-size:1.2em;font-weight:700;margin:0 0 .7em;line-height:1.5}
+  body.present .key em{font-style:normal;color:var(--accent)}
+  body.present .box, body.present .todo{font-size:.9em;margin:.4em 0}
+  body.present .box .box-title, body.present .todo .box-title{font-size:1em}
+  body.present .scene{font-size:1.25em;margin:1em 0;padding:.8em 1em}
+  body.present .scene-label{font-size:.6em}
+  body.present ul.keys{padding-left:1.2em}
+  body.present ul.keys li{font-size:0;margin:.55em 0}
+  body.present ul.keys li strong{font-size:36px}
+  body.present ul.keys li::marker{font-size:36px}
+  body.present .slide figure{margin:0}
+  body.present .slide figcaption{display:none}
+  body.present .sim{font-size:22px;margin:0} body.present .sim label{font-size:22px} body.present .sim .status{font-size:24px}
+  body.present .numbers b{font-size:56px} body.present .numbers span{font-size:22px}
+  body.present .flow div{font-size:28px;padding:18px 20px}
+  body.present .flow .arrow{font-size:36px}
+  body.present .qtype{font-size:18px}
+  body.present .slide details{font-size:.95em}
+  body.present .ext-link{font-size:22px;padding:8px 18px}
+  body.present .deck-end{font-size:20px;color:var(--sub);margin-top:1.2em}
+  body.present .slide.split.current{display:grid;grid-template-columns:0.85fr 1.4fr;column-gap:36px;align-content:start}
+  body.present .split > *{grid-column:1}
+  body.present .split > h4, body.present .split > .slide-head{grid-column:1 / -1}
+  body.present .split > figure{grid-column:2;grid-row:2 / span 8}
+  body.present .split figure svg{max-height:580px;width:100% !important;max-width:none !important}
+  body.present .slide.cover.current{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#fff 60%,var(--accent-soft))}
+  .cover .kicker{font-size:24px;color:var(--sub);margin:0 0 12px}
+  .cover .deck-title{font-size:64px;font-weight:700;line-height:1.3;margin:0}
+  .cover .deck-sub{font-size:32px;color:var(--accent);margin:12px 0 0}
+
+  .deck-ui{display:none}
+  body.present .deck-ui{display:block}
+  .progress{position:fixed;left:0;bottom:0;height:5px;background:var(--accent);z-index:60;transition:width .2s}
+  .deck-nav{position:fixed;right:12px;bottom:14px;z-index:60;display:flex;gap:6px;align-items:center;opacity:.25;transition:opacity .2s}
+  .deck-nav:hover{opacity:1}
+  .deck-nav button{font-size:14px;padding:6px 10px;border:1px solid #666;background:#222;color:#eee;border-radius:6px;cursor:pointer;white-space:nowrap}
+  .deck-nav .count{color:#ccc;font-size:13px;margin:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media (hover:none){ .deck-nav{opacity:.85} .deck-nav button{font-size:16px;padding:10px 14px} .deck-nav [data-action=presenter]{display:none} }
+  .notes-panel{display:none;position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#fffbe6;
+               border-top:3px solid #e0b400;padding:14px 22px 24px;font-size:17px;line-height:1.75;z-index:55;color:var(--ink)}
+  body.show-notes .notes-panel{display:block}
+  .notes-panel h5{margin:0 0 6px;font-size:14px;color:#7a6000}
+  .blackout{display:none;position:fixed;inset:0;background:#000;z-index:70}
+  body.black .blackout{display:block}
+  .hint{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;
+        font-size:15px;padding:8px 16px;border-radius:8px;z-index:80;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+  .hint.hide{opacity:0}
+
+  body.presenter-view{background:#1f2933;color:#eee;overflow:auto}
+  body.presenter-view > *:not(.presenter){display:none !important}
+  .presenter{display:none}
+  body.presenter-view .presenter{display:grid;grid-template-columns:1fr 320px;gap:18px;padding:18px;min-height:100vh}
+  .presenter .now{font-size:15px;color:#9fb3c8}
+  .presenter .title-now{font-size:26px;font-weight:700;margin:4px 0 12px;color:#fff}
+  .presenter .notes{background:#fffbe6;color:#1f2933;border-radius:8px;padding:16px 20px;font-size:20px;line-height:1.8}
+  .presenter .notes p{margin:0 0 .8em}
+  .presenter .side{background:#2b3a48;border-radius:8px;padding:14px}
+  .presenter .timer{font-size:42px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+  .presenter .next{margin-top:16px;font-size:15px;color:#9fb3c8}
+  .presenter .next b{display:block;color:#fff;font-size:18px;margin-top:4px}
+  .presenter button{font-size:16px;padding:8px 14px;margin:12px 6px 0 0;border:none;border-radius:6px;cursor:pointer}
 </style>
 </head>
 <body>
 
 <aside class="sidebar" id="sidebar" aria-label="目次">
   <p class="title">化学物質の安全衛生<br>Web版テキスト</p>
-  <span class="tag">下書き v0.6（2026年12月12日）</span>
+  <span class="tag">下書き v0.8（2026年12月25日）</span>
   <nav>
   <ol>
     <li><a href="#authors">執筆者</a></li>
@@ -177,6 +281,7 @@
         <li><a href="#s2-4">2.4 禁水性物質（アルカリ金属）</a></li>
         <li><a href="#s2-5">2.5 高圧ガスと液化ガス</a></li>
         <li><a href="#s2-6">2.6 爆発を防ぐ</a></li>
+        <li><a href="#s2-7">2.7 反応の暴走を防ぐ</a></li>
         <li><a href="#s2-sum">第2章のまとめ</a></li>
         <li><a href="#s2-quiz">確認問題</a></li>
       </ol>
@@ -219,8 +324,9 @@
         <li><a href="#s6-3">6.3 熱と低温：やけどと凍傷</a></li>
         <li><a href="#s6-4">6.4 圧力：破裂と飛散</a></li>
         <li><a href="#s6-5">6.5 電気と、動く・回る機器</a></li>
-        <li><a href="#s6-6">6.6 転ぶ・落ちる・倒れる</a></li>
-        <li><a href="#s6-7">6.7 身なりと働き方</a></li>
+        <li><a href="#s6-6">6.6 強い磁場と光：NMRとレーザー</a></li>
+        <li><a href="#s6-7">6.7 転ぶ・落ちる・倒れる</a></li>
+        <li><a href="#s6-8">6.8 身なりと働き方</a></li>
         <li><a href="#s6-sum">第6章のまとめ</a></li>
         <li><a href="#s6-quiz">確認問題</a></li>
       </ol>
@@ -231,6 +337,7 @@
   <div class="side-tools">
     <button class="memo-toggle" type="button" id="memoToggle">作業用の情報を隠す</button>
     <p class="draft-note-small">隠すと、公開版に近い見た目になる（下書きメモ・スライドとの差異・改訂履歴）。</p>
+    <p class="draft-note-small">2.7は、節の見出しの下の「▶ この節をスライドで見る」から、発表用のスライドとしても見られる（試行）。</p>
   </div>
 </aside>
 
@@ -254,16 +361,17 @@
     <table>
       <thead><tr><th scope="col">担当</th><th scope="col">氏名</th><th scope="col">所属</th></tr></thead>
       <tbody>
-        <tr><td><a href="#ch1">第1章</a></td><td>（調整中）</td><td>—</td></tr>
+        <tr><td><a href="#ch1">第1章</a></td><td>貴志 孝洋</td><td>筑波大学 環境安全管理室</td></tr>
         <tr><td><a href="#ch2">第2章</a></td><td>貴志 孝洋</td><td>筑波大学 環境安全管理室</td></tr>
-        <tr><td><a href="#ch3">第3章</a></td><td>（調整中）</td><td>—</td></tr>
-        <tr><td><a href="#ch4">第4章</a></td><td>（調整中）</td><td>—</td></tr>
-        <tr><td><a href="#ch5">第5章</a></td><td>（調整中）</td><td>—</td></tr>
-        <tr><td><a href="#ch6">第6章</a></td><td>（調整中）</td><td>—</td></tr>
+        <tr><td rowspan="2"><a href="#ch3">第3章</a></td><td>片山 謙吾</td><td>熊本大学 環境安全センター 安全支援室</td></tr>
+        <tr><td>鈴田 佳子</td><td>国立研究開発法人 物質・材料研究機構 安全・施設管理部門 安全管理室</td></tr>
+        <tr><td><a href="#ch4">第4章</a></td><td>水口 裕尊</td><td>東京大学 大学院農学生命科学研究科・農学部 環境安全管理室</td></tr>
+        <tr><td><a href="#ch5">第5章</a></td><td>貴志 孝洋</td><td>筑波大学 環境安全管理室</td></tr>
+        <tr><td><a href="#ch6">第6章</a></td><td>貴志 孝洋</td><td>筑波大学 環境安全管理室</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="memo">氏名・所属・担当は仮。所属の書き方（部局名まで／職名を入れるか）は執筆者間でそろえる。</div>
+  <div class="memo">執筆者と担当は2026年12月25日に確定。所属は、氏名の姓と名の間と、機関名・部局名の間を半角スペースでそろえた（各執筆者に表記を確認する）。職名を入れるかは執筆者間で決める。</div>
 </section>
 
 
@@ -273,7 +381,7 @@
 <!-- ===================== 第1章（外枠のみ） ===================== -->
 <section class="chapter" id="ch1" aria-labelledby="ch1-title">
   <h2 id="ch1-title">第1章 化学物質の危険性・有害性とリスク</h2>
-  <p class="byline">執筆：（調整中）</p>
+  <p class="byline">執筆：貴志 孝洋（筑波大学 環境安全管理室）</p>
   <details class="diff">
     <summary>スライド「化学物質安全衛生教育」との差異（作業用・公開版では非表示）</summary>
     <div class="table-wrap"><table>
@@ -283,6 +391,7 @@
         <tr><td>1.1 用語</td><td>「潜在リスク」「危険リスク」「健康リスク」</td><td>「ハザード（危険性・有害性）」と「リスク」に整理</td><td>性質と起こりやすさ・大きさを区別するため（執筆要項4章）</td></tr>
         <tr><td>1.1 リスクの定義</td><td>なし</td><td>「どんな被害が、どのくらい起こりやすく、起きたらどれほど大きいか」。アセトンの例で説明</td><td>レビューの指摘（ばく露と起こりやすさの混同、被害の大きさの欠落）</td></tr>
         <tr><td>1.2 法令</td><td>女性労働基準規則を労働安全衛生法の下に配置</td><td>労働基準法に基づく規則として整理</td><td>根拠法の誤り</td></tr>
+        <tr><td>1.2 法令（v0.7）</td><td>法令名の一覧</td><td>毒劇法・安衛法・消防法の管理上の要点と、表1-3「管理の失敗」を追加</td><td>体への被害だけでなく、紛失・盗難・ため込み・無断の廃棄といった管理の失敗もリスクであることを示すため</td></tr>
         <tr><td>1.3 UCLA事故</td><td>白衣未着用・シリンジの形式・化繊の服</td><td>訓練・手順・保護具の管理の不備も追加</td><td>器具を替えれば防げたと読まれないため</td></tr>
         <tr><td>1.3 シラン事故</td><td>「漏れて充満、自然発火」</td><td>「モノシラン容器の爆発・破裂」（詳細は第2章）</td><td>事故データベースの記載と異なっていたため</td></tr>
         <tr><td>1.3 胆管がん</td><td>「ジクロロプロペン」「労災認定17名」</td><td>「1,2-ジクロロプロパン」。人数は時点を確認して記載</td><td>物質名の誤記。人数の時点が不明</td></tr>
@@ -301,7 +410,7 @@
     <p>この章で学ぶこと</p>
     <ul>
       <li>ハザード（危険性・有害性）とリスクの違い</li>
-      <li>化学物質の保管・使用・廃棄に関わる法令の全体像</li>
+      <li>化学物質の保管・使用・廃棄に関わる法令の全体像と、管理の失敗が招くリスク</li>
       <li>大学の研究室で実際に起きた事故と、そこから得られる教訓</li>
       <li>「法令で決められた物質だけを守る」管理から、自ら調べて対策を決める「自律的な管理」への転換</li>
     </ul>
@@ -331,6 +440,7 @@
   </div>
 
   <p>注意したいのは、危険性がよく分かっている物質は多い一方で、有害性、特に長い期間をかけて現れる影響（がんなど）が十分に分かっていない物質も多いことである。「有害性の情報がない」ことは「安全である」ことを意味しない。後から有害性が明らかになった例は、1.3で紹介する。</p>
+  <p>また、化学物質のリスクは、人や環境への直接の被害だけではない。なくす、盗まれる、ため込む、決められた方法をとらずに捨てるといった<strong>管理の失敗</strong>も、それ自体がリスクになる（1.2）。</p>
   <div class="memo">図1-1（ハザードとリスクの関係図）を作るかどうか要検討。</div>
   <div class="memo">v0.6で第6章「実験室のリスク」（化学物質以外の危険）を新設。第1章に、化学物質以外も含めた全体像と第6章への道案内を短く置くかは未決。</div>
 
@@ -352,6 +462,99 @@
 
   <p>たとえばトルエンは、消防法の危険物（第4類）、毒劇法の劇物、有機則の有機溶剤、化管法の指定化学物質にあたる。ある1つの法令の基準だけを見ていると、別の法令で求められていることを見落とす。法令の詳しい内容は、それぞれの章で扱う。</p>
   <div class="memo">トルエンの該当法令はスライドにない追記。各法令の区分を最新の法令で確認。化管法・化審法の正式名称は脚注にするか担当判断。</div>
+
+  <h4 id="s1-2-1">体への被害だけがリスクではない</h4>
+  <p>第2章から第4章で扱うのは、火災・爆発、健康障害、環境の汚染といった、化学物質が人や環境に直接与える被害である。これに加えて、化学物質には<strong>管理の失敗</strong>というリスクがある。毒物がなくなる、燃えやすい溶剤を部屋にため込む、決められた方法をとらずに捨てる。その時点ではだれもけがをしていなくても、盗まれた毒物が悪用される、火災が起きたときに被害が大きくなる、といった形で、実験室の外の人まで巻き込むおそれがある。法令違反として、研究室や大学の活動が止まることもある。</p>
+  <p>表1-3に、覚えておきたい法令と、管理の失敗の例をまとめる。</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>表1-3　覚えておきたい法令と、管理の失敗の例</caption>
+      <thead><tr><th scope="col">法令</th><th scope="col">何を守るための法令か</th><th scope="col">管理の失敗の例</th><th scope="col">詳しく</th></tr></thead>
+      <tbody>
+        <tr><td>毒物及び劇物取締法</td><td>毒物・劇物による健康被害を、使う人だけでなく社会全体で防ぐ</td><td>なくす、盗まれる、黙って捨てる、鍵をかけずに保管する、飲み物の容器に入れる</td><td><a href="#s1-2-2">1.2</a></td></tr>
+        <tr><td>労働安全衛生法</td><td>化学物質を扱う人の健康と安全</td><td>表示のない容器に小分けする、決められた設備を使わない、決められた健康診断を受けない</td><td><a href="#s1-2-3">1.2</a>、<a href="#ch5">第5章</a></td></tr>
+        <tr><td>消防法</td><td>火災の予防と、火災による被害を小さくすること</td><td>溶剤をため込む、決められた保管場所以外に置く、廊下や通路に置く</td><td><a href="#s1-2-4">1.2</a>、<a href="#s2-2">2.2</a></td></tr>
+        <tr><td>高圧ガス保安法</td><td>高圧ガスによる災害の防止</td><td>ボンベを固定しない、使わないボンベを置いたままにする</td><td><a href="#s2-5">2.5</a></td></tr>
+        <tr><td>化学物質排出把握管理促進法（化管法）</td><td>環境に出る化学物質の量の把握</td><td>使った量や捨てた量を記録しない</td><td><a href="#ch4">第4章</a></td></tr>
+        <tr><td>廃棄物処理法、水質汚濁防止法、下水道法など</td><td>生活環境の保全</td><td>実験廃液を流しに流す、中身を書かずに廃液を出す</td><td><a href="#ch4">第4章</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 id="s1-2-2">毒物及び劇物取締法：なくさない・盗まれない・勝手に捨てない</h4>
+  <p><strong>毒物及び劇物取締法</strong>（毒劇法）は、毒性の強い物質を<strong>毒物</strong>、それに次ぐ物質を<strong>劇物</strong>に指定し、保健衛生上の見地から、製造・販売から保管・廃棄までを取り締まる法律である。毒物の中でも特に毒性の強いものは<strong>特定毒物</strong>とされ、研究で使うには許可が必要になる。実験室では、シアン化カリウム（毒物）や、塩酸・硫酸・メタノール・トルエン（劇物）など、身近な試薬の多くがこの法律の対象である（濃度によって対象から外れるものもある）。</p>
+  <p>毒劇法が求める管理の中心は、毒物・劇物を<strong>決められた人の管理の外に出さない</strong>ことである。</p>
+  <ul>
+    <li><strong>表示</strong>：容器には「医薬用外」の文字と、毒物は赤地に白い文字で「毒物」、劇物は白地に赤い文字で「劇物」と表示する。保管する場所にも「医薬用外毒物」「医薬用外劇物」と表示する。</li>
+    <li><strong>盗難・紛失の防止</strong>：盗まれたりなくなったりしないように、必要な措置をとる。国の通知では、鍵をかけられる専用の保管庫に保管し、使った量や在庫を記録して管理することが求められている。</li>
+    <li><strong>飲食物の容器を使わない</strong>：ペットボトルなど、飲み物や食べ物の容器として使われる物に入れてはならない。誤って飲む事故を防ぐためである。</li>
+    <li><strong>廃棄の基準</strong>：決められた技術上の基準に従わなければ、廃棄してはならない。流しに流したり、ごみに混ぜたりしない。</li>
+    <li><strong>事故の届出</strong>：毒物・劇物が飛び散ったり流れ出したりして、多くの人に危害が及ぶおそれがあるときは、直ちに保健所・警察署・消防機関に届け出る。盗まれたりなくなったりしたときは、直ちに警察署に届け出る。</li>
+  </ul>
+  <div class="box law">
+    <p class="box-title">法令のポイント　毒物及び劇物取締法の主な規定（要旨）</p>
+    <ul>
+      <li>第11条：盗難・紛失の防止、飛散・流出などの防止、飲食物の容器を使うことの禁止</li>
+      <li>第12条：容器と保管場所の表示</li>
+      <li>第15条の2：廃棄の方法</li>
+      <li>第16条の2：事故の際の措置と届出、盗難・紛失の際の届出</li>
+      <li>第22条第5項：毒物劇物営業者などでない者が、毒物・劇物を業務上扱う場合（大学の研究室など）にも、第11条、第12条第1項・第3項、第16条の2などを準用する</li>
+    </ul>
+  </div>
+  <div class="memo">準用の範囲は厚生労働省の解説ページ（参考資料[5]）で確認済み（第11条、第12条第1項・第3項、第16条の2など）。条文の原文はe-Govで最終確認する。「鍵をかけられる専用の保管庫」「使用量・在庫の記録」は通知（「毒物及び劇物の保管管理について」昭和52年）の記載を確認し、参考資料に入れる。国内の盗難・紛失の事例を入れる場合は一次資料で確認する。</div>
+  <p>届出が必要かどうかの判断と届出は、大学（担当者）が行う。実験をする一人ひとりに求められるのは、次のような「管理の穴」を作らないこと、そして穴に気づいたらすぐに知らせることである。</p>
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>毒物・劇物は、使い終わったらすぐに専用の保管庫に戻し、鍵をかける。使っている途中でも、その場を離れるときは出しっぱなしにしない。</li>
+      <li>保管庫の鍵は、学内のルールに従って管理する。鍵を差したままにしない。</li>
+      <li>使った量を、学内のルールに従って記録する。</li>
+      <li>在庫が記録と合わない、容器が見当たらないときは、自分で探し回ったり記録を書き直したりせず、すぐに担当者に知らせる。</li>
+      <li>残った毒物・劇物や、それを含む廃液を、流しに流したりごみに捨てたりしない。</li>
+    </ul>
+  </div>
+
+  <h4 id="s1-2-3">労働安全衛生法：扱う人を守る</h4>
+  <p><strong>労働安全衛生法</strong>（安衛法）は、働く人の安全と健康を守るための法律である。化学物質については、主に次の仕組みがある。</p>
+  <ul>
+    <li><strong>危険性・有害性を伝える</strong>：容器のラベル表示と、SDSの交付（<a href="#s5-3">第5章 5.3</a>）。</li>
+    <li><strong>リスクアセスメント</strong>：リスクを見積もって対策を決める（<a href="#s1-4">1.4</a>、<a href="#s5-4">第5章 5.4</a>）。</li>
+    <li><strong>製造・使用の禁止</strong>：石綿やベンジジンなど、重い健康障害を起こす物質は、製造や使用などが禁止されている。試験研究のために使う場合も、あらかじめ許可が必要である。</li>
+    <li><strong>物質ごとの特別な規則</strong>：有機溶剤中毒予防規則（有機則）や特定化学物質障害予防規則（特化則）などで、対象の物質ごとに、局所排気装置などの設備、作業主任者、作業環境測定、特殊健康診断、部屋への掲示などが定められている。</li>
+  </ul>
+  <p>有機溶剤を使う部屋の入口や壁にある掲示は、有機則で求められているものである。有機溶剤が体に及ぼす影響、取扱いの注意、中毒が起きたときの応急処置を示した掲示と、その部屋で使う有機溶剤の区分（第1種は赤、第2種は黄、第3種は青）を色で示す表示がある。ただし、この区分は法令上の扱いを示すものであり、<strong>「第3種だから安全」というわけではない</strong>。</p>
+  <div class="box law">
+    <p class="box-title">法令のポイント　有機溶剤を使う部屋の掲示（有機溶剤中毒予防規則第24条・第25条）</p>
+    <ul>
+      <li>有機溶剤の人体に及ぼす作用、取扱い上の注意事項、中毒が発生したときの応急処置を、見やすい場所に掲示する（第24条、要旨）。</li>
+      <li>有機溶剤等の区分を、色分けなどの方法で、見やすい場所に表示する（第25条、要旨）。</li>
+    </ul>
+  </div>
+  <div class="memo">製造等禁止物質（安衛法第55条）の試験研究の許可の要件、区分の色を定める告示を確認する。学生が特殊健康診断の対象になるかは学内の規程に合わせて書く（1.4の「学生の法的な位置づけ」と合わせる）。</div>
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>実験室に入ったら、入口や壁の掲示を読み、その部屋で使われている物質と、緊急時の行動を確かめる。</li>
+      <li>決められた設備（ドラフトチャンバーなど）がある作業は、その設備の中で行う。</li>
+      <li>健康診断や問診の対象だと言われたら、必ず受ける。</li>
+    </ul>
+  </div>
+
+  <h4 id="s1-2-4">消防法：ため込まない</h4>
+  <p><strong>消防法</strong>は、火災を予防し、火災が起きたときの被害を小さくするための法律である。燃えやすい物質は<strong>危険物</strong>（<a href="#s2-2">第2章 2.2</a>）に指定され、種類ごとに<strong>指定数量</strong>が決められている。</p>
+  <p>同じ場所に複数の危険物があるときは、それぞれの量を指定数量で割った値（倍数）を合計して判断する。合計が1以上になる量は、許可を受けた施設でなければ貯蔵したり取り扱ったりできない。指定数量の5分の1以上で指定数量未満の量（少量危険物）も、市町村の条例で届出や設備の基準が決められている。つまり、<strong>1つの部屋に置ける溶剤の量には上限がある</strong>。一人ひとりが「少しだけ」と思って溶剤を置いていくと、部屋全体で上限を超えてしまう。</p>
+  <div class="memo">倍数の計算と少量危険物の基準は、消防法第10条、危険物の規制に関する政令、火災予防条例で確認する。学内の保管量のルール（部屋ごとの上限、保管庫）へのリンクを入れる。</div>
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>溶剤は必要な量だけ用意し、使わなくなった物をため込まない。</li>
+      <li>溶剤は、決められた保管庫・保管場所に戻す。廊下や通路、実験台の上に置いたままにしない（避難の妨げにもなる）。</li>
+    </ul>
+  </div>
+
+  <h4 id="s1-2-5">そのほかの法令</h4>
+  <p>高圧ガスは高圧ガス保安法（<a href="#s2-5">第2章 2.5</a>）、排水や廃棄物は環境の法令（<a href="#ch4">第4章</a>）で扱う。このほかにも、麻薬・向精神薬やその原料、覚醒剤の原料、化学兵器の原料になりうる物質などは、別の法令で使い方や記録が厳しく決められている。こうした物質を使うことになったら、学内のルールと担当者の指示に従う。</p>
 
   <!-- 1.3 -->
   <h3 id="s1-3">1.3 事故事例に学ぶ</h3>
@@ -420,7 +623,7 @@
   </div>
   <ol>
     <li>ハザード（危険性・有害性）は物質がもつ性質である。リスクは、実際に使う場面で、どんな被害が、どのくらい起こりやすく、起きたらどれほど大きいかで考える。扱い方を変えれば、リスクは小さくできる。</li>
-    <li>化学物質は、保管・使用・廃棄の各段階で複数の法令に規制されている。1つの物質が複数の法令の対象になることが多い。</li>
+    <li>化学物質は、保管・使用・廃棄の各段階で複数の法令に規制されている。1つの物質が複数の法令の対象になることが多い。体への被害だけでなく、紛失・盗難・ため込み・無断の廃棄といった管理の失敗も、それ自体がリスクである。</li>
     <li>法令で規制されていないことは、安全であることを意味しない。化学物質の管理は、自ら調べて対策を決める「自律的な管理」へと転換している。</li>
   </ol>
 
@@ -436,6 +639,9 @@
     <li><span class="qtype">次の行動</span>法令による個別の規制がない溶媒を、初めて使うことになった。使う前に何をするべきか。
       <details><summary>答えを見る</summary>SDSで危険性・有害性を確認する。規制がないことは安全であることを意味しない。分からないことは指導者に聞き、ばく露を減らす扱い方（ドラフトチャンバーの使用、保護手袋の着用など）を選ぶ。</details>
     </li>
+    <li><span class="qtype">次の行動</span>毒物・劇物の保管庫を開けたら、記録では2本あるはずの劇物の瓶が1本しかなかった。どうするべきか。
+      <details><summary>答えを見る</summary>自分で探し回ったり、記録を書き直したりせず、すぐに担当者に知らせる。毒物・劇物の盗難や紛失は、警察への届出が必要になることがある。届出が必要かどうかの判断と届出は、担当者（大学）が行う。</details>
+    </li>
   </ol>
 
   <h4 id="s1-refs">参考資料</h4>
@@ -444,6 +650,7 @@
     <li>California Division of Occupational Safety and Health (Cal/OSHA)、UCLA事故の調査報告書 <a href="https://cen.acs.org/content/dam/cen/static/pdfs/Article_Assets/90/CalOSHA-report-UCLA.pdf">https://cen.acs.org/content/dam/cen/static/pdfs/Article_Assets/90/CalOSHA-report-UCLA.pdf</a></li>
     <li>厚生労働省「職場における化学物質等の管理のあり方に関する検討会 報告書」（2021年7月）</li>
     <li>厚生労働省「化学物質による労働災害防止のための新たな規制について」<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000099121_00005.html">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000099121_00005.html</a></li>
+    <li>厚生労働省「製造、輸入、販売又は授与目的以外で、毒物劇物を業務上使用する方に適用される規定」<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_kisei_gaiyou_00005.html">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_kisei_gaiyou_00005.html</a></li>
   </ol>
   <div class="memo">[3]のURL、[4]のページ名を確認して記載。閲覧日も付ける。</div>
 
@@ -468,6 +675,8 @@
         <tr><td>2.5 液体窒素</td><td>「液化窒素が液化酸素に置換し爆発」</td><td>空気中の酸素が凝縮・濃縮したしくみで説明。「開けたままにしない」「青っぽく見えたら」は削除</td><td>用語とメカニズムの誤り。密閉や見た目での判断を促さないため</td></tr>
         <tr><td>2.5 圧力調整器</td><td>「パッキンがあるので軽い力で十分」</td><td>「ガスと容器に適合したものを使い、機種の説明書と担当者の指導に従う」</td><td>機種によって取付方法が異なるため</td></tr>
         <tr><td>2.6 爆発範囲</td><td>三角図（個人ブログから引用）</td><td>自作図を作成予定</td><td>著作権のため</td></tr>
+        <tr><td>2.7 スライド表示（v0.8）</td><td>—</td><td>「▶ この節をスライドで見る」で、同じ本文を発表用のスライドとして表示。図2-3はつまみで動かせる形に</td><td>講義でもそのまま使えるかを、執筆者に見てもらうため（試行）</td></tr>
+        <tr><td>2.7 暴走反応・過酸化物（v0.7）</td><td>なし</td><td>新設。発熱と除熱、暴走のきっかけ、規模の変化、過酸化物</td><td>暴走反応を扱ってほしいという要望のため。過酸化物は現場に貼る表示・カードとの対応のため</td></tr>
       </tbody>
     </table></div>
   </details>
@@ -484,6 +693,7 @@
       <li>燃焼の三要素と、それを断つ消火の考え方</li>
       <li>消防法の「危険物」の6つの分類と、実験室での代表例</li>
       <li>禁水性物質・高圧ガス・可燃性ガスを扱うときの具体的な注意点</li>
+      <li>反応が暴走するしくみと、それを防ぐ考え方（プロセス安全の基礎）</li>
     </ul>
   </div>
 
@@ -800,6 +1010,155 @@
   </div>
   <div class="memo">白衣の素材（綿／難燃）、ドラフトチャンバーの使い方は第5章と重複するので、ここは1行にとどめて第5章へリンクする形でもよい。</div>
 
+  <!-- 2.7（v0.7で新設。v0.8でスライド表示に対応） -->
+  <!-- スライドの決めごと：section.slide で1枚。.slide-only は発表のときだけ。スライド直下の p は発表のときノートに回る（.show は画面にも出す）。ul.keys は発表のとき太字だけ。 -->
+  <div class="deck" id="deck-s2-7" data-deck-title="2.7 反応の暴走を防ぐ">
+
+  <section class="slide cover" data-title="表紙">
+    <div class="slide-only">
+      <p class="kicker">化学物質の安全衛生　第2章 発火・爆発のリスク</p>
+      <p class="deck-title">2.7 反応の暴走を防ぐ</p>
+      <p class="deck-sub">プロセス安全の基礎</p>
+    </div>
+  </section>
+
+  <section class="slide" data-title="問い">
+    <h3 id="s2-7">2.7 反応の暴走を防ぐ（プロセス安全の基礎）</h3>
+    <div class="slide-launch-wrap"><button class="slide-launch" type="button" data-deck="deck-s2-7">▶ この節をスライドで見る</button><span class="slide-launch-note">（講義用の表示。試行中）</span></div>
+    <div class="scene slide-only">
+      <p class="scene-label">問い</p>
+      <p>試薬を加えても、反応がなかなか始まらない。もう少し加えれば始まるだろう。……試薬を足してよいだろうか。</p>
+    </div>
+  </section>
+
+  <section class="slide" data-title="プロセス安全とは">
+    <p class="slide-only key">物質の性質だけでなく、反応の<em>「操作」そのもの</em>が火災・爆発の原因になる。</p>
+    <p>ここまでは、物質が燃える・爆発するという性質を見てきた。もう1つ、実験の<strong>操作</strong>そのものから火災や爆発が起こることがある。熱を出す反応が制御できなくなる<strong>暴走反応</strong>である。化学工場では、反応や保管・移送などの工程（プロセス）で起こる火災・爆発・漏えいを防ぐ考え方を<strong>プロセス安全</strong>とよび、安全の大きな柱にしている。実験室の反応も、規模が小さいだけで、同じしくみで暴走する。</p>
+    <ul class="slide-only">
+      <li>化学工場では「<strong>プロセス安全</strong>」として、安全の大きな柱</li>
+      <li>実験室の反応も、規模が小さいだけで<strong>同じしくみ</strong>で暴走する</li>
+    </ul>
+  </section>
+
+  <section class="slide split" data-title="発熱と除熱のつり合い">
+    <h4 id="s2-7-1">発熱と除熱のつり合い</h4>
+    <p>多くの反応は熱を出す。反応で出る熱（発熱）と、冷却や周りの空気に逃げる熱（除熱）がつり合っていれば、温度は一定に保たれる。ところが、反応の速さは温度が上がると急に大きくなる（目安として、温度が10 ℃上がると2〜3倍になる反応が多い）。一方、除熱は、反応液と冷却側の温度差にほぼ比例して増えるだけである。</p>
+    <p>このため、いったん発熱が除熱を上回ると、温度が上がる → 反応が速くなる → さらに発熱が増える、という悪循環に入る（図2-3）。これが暴走反応である。暴走すると、溶媒が一気に沸騰して噴き出す、容器の中の圧力が上がって破裂する、溶媒の蒸気に火がつく、有毒なガスが出る、といった被害につながる。</p>
+    <p class="slide-only key">発熱 ＞ 除熱 になると<br>温度↑ → 反応が速く<br>→ <em>さらに発熱</em>（悪循環）</p>
+    <figure>
+      <svg id="fig23" viewBox="0 0 560 360" width="100%" style="max-width:560px;display:block;margin:0 auto" role="img" aria-labelledby="fig23t fig23d">
+        <title id="fig23t">発熱と除熱のつり合い</title>
+        <desc id="fig23d">横軸が温度、縦軸が1秒あたりの熱の量のグラフ。反応で出る熱は温度とともに急に増える曲線、冷却で逃げる熱は直線。2本が2か所で交わるとき、低い温度の交点Aでは温度が保たれるが、高い温度の交点Bを超えると暴走する。つまみで直線の傾きと位置を変えられる。</desc>
+      </svg>
+      <figcaption>図2-3　発熱と除熱のつり合い（考え方を示す模式図）。点Aでは温度が少し上がっても除熱が上回るので元に戻るが、点Bを超えると発熱が除熱を上回り続け、暴走する。下のつまみで冷却の条件を変えてみよう。</figcaption>
+    </figure>
+    <div class="sim" aria-label="図2-3の条件を変える">
+      <label for="simK">冷却の強さ（除熱の線の傾き）</label>
+      <input id="simK" type="range" min="0.30" max="1.60" step="0.01" value="0.90">
+      <label for="simT">冷却側の温度（冷却水・氷浴の温度）</label>
+      <input id="simT" type="range" min="0.00" max="0.40" step="0.01" value="0.10">
+      <p class="status" id="simStatus" aria-live="polite"></p>
+      <button type="button" id="simReset">元に戻す</button>
+    </div>
+  </section>
+
+  <section class="slide" data-title="暴走のきっかけ">
+    <h4 id="s2-7-2">暴走のきっかけ</h4>
+    <ul class="keys">
+      <li><strong>冷却が止まる・弱くなる</strong>：冷却水が止まる、氷浴の氷が溶ける、冷却管のホースが外れる。</li>
+      <li><strong>撹拌が止まる</strong>：熱が一部にこもったり、加えた試薬が混ざらずにたまったりする。撹拌が再び動き出したときに、たまった試薬が一気に反応することもある。</li>
+      <li><strong>試薬を一度に加える・速く加えすぎる</strong>：反応で出る熱が、冷却で逃がせる量を超える。</li>
+      <li><strong>反応がなかなか始まらないのに、試薬を加え続ける</strong>：反応しないまま試薬がたまり、反応が始まったときに、たまっていた分が一気に反応する。</li>
+      <li><strong>混ぜてはいけない物を混ぜる</strong>：酸化性の物質と有機物（<a href="#s2-2">2.2</a>）、酸と次亜塩素酸塩（塩素が出る）、酸とシアン化物（シアン化水素が出る）などは、混ぜると発熱したり有毒なガスが出たりする。廃液のタンクの中で起こることもある（<a href="#s4-4">第4章 4.4</a>）。</li>
+    </ul>
+    <div class="note" hidden>4つ目は、冒頭の「問い」の答えにつながる。ここで一度、問いに戻ってもよい。</div>
+  </section>
+
+  <section class="slide" data-title="規模を大きくすると">
+    <h4 id="s2-7-3">規模を大きくすると冷えにくくなる</h4>
+    <p>反応の規模を大きくすると、発熱は液の量（体積）に比例して増えるが、熱が逃げる容器の表面積はそれほど増えない。容器の大きさ（長さ）を2倍にすると、体積は8倍になるが、表面積は4倍にしかならない。同じ反応でも、<strong>量を増やすほど熱がこもりやすくなる</strong>。前回うまくいった反応でも、量を変えたら、始める前に担当者と見直す（<a href="#s5-4">第5章 5.4</a>）。</p>
+    <div class="numbers" aria-label="容器の大きさを2倍にしたとき">
+      <div><b>×2</b><span>容器の大きさ（長さ）</span></div>
+      <div><b>×8</b><span>体積 ＝ 発熱</span></div>
+      <div><b>×4</b><span>表面積 ＝ 除熱</span></div>
+    </div>
+    <p class="slide-only key">量を増やすほど、<em>熱がこもりやすくなる</em>。<br>量を変えたら、始める前に担当者と見直す。</p>
+  </section>
+
+  <section class="slide" data-title="事例">
+    <div class="box column">
+      <p class="box-title">事例　化学工場でのタンクの爆発（2012年）</p>
+      <p>2012年9月、兵庫県姫路市の化学工場で、アクリル酸を一時的にためておくタンクが爆発し、火災となった。消火の準備をしていた消防隊員1名が死亡し、消防隊員や警察官、従業員など30名を超える人が負傷した。タンクの上部の液が冷やされないまま長い時間たまっていたことで、アクリル酸が自ら熱を出しながら反応（重合）し、温度が上がって暴走したと考えられている。</p>
+      <p>反応させるつもりのない「ためておくだけ」の工程でも、熱がこもれば暴走は起こる。量が多いほど冷えにくいことも、この事故は示している。</p>
+    </div>
+    <p class="show"><a class="ext-link" href="https://www.fdma.go.jp/laws/tutatsu/assets/241001_ki220toku195.pdf" target="_blank" rel="noopener">資料を見てみよう：消防庁の通知（PDF）</a></p>
+    <div class="memo">発生日・死者・負傷者は消防庁の通知（参考資料[5]）と報道で確認（負傷者は35名〜36名と資料で異なるため「30名を超える」とした）。原因の書き方は事故調査委員会の報告書（参考資料[6]、仮）で確認する。企業名は出さない方針でよいか。実験室の規模の事例（グリニャール反応の開始の遅れなど）に差し替える・追加するかも要相談。</div>
+  </section>
+
+  <section class="slide" data-title="実験室でやること（反応）">
+    <div class="todo">
+      <p class="box-title">実験室でやること</p>
+      <ul>
+        <li>初めての反応や、量・条件を変える反応では、始める前に担当者と、発熱やガスの発生、冷却や撹拌が止まったときの対応を確かめる。</li>
+        <li>試薬は少しずつ加え、温度を見ながら進める。反応が始まらないときは、試薬を足し続けず、担当者に相談する。</li>
+        <li>冷却や撹拌が止まった、温度が急に上がり始めたなどの異常に気づいたら、安全にできる範囲で加熱と試薬の追加を止め、周りに知らせて離れ、担当者に知らせる。</li>
+        <li>廃液を混ぜる前に、混ぜてよい区分かを確かめる。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-title="過酸化物">
+    <h4 id="s2-7-4">過酸化物：エーテル類を乾くまで蒸留しない</h4>
+    <p>ジエチルエーテル、テトラヒドロフラン（THF）、ジイソプロピルエーテル、1,4-ジオキサンなどのエーテル類は、保管中に空気や光に触れることで、少しずつ<strong>過酸化物</strong>を作る。過酸化物は、熱や衝撃、摩擦で爆発的に分解するおそれがある。</p>
+    <p>過酸化物は溶媒よりも蒸発しにくい。そのため、蒸留やエバポレーターで溶媒を飛ばしていくと、残った液の中で過酸化物が濃くなる。<strong>乾くまで蒸留・濃縮すると、濃くなった過酸化物が爆発することがある。</strong>古い容器では、ふたのまわりや中に結晶ができていることがあり、ふたを開けるときの摩擦で爆発するおそれもある。</p>
+    <div class="flow" aria-label="過酸化物が危なくなる流れ">
+      <div>保管中に、空気や光で<strong>過酸化物</strong>ができる</div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div>過酸化物は溶媒より<strong>蒸発しにくい</strong></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div>蒸留・濃縮で<strong>濃くなる</strong>。乾くまで続けると爆発</div>
+    </div>
+    <p class="slide-only key">エーテル類は、<em>乾くまで蒸留・濃縮しない</em>。</p>
+  </section>
+
+  <section class="slide" data-title="実験室でやること（過酸化物）">
+    <div class="todo">
+      <p class="box-title">実験室でやること</p>
+      <ul>
+        <li>過酸化物を作りやすい溶媒は、開けた日を容器に書き、古い物から使う。</li>
+        <li>長い間保管されていた容器や、ふたのまわり・中に結晶が見える容器は、開けたり動かしたりせず、担当者に知らせる。</li>
+        <li>エーテル類を蒸留・濃縮するときは、乾くまで続けず、液を残して止める。</li>
+        <li>過酸化物があるかどうかの確認（試験紙など）と処理は、研究室の手順と担当者の指示に従う。</li>
+      </ul>
+    </div>
+    <div class="memo">過酸化物を作りやすい溶媒の一覧と、確認の頻度の目安は、信頼できる資料（国内外の大学の安全の手引など）で確認して出典を付ける。安定剤（BHTなど）入りの製品の扱いを書くかは要相談。現場に貼る表示・カード（W-01、E-04）とのリンク先は s2-7-4。</div>
+  </section>
+
+  <section class="slide" data-title="冒頭の問いに戻ろう">
+    <div class="slide-only">
+      <p class="slide-head">冒頭の問いに戻ろう</p>
+      <ol class="quiz">
+        <li><span class="qtype">場面の判断</span>試薬を加えても、反応がなかなか始まらない。もう少し加えれば始まるだろうと考えた。試薬を加えてよいか。
+          <details><summary>答えを見る</summary>加えてはならない。反応しないまま試薬がたまると、反応が始まったときに、たまっていた分が一気に反応して暴走するおそれがある。試薬を足さずに、担当者に相談する。</details>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" data-title="2.7のまとめ">
+    <div class="slide-only">
+      <p class="slide-head">2.7のまとめ</p>
+      <ol>
+        <li>反応の暴走は、発熱が除熱を上回ったときに起こる。</li>
+        <li>きっかけは、冷却や撹拌が止まる、試薬の加え方、混ぜてはいけない物、規模の変化。</li>
+        <li>エーテル類は乾くまで蒸留・濃縮しない。結晶の見える古い容器は開けずに担当者へ。</li>
+      </ol>
+      <p class="deck-end">この節の確認問題とまとめは、本文では第2章の最後にある。</p>
+    </div>
+  </section>
+
+  </div><!-- /.deck -->
+
   <!-- まとめ -->
   <h3 id="s2-sum">第2章のまとめ</h3>
   <div class="scene-answer">
@@ -809,6 +1168,7 @@
     <li>燃焼には「可燃物・酸素供給源・点火源」の3つが必要である。どれか1つを断てば、燃焼を防ぐことができ、火を消すこともできる。</li>
     <li>禁水性物質や酸化性物質のように、通常の消火方法が使えない物質がある。扱う物質の性質を、使う前に必ず確認する。使い残した禁水性物質は自分で処理しない。</li>
     <li>「もしも」を常に想定すること。消火器具と避難経路を事前に確認し、異常に気づいたら周囲に知らせ、安全な場所から通報する。</li>
+    <li>反応の暴走は、発熱が除熱を上回ったときに起こる。冷却・撹拌・試薬の加え方・規模の変化に注意する。エーテル類は乾くまで蒸留・濃縮しない。</li>
   </ol>
 
   <!-- 確認問題 -->
@@ -826,6 +1186,9 @@
     <li><span class="qtype">用語</span>液体窒素で冷やしている開いた容器の中に、酸素がたまるのはなぜか。
       <details><summary>答えを見る</summary>液体窒素の温度（−196 ℃）が酸素の沸点（−183 ℃）より低いため、空気中の酸素が凝縮して液体として容器の中にたまるから。</details>
     </li>
+    <li><span class="qtype">場面の判断</span>試薬を加えても、反応がなかなか始まらない。もう少し加えれば始まるだろうと考えた。試薬を加えてよいか。
+      <details><summary>答えを見る</summary>加えてはならない。反応しないまま試薬がたまると、反応が始まったときに、たまっていた分が一気に反応して暴走するおそれがある。試薬を足さずに、担当者に相談する。</details>
+    </li>
   </ol>
   <div class="memo">確認問題は「用語」「場面の判断」「次の行動」の3タイプで作成（執筆要項6-9）。選択式にして正答率を集計できる形（Microsoft Forms等）にする案もある。</div>
 
@@ -835,6 +1198,8 @@
     <li>消防法（e-Gov法令検索）<a href="https://laws.e-gov.go.jp/law/323AC0000000186">https://laws.e-gov.go.jp/law/323AC0000000186</a></li>
     <li>高圧ガス保安法（e-Gov法令検索）<a href="https://laws.e-gov.go.jp/law/326AC0000000204">https://laws.e-gov.go.jp/law/326AC0000000204</a></li>
     <li>高圧ガス保安協会「最近の高圧ガス事故」<a href="https://www.khk.or.jp/public_information/incident_investigation/hpg_incident/recent_hpg_incident.html">https://www.khk.or.jp/public_information/incident_investigation/hpg_incident/recent_hpg_incident.html</a></li>
+    <li>消防庁「化学プラントにおける事故防止等の徹底について」（2012年10月1日）<a href="https://www.fdma.go.jp/laws/tutatsu/assets/241001_ki220toku195.pdf">https://www.fdma.go.jp/laws/tutatsu/assets/241001_ki220toku195.pdf</a></li>
+    <li>（仮）アクリル酸タンク爆発・火災事故（2012年、兵庫県姫路市）の事故調査委員会報告書</li>
   </ol>
   <div class="memo">各資料の正式なタイトルと閲覧日を確認して記載。[1]の発行元名、[2][3]のURLはリンク切れがないか確認。</div>
 
@@ -844,7 +1209,7 @@
 <!-- ===================== 第3章（外枠のみ） ===================== -->
 <section class="chapter" id="ch3" aria-labelledby="ch3-title">
   <h2 id="ch3-title">第3章 健康へのリスク</h2>
-  <p class="byline">執筆：（調整中）</p>
+  <p class="byline">執筆：片山 謙吾（熊本大学 環境安全センター 安全支援室）、鈴田 佳子（国立研究開発法人 物質・材料研究機構 安全・施設管理部門 安全管理室）</p>
   <details class="diff">
     <summary>スライド「有害性リスク」との差異（作業用・公開版では非表示）</summary>
     <div class="table-wrap"><table>
@@ -1065,7 +1430,7 @@
 <!-- ===================== 第4章（外枠のみ） ===================== -->
 <section class="chapter" id="ch4" aria-labelledby="ch4-title">
   <h2 id="ch4-title">第4章 環境へのリスク</h2>
-  <p class="byline">執筆：（調整中）</p>
+  <p class="byline">執筆：水口 裕尊（東京大学 大学院農学生命科学研究科・農学部 環境安全管理室）</p>
   <details class="diff">
     <summary>スライド「環境リスク」との差異（作業用・公開版では非表示）</summary>
     <div class="table-wrap"><table>
@@ -1281,7 +1646,7 @@
 <!-- ===================== 第5章（外枠のみ） ===================== -->
 <section class="chapter" id="ch5" aria-labelledby="ch5-title">
   <h2 id="ch5-title">第5章 リスク管理</h2>
-  <p class="byline">執筆：（調整中）</p>
+  <p class="byline">執筆：貴志 孝洋（筑波大学 環境安全管理室）</p>
   <details class="diff">
     <summary>スライド「リスク管理」との差異（作業用・公開版では非表示）</summary>
     <div class="table-wrap"><table>
@@ -1551,7 +1916,7 @@
 <!-- ===================== 第6章（下書き・新設） ===================== -->
 <section class="chapter" id="ch6" aria-labelledby="ch6-title">
   <h2 id="ch6-title">第6章 実験室のリスク</h2>
-  <p class="byline">執筆：（調整中）</p>
+  <p class="byline">執筆：貴志 孝洋（筑波大学 環境安全管理室）</p>
   <details class="diff">
     <summary>スライドとの差異・他の章との分担（作業用・公開版では非表示）</summary>
     <div class="table-wrap"><table>
@@ -1562,6 +1927,8 @@
         <tr><td>分担：液体窒素</td><td>—</td><td>酸素の濃縮は<a href="#s2-5-3">2.5</a>、酸素欠乏は<a href="#s3-4">3.4</a>。本章は凍傷と、密閉による破裂のみ</td><td>同上</td></tr>
         <tr><td>分担：ボンベ</td><td>—</td><td>固定・取扱いは<a href="#s2-5-2">2.5</a>。本章は「圧力」の例として触れ、リンク</td><td>同上</td></tr>
         <tr><td>分担：服の素材・静電気</td><td>—</td><td><a href="#s2-6">2.6</a>へリンク</td><td>同上</td></tr>
+        <tr><td>6.3 突沸（v0.7）</td><td>—</td><td>6.3に項を追加。減圧時の突沸は6.4から参照</td><td>現場に貼る表示・カードとの対応のため</td></tr>
+        <tr><td>6.6 磁場と光（v0.7）</td><td>—</td><td>新設（NMR、レーザー、紫外線ランプ）。旧6.6・6.7を6.7・6.8に繰り下げ</td><td>NMRやレーザーも扱ってほしいという要望のため</td></tr>
         <tr><td>分担：不安全行動・ヒューマンエラー</td><td>—</td><td>定義は<a href="#s5-5">5.5</a>。本章は「不安全状態」を追加し、5.5と対にした</td><td>用語の定義を1か所にするため</td></tr>
       </tbody>
     </table></div>
@@ -1581,7 +1948,7 @@
     <p>この章で学ぶこと</p>
     <ul>
       <li>実験室でのけがの実態と、「危険のもと」で危険を見渡す考え方</li>
-      <li>鋭いもの、熱と低温、圧力、電気、動く・回る機器、重力による危険と、その防ぎ方</li>
+      <li>鋭いもの、熱と低温、圧力、電気、動く・回る機器、磁場と光、重力による危険と、その防ぎ方</li>
       <li>身なりや働き方が危険を大きくする理由</li>
       <li>「不安全状態」に気づいたときの行動</li>
     </ul>
@@ -1594,7 +1961,7 @@
 
   <p>事故につながるおそれのある物や環境の状態を<strong>不安全状態</strong>という。床を這う電源コード、固定されていない棚、ひびの入ったガラス器具などがこれにあたる。<a href="#s5-5">第5章 5.5</a>で学んだ<strong>不安全行動</strong>（人の行動）と、不安全状態（物や環境）が重なったとき、けがが起こりやすい。</p>
 
-  <p>人は、知っている危険にしか気づけない。そこで本章では、実験室の危険を<strong>「危険のもと」</strong>ごとに分けて見渡す。けがの多くは、熱、圧力、電気、動き、重さといったエネルギーが、思わぬ形で体に伝わることで起こる。化学物質も、そうした危険のもとの1つである。</p>
+  <p>人は、知っている危険にしか気づけない。そこで本章では、実験室の危険を<strong>「危険のもと」</strong>ごとに分けて見渡す。けがの多くは、熱、圧力、電気、動き、重さ、光といったエネルギーが、思わぬ形で体に伝わることで起こる。化学物質も、そうした危険のもとの1つである。</p>
 
   <div class="table-wrap">
     <table>
@@ -1607,12 +1974,14 @@
         <tr><td>圧力</td><td>密閉した容器、減圧した器具、オートクレーブ、ボンベ</td><td>破裂、破片の飛散、噴出</td><td><a href="#s6-4">6.4</a>、<a href="#s2-5">2.5</a></td></tr>
         <tr><td>電気</td><td>電源コード、延長コード、電気泳動装置</td><td>感電、発火</td><td><a href="#s6-5">6.5</a></td></tr>
         <tr><td>動く・回る</td><td>遠心機、撹拌機、ロータリーエバポレーター、工作機械</td><td>巻き込まれ、部品の飛散</td><td><a href="#s6-5">6.5</a></td></tr>
-        <tr><td>重力</td><td>床のこぼれ、通路の荷物、棚の上の物、脚立</td><td>転倒、落下物、転落</td><td><a href="#s6-6">6.6</a></td></tr>
-        <tr><td>その他</td><td>放射線、レーザー、紫外線、微生物、実験動物</td><td>眼や皮膚の障害、感染など</td><td>各施設の専門の教育</td></tr>
+        <tr><td>磁場</td><td>NMRなどの超伝導磁石</td><td>鉄などが吸い寄せられて飛ぶ、体の中の医療機器の誤作動、寒剤による凍傷・酸素欠乏</td><td><a href="#s6-6">6.6</a></td></tr>
+        <tr><td>光</td><td>レーザー、紫外線ランプ（殺菌灯、トランスイルミネーター）</td><td>眼の障害、皮膚の障害、発火</td><td><a href="#s6-6">6.6</a></td></tr>
+        <tr><td>重力</td><td>床のこぼれ、通路の荷物、棚の上の物、脚立</td><td>転倒、落下物、転落</td><td><a href="#s6-7">6.7</a></td></tr>
+        <tr><td>その他</td><td>放射線、微生物、実験動物</td><td>被ばく、感染など</td><td>各施設の専門の教育</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="memo">放射線・レーザー・生物は、法令や学内規程に基づく専門の教育があるため、本章では「その他」として場所だけ示した。扱いを広げるかは要相談。</div>
+  <div class="memo">放射線・生物は、法令や学内規程に基づく専門の教育があるため、本章では「その他」として場所だけ示した。磁場（NMR）と光（レーザー・紫外線）は、v0.7で6.6として本文に入れた。</div>
 
   <details class="advanced">
     <summary>発展：エネルギーで危険を見つける考え方</summary>
@@ -1664,13 +2033,24 @@
   <p>液体窒素による酸素の濃縮と爆発は<a href="#s2-5-3">第2章 2.5</a>、酸素欠乏は<a href="#s3-4">第3章 3.4</a>で扱っている。</p>
   <div class="memo">エレベーターの同乗禁止は多くの大学でルール化されているが、学内のルールの有無を確認する。</div>
 
+  <h4 id="s6-3-3">突沸</h4>
+  <p>液体を加熱すると、沸点を超えても泡が出ずに、温度だけが上がることがある（過熱）。この状態で、振動や、沸騰石・撹拌子を入れたことなどがきっかけになると、液が一気に沸騰して噴き出す。これを<strong>突沸</strong>という。熱い液や薬品を浴びてやけどをするほか、引火性の溶媒なら火災につながる。</p>
+  <ul>
+    <li>加熱する液には、加熱を始める前に沸騰石を入れるか、撹拌しながら加熱する。一度使って冷えた沸騰石は効き目が落ちるため、新しいものを使う。</li>
+    <li>加熱の途中で沸騰石を入れない。入れ忘れたときは、液を冷ましてから入れる。</li>
+    <li>加熱している容器の口を、人や自分の顔に向けない。のぞき込まない。</li>
+    <li>電子レンジで加熱した液は、取り出すときや揺らしたときに突沸することがある。少し置いてから、顔を近づけずに扱う。</li>
+    <li>エバポレーターなどで減圧するときも、急に圧力を下げると突沸する（<a href="#s6-4">6.4</a>）。</li>
+  </ul>
+  <div class="memo">現場に貼る表示・カード（P-01、W-01）とのリンク先は s6-3-3。カードの記載（沸騰石、減圧）と食い違いがないかQR側で照合する。</div>
+
   <!-- 6.4 -->
   <h3 id="s6-4">6.4 圧力：破裂と飛散</h3>
   <p>容器の中に圧力を閉じ込めると、容器が耐えられなくなったときに一気に破裂し、破片や中身が飛び散る。反対に、中の圧力を下げた（減圧した）器具では、ガラスが外からの空気の力に耐えられずに割れ、破片が飛び散る。どちらも、目に見えない圧力が、一瞬で大きな力になる。</p>
   <ul>
     <li><strong>密閉した容器を加熱しない。</strong>ガスが発生する反応も、密閉した容器では行わない。耐圧の容器を使う場合は、その器具の説明書と担当者の指導に従う。</li>
     <li><strong>ドライアイスや液体窒素を、ふたを固く閉めた容器に入れない。</strong>気化したガスの逃げ場がなくなり、容器が破裂する。液体窒素の中に保存した凍結保存用のチューブ（クライオチューブ）は、すき間から入り込んだ液体窒素が取り出したあとに気化し、チューブが破裂することがある（参考資料[5]）。取り出すときは、研究室の手順に従い、顔を守る保護具を着ける。</li>
-    <li><strong>減圧に使う器具は、減圧に耐えられるものを使う。</strong>減圧ろ過には吸引瓶を、減圧での乾燥には減圧用のデシケーターを使う。ひびや傷のある器具は使わない。</li>
+    <li><strong>減圧に使う器具は、減圧に耐えられるものを使う。</strong>減圧ろ過には吸引瓶を、減圧での乾燥には減圧用のデシケーターを使う。ひびや傷のある器具は使わない。ロータリーエバポレーターでは、急に減圧すると突沸する（<a href="#s6-3-3">6.3</a>）。減圧はゆっくり行い、操作は機種の説明書と担当者の指導に従う。減圧中にガラスがきしむ音がしたり、ひびに気づいたりしたときは、近づかず、担当者に知らせる。</li>
     <li><strong>オートクレーブ（高圧蒸気滅菌器）は、運転が終わっても、圧力と温度が下がるまで開けない。</strong>中に入れる容器のふたはゆるめておく。操作は機種の説明書と担当者の指導に従う。</li>
     <li>ガスボンベの固定と取扱いは、<a href="#s2-5-2">第2章 2.5</a>で扱っている。</li>
   </ul>
@@ -1709,8 +2089,59 @@
   <p>手袋は、いつでも着ければ安全というものではない。化学物質を扱うときは物質に合った手袋を選ぶ（<a href="#s5-2">第5章 5.2</a>）。一方、回転する刃物を使うときは、手袋そのものが巻き込まれる原因になる。<strong>どちらも「その作業で何から体を守るか」で決まる</strong>ため、作業ごとに担当者の指示に従う。</p>
   <div class="memo">工作室（ボール盤・旋盤など）を使う学生がいる学科向け。化学系だけの実験室では例として遠いかもしれない。</div>
 
-  <!-- 6.6 -->
-  <h3 id="s6-6">6.6 転ぶ・落ちる・倒れる</h3>
+  <!-- 6.6（v0.7で新設） -->
+  <h3 id="s6-6">6.6 強い磁場と光：NMRとレーザー</h3>
+  <p>NMR（核磁気共鳴装置）やレーザーは、化学系の実験室でもよく使われる。どちらも、目に見えず、気づきにくい危険のもとをもっている。</p>
+
+  <h4 id="s6-6-1">強い磁場（NMRなど）</h4>
+  <p>NMRの多くは超伝導磁石を使っており、<strong>電源を切っても磁場は消えず、いつも強い磁場が出ている</strong>。磁場は目に見えず、装置から離れたところまで広がっている。</p>
+  <ul>
+    <li><strong>鉄などが吸い寄せられる</strong>：工具、はさみ、ボンベ、台車、いすなど、磁石につく物を近づけると、強い力で装置に吸い寄せられて飛んでいく。間に人がいれば、大けがにつながる。装置も壊れる。</li>
+    <li><strong>体の中の医療機器が誤作動する</strong>：心臓ペースメーカーなど、体の中に医療機器を入れている人は、磁場で機器が誤作動するおそれがある。</li>
+    <li><strong>持ち物が壊れる</strong>：磁気カードや腕時計、電子機器が壊れることがある。</li>
+    <li><strong>冷やすための液化ガス</strong>：超伝導磁石は、液体ヘリウムと液体窒素で冷やされている。補充の作業には、凍傷（<a href="#s6-3">6.3</a>）や酸素欠乏（<a href="#s3-4">第3章 3.4</a>）のおそれがある。</li>
+    <li><strong>クエンチ</strong>：何かのきっかけで磁石が超伝導の状態を保てなくなると、中の液体ヘリウムが一気に気化して噴き出すことがある。これをクエンチという。大量のヘリウムガスで、部屋が酸素欠乏になるおそれがある。</li>
+  </ul>
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>NMRの部屋では、入室のルールと、床などに示された立入制限の線に従う。</li>
+      <li>部屋に入る前に、ポケットの中の工具や鉄の物、磁気カード、腕時計を出しておく。ボンベや台車などを、許可なく持ち込まない。</li>
+      <li>体の中に医療機器を入れている人は、部屋に入る前に担当者に伝える。</li>
+      <li>液体ヘリウム・液体窒素の補充は、担当者が行うか、担当者の指導のもとで行う。</li>
+      <li>大きな音とともに白いガスが噴き出したときや、酸素モニターの警報が鳴ったときは、すぐに部屋を出て、入らない。周りに知らせ、安全な場所から担当者に知らせる。</li>
+    </ul>
+  </div>
+  <div class="memo">立入制限の線（医療機器への影響を考えて0.5 mTの線を示すことが多い）、静磁場についての国内法令の有無、国際的なガイドライン（ICNIRP）の扱いを確認する。学内のNMR室の入室ルールへのリンクを入れる。</div>
+
+  <h4 id="s6-6-2">レーザー</h4>
+  <p>レーザーの光は、細く強いまま遠くまで届く。眼に入ると、眼のレンズで網膜の一点に集められ、<strong>一瞬で取り返しのつかない障害</strong>を起こすことがある。赤外線や紫外線のレーザーは目に見えないため、光が当たっていることにも気づけない。直接の光だけでなく、鏡や金属、ガラス、腕時計や指輪などで反射した光でも障害が起こる。出力の大きいレーザーは、皮膚のやけどや、紙や布の発火の原因にもなる。</p>
+  <p>レーザー装置は、危険の大きさによってクラス（1、1M、2、2M、3R、3B、4）に分けられ、装置にはクラスを示すラベルが付いている。おおむね、数字が大きいほど危険が大きい。</p>
+  <div class="box law">
+    <p class="box-title">法令のポイント　レーザー光線による障害の防止（厚生労働省の通達）</p>
+    <p>国の通達では、レーザー装置のクラスに応じて、レーザー管理区域の設定と表示、保護めがねの使用、取り扱う人への教育などの対策を、事業者が行うこととされている（要旨）。</p>
+  </div>
+  <div class="todo">
+    <p class="box-title">実験室でやること</p>
+    <ul>
+      <li>レーザーを使う部屋では、管理区域の表示とルールに従う。</li>
+      <li>保護めがねは、使うレーザーの波長に合ったものを使う。ふつうの保護めがねでは、レーザーから眼を守れない。</li>
+      <li>レーザーの光をのぞき込まない。光の通り道の高さに目を置かない（かがんだり座ったりするときにも注意する）。</li>
+      <li>腕時計や指輪など、光を反射する物を外す。</li>
+      <li>光の通り道の調整（アライメント）は、担当者の指導のもとで行う。</li>
+    </ul>
+  </div>
+  <div class="memo">通達の番号（基発第0325002号）と、対象がクラス1M・2M・3R・3B・4であることは確認済み。管理区域・保護めがね・教育の要件と、JIS C 6802（2025年版）のクラスの表記を原文で確認する（参考資料[7][8]）。</div>
+
+  <h4 id="s6-6-3">紫外線ランプ</h4>
+  <p>クリーンベンチや安全キャビネットの殺菌灯、DNAの観察に使うトランスイルミネーターなどは、強い紫外線を出す。紫外線を浴びると、眼の痛みや炎症（電気性眼炎）、皮膚の日焼けのような炎症が起こる。症状は、浴びてから数時間たって出ることが多いため、浴びている最中には気づきにくい。</p>
+  <ul>
+    <li>殺菌灯は、消してから作業を始める。点灯中は中をのぞかない。</li>
+    <li>トランスイルミネーターを使うときは、顔面シールドなど紫外線を防ぐ保護具を着け、肌を出さない。</li>
+  </ul>
+
+  <!-- 6.7 -->
+  <h3 id="s6-7">6.7 転ぶ・落ちる・倒れる</h3>
   <p>重力による危険は身近すぎて、かえって見落とされやすい。実験室では、両手に器具や試薬を持っていることが多い。転んだだけで、手に持った物が割れたり、薬品を浴びたりする。</p>
   <ul>
     <li><strong>床</strong>：こぼれた水や薬品、床を這う電源コードや配管、通路に置いた箱は、つまずきや滑りの原因になる。こぼした物が何か分からないとき、量が多いときは、近づかずに担当者に知らせる。</li>
@@ -1726,8 +2157,8 @@
   </div>
   <div class="memo">地震時の行動は学内の防災マニュアルと照合する。棚の固定などは「管理する人がやること」であり、学生には「固定されていないことに気づいたら知らせる」を求める書き方にしている。</div>
 
-  <!-- 6.7 -->
-  <h3 id="s6-7">6.7 身なりと働き方</h3>
+  <!-- 6.8 -->
+  <h3 id="s6-8">6.8 身なりと働き方</h3>
   <p>同じ危険のもとがあっても、身なりや働き方によって、けがの起こりやすさや大きさが変わる。</p>
   <div class="table-wrap">
     <table>
@@ -1743,14 +2174,14 @@
   </div>
   <p>具体的な装備は、学内や研究室のルールに従う（<a href="#s5-2">第5章 5.2</a>）。</p>
 
-  <h4 id="s6-7-1">一人で・夜に・急いで</h4>
+  <h4 id="s6-8-1">一人で・夜に・急いで</h4>
   <p>一人で実験をしていると、けがや異常が起きたときに助けを呼べず、知らせてくれる人もいない。夜間や休日は、周りに人が少ない。疲れているときや、締め切りの前で急いでいるときは、手順を飛ばしたくなる。</p>
   <ul>
     <li>危険な操作を、一人で行わない。一人での実験や夜間の実験は、学内や研究室のルールに従う。</li>
     <li>急いでいるときほど、手順を飛ばしていないか確かめる。</li>
   </ul>
 
-  <h4 id="s6-7-2">不安全状態に気づいたら</h4>
+  <h4 id="s6-8-2">不安全状態に気づいたら</h4>
   <p>通路の箱をどける、こぼした水を拭くなど、その場で安全に直せることは直す。棚が固定されていない、コードが傷んでいる、装置の調子がおかしいなど、自分では直せないことや判断に迷うことは、担当者に知らせる。<strong>気づいた不安全状態を知らせることは、次にその場所を使う人を守ることでもある。</strong>「ヒヤリ」とした、「ハッ」としたことの共有（<a href="#s5-5">第5章 5.5</a>）も同じである。</p>
   <div class="memo">KYT（危険予知訓練）は、本章の「危険のもと」を使って練習する場として位置づけるとよい（本文に入れるかは要相談）。</div>
 
@@ -1779,7 +2210,7 @@
   </div>
   <ol>
     <li>実験室で最も多いけがは、切り傷や刺し傷など化学物質以外によるものである。重くなりやすいのは化学物質の事故であり、どちらも欠かせない。</li>
-    <li>危険を「危険のもと」（化学物質、鋭いもの、熱と低温、圧力、電気、動く・回る、重力）ごとに見渡すと、見落としが減る。</li>
+    <li>危険を「危険のもと」（化学物質、鋭いもの、熱と低温、圧力、電気、動く・回る、磁場、光、重力）ごとに見渡すと、見落としが減る。</li>
     <li>不安全状態（物や環境）と不安全行動（人の行動）が重なると、けがが起こりやすい。身なりを整え、危険な操作は一人で行わず、自分で直せない不安全状態は担当者に知らせる。</li>
   </ol>
 
@@ -1795,6 +2226,9 @@
     <li><span class="qtype">次の行動</span>棚の上段にある試薬瓶を取りたいが、手が届かない。近くにキャスター付きの椅子がある。どうするべきか。
       <details><summary>答えを見る</summary>キャスター付きの椅子には乗らず、踏み台を使う。重い物や割れやすい物が高い所に置かれていることは不安全状態なので、担当者に知らせる。</details>
     </li>
+    <li><span class="qtype">次の行動</span>NMRで測定をする。白衣のポケットに、はさみとドライバーが入っている。装置の電源は切れているように見える。部屋に入る前に何をするべきか。
+      <details><summary>答えを見る</summary>はさみとドライバーをポケットから出し、部屋の外に置いてから入る。超伝導磁石の磁場は電源を切っても消えず、いつも出ている。鉄などの物は強い力で吸い寄せられて飛び、人や装置を傷つける。</details>
+    </li>
   </ol>
 
   <h4 id="s6-refs">参考資料</h4>
@@ -1805,6 +2239,8 @@
     <li>Albert, A., Hallowell, M. R., Skaggs, M., Kleiner, B. "Empirical measurement and improvement of hazard recognition skill", Safety Science 93, 1–8 (2017).</li>
     <li>Carnegie Mellon University, Environmental Health &amp; Safety, Cryovial Safety Quick Guide. <a href="https://www.cmu.edu/ehs/Guidelines/cryovial-safety-quick-guide.pdf">https://www.cmu.edu/ehs/Guidelines/cryovial-safety-quick-guide.pdf</a></li>
     <li>労働安全衛生規則 第110条・第111条（e-Gov法令検索）</li>
+    <li>日本産業規格 JIS C 6802「レーザ製品の安全基準」</li>
+    <li>厚生労働省「レーザー光線による障害の防止対策について」（平成17年3月25日 基発第0325002号）</li>
   </ol>
   <div class="memo">[1]は巻号・ページとDOIを確認する。[2][5]は閲覧日（2026年12月12日）を付ける。[6]はe-GovのURLを記載する。</div>
 
@@ -1818,6 +2254,8 @@
     <table>
       <thead><tr><th scope="col">版</th><th scope="col">日付</th><th scope="col">主な変更</th></tr></thead>
       <tbody>
+        <tr><td>v0.8</td><td>2026年12月25日</td><td>2.7をスライドでも見られるようにした（試行。節ごとの「▶ この節をスライドで見る」）。図2-3をつまみで動かせる形にし、「数字で見る」「流れ図」を追加。執筆者の表と各章の執筆者を確定。6.4に減圧中のガラスの異常に気づいたときの行動を追加</td></tr>
+        <tr><td>v0.7</td><td>2026年12月21日</td><td>第1章1.2に、毒劇法・安衛法・消防法の管理上の要点と表1-3「管理の失敗」を追加。第2章に2.7「反応の暴走を防ぐ（プロセス安全の基礎）」を新設（過酸化物を含む）。第6章に突沸（6.3）と6.6「強い磁場と光」を新設し、旧6.6・6.7を6.7・6.8に繰り下げ</td></tr>
         <tr><td>v0.6</td><td>2026年12月12日</td><td>第6章「実験室のリスク」の下書きを新設（目次・執筆者表に追加）。第1章に第6章との関係のメモを追加</td></tr>
       </tbody>
     </table>
@@ -1826,7 +2264,7 @@
 </main>
 
 <footer>
-  <p>v0.6（下書き）　最終更新：2026年12月12日</p>
+  <p>v0.8（下書き）　最終更新：2026年12月25日</p>
 </footer>
 </div>
 </div><!-- /.page -->
@@ -1890,6 +2328,227 @@
     if (src) src.addEventListener('error', fail);
     v.addEventListener('error', fail);
   });
+</script>
+
+<!-- スライド表示の操作部品（v0.8、試行） -->
+<div class="deck-ui">
+  <div class="progress" id="progress"></div>
+  <div class="deck-nav">
+    <button type="button" data-action="prev" aria-label="前のスライド">◀</button>
+    <span class="count" id="count"></span>
+    <button type="button" data-action="next" aria-label="次のスライド">▶</button>
+    <button type="button" data-action="notes" aria-label="ノートを出す・隠す">ノート</button>
+    <button type="button" data-action="presenter" aria-label="発表者画面を開く">発表者画面</button>
+    <button type="button" data-action="full" aria-label="全画面">全画面</button>
+    <button type="button" data-action="exit" aria-label="スライドを閉じて本文に戻る">✕</button>
+  </div>
+  <div class="notes-panel" id="notesPanel" aria-live="polite"></div>
+  <div class="blackout"></div>
+  <div class="hint hide" id="hint"></div>
+</div>
+<div class="presenter" aria-label="発表者画面">
+  <div>
+    <div class="now" id="pNow"></div>
+    <div class="title-now" id="pTitle"></div>
+    <div class="notes" id="pNotes"></div>
+  </div>
+  <div class="side">
+    <div class="now">経過時間</div>
+    <div class="timer" id="pTimer">00:00</div>
+    <button type="button" id="pReset">時間をリセット</button>
+    <div class="next">次のスライド<b id="pNext"></b></div>
+    <div><button type="button" id="pPrev">◀ 戻る</button><button type="button" id="pFwd">次へ ▶</button></div>
+    <p class="now" style="margin-top:16px">この画面は手元のモニターに。プロジェクターには元の画面を映す。</p>
+  </div>
+</div>
+<script>
+/* ===== v0.8：スライド表示（試行）と、動かせる図2-3 ===== */
+(function(){
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+
+  /* ---------- 図2-3（つまみで動かせる） ---------- */
+  (function(){
+    var svg=document.getElementById('fig23'); if(!svg) return;
+    var kIn=document.getElementById('simK'), tIn=document.getElementById('simT'), stat=document.getElementById('simStatus');
+    var X0=80, X1=500, Y0=300, Y1=40, HMAX=1.25;
+    function G(t){return 0.05*Math.exp(3.5*t);}
+    function px(t){return X0+(X1-X0)*t;} function py(h){return Y0-(Y0-Y1)*h/HMAX;}
+    function el(name, attrs, text){var e=document.createElementNS('http://www.w3.org/2000/svg',name);
+      for(var k in attrs) e.setAttribute(k,attrs[k]); if(text) e.textContent=text; return e;}
+    function roots(k,t0){var r=[],prev=null;for(var i=0;i<=1000;i++){var t=i/1000,f=G(t)-k*(t-t0);
+        if(prev!==null && (f===0 || (f>0)!==(prev>0))) r.push(t); prev=f;} return r;}
+    function draw(){
+      var k=+kIn.value, t0=+tIn.value, r=roots(k,t0);
+      while(svg.childNodes.length && svg.lastChild.nodeName!=='desc') svg.removeChild(svg.lastChild);
+      var runFrom = r.length>=2 ? r[1] : (r.length===0 ? 0 : null);
+      if(runFrom!==null){
+        svg.appendChild(el('rect',{x:px(runFrom),y:Y1,width:X1-px(runFrom),height:Y0-Y1,fill:'#fdf1ec'}));
+        svg.appendChild(el('text',{x:px(runFrom)+8,y:Y1+22,'font-size':14,'font-weight':700,fill:'#b4441c'},'暴走する領域'));
+      }
+      svg.appendChild(el('line',{x1:X0,y1:Y0,x2:X1+10,y2:Y0,stroke:'#1f2933','stroke-width':1.5}));
+      svg.appendChild(el('line',{x1:X0,y1:Y0,x2:X0,y2:Y1-10,stroke:'#1f2933','stroke-width':1.5}));
+      svg.appendChild(el('text',{x:X1,y:Y0+26,'text-anchor':'end','font-size':14,fill:'#1f2933'},'温度 →'));
+      var yl=(Y0+Y1)/2; svg.appendChild(el('text',{x:X0-12,y:yl,'text-anchor':'middle','font-size':14,fill:'#1f2933',transform:'rotate(-90 '+(X0-12)+' '+yl+')'},'1秒あたりの熱の量 →'));
+      var d='',t;
+      for(t=0;t<=1.0001;t+=0.01){var hh=G(t); if(hh>HMAX) break; d+=(d?' L':'M')+px(t).toFixed(1)+','+py(hh).toFixed(1);}
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:'#b4441c','stroke-width':3}));
+      var tEnd=Math.min(1,HMAX/k+t0);
+      svg.appendChild(el('path',{d:'M'+px(t0)+','+py(0)+' L'+px(tEnd)+','+py(k*(tEnd-t0)),fill:'none',stroke:'#1f5fa8','stroke-width':3}));
+      svg.appendChild(el('text',{x:px(0.62),y:py(0.85),'text-anchor':'end','font-size':13,'font-weight':700,fill:'#b4441c'},'発熱（反応で出る熱）'));
+      var lt=Math.min(0.31+t0-0.1+0.02,0.6), ang=-Math.atan(k*(Y0-Y1)/HMAX/(X1-X0))*180/Math.PI;
+      var off=(G(lt)>k*(lt-t0))?20:-8, ly=py(k*(lt-t0))+off;  // 曲線が線より上なら、文字は線の下に置く
+      svg.appendChild(el('text',{x:px(lt),y:ly,'font-size':12,'font-weight':700,fill:'#1f5fa8',transform:'rotate('+ang.toFixed(1)+' '+px(lt)+' '+ly+')'},'除熱（冷却で逃げる熱）'));
+      if(r.length>=1){
+        svg.appendChild(el('circle',{cx:px(r[0]),cy:py(G(r[0])),r:6,fill:'#fff',stroke:'#1f2933','stroke-width':2}));
+        svg.appendChild(el('text',{x:px(r[0])-14,y:py(G(r[0]))-14,'text-anchor':'end','font-size':13,'font-weight':700,fill:'#1f2933'},'A'));
+      }
+      if(r.length>=2){
+        svg.appendChild(el('circle',{cx:px(r[1]),cy:py(G(r[1])),r:6,fill:'#b4441c'}));
+        svg.appendChild(el('text',{x:px(r[1])+12,y:py(G(r[1]))+20,'font-size':13,'font-weight':700,fill:'#b4441c'},'B'));
+      }
+      if(r.length>=2){ stat.className='status ok'; stat.textContent='つり合う点Aがある。温度がBを超えなければ、Aで落ち着く。'; }
+      else if(r.length===0){ stat.className='status ng'; stat.textContent='つり合う点がない。冷却が追いつかず、温度は上がり続ける（暴走）。'; }
+      else { stat.className='status ng'; stat.textContent='ぎりぎりの状態。少しの変化で暴走する。'; }
+    }
+    kIn.addEventListener('input',draw); tIn.addEventListener('input',draw);
+    document.getElementById('simReset').addEventListener('click',function(){kIn.value=0.9;tIn.value=0.1;draw();});
+    draw();
+  })();
+
+  /* ---------- スライド表示 ---------- */
+  var body=document.body, deck=null, slides=[], cur=0, presWin=null;
+  var isPresenter=!!safe(function(){ return /[?&]presenter/.test(location.search); });
+  var canFull=!!(document.documentElement.requestFullscreen && document.fullscreenEnabled);
+  if(!canFull) document.querySelectorAll('.deck-nav [data-action=full]').forEach(function(b){b.style.display='none';});
+  var touch=('ontouchstart' in window) || navigator.maxTouchPoints>0;
+
+  // 見出しのないスライドには、data-title を見出しとして足す（発表のときだけ見える）
+  document.querySelectorAll('.deck .slide').forEach(function(s){
+    if(!s.classList.contains('cover') && !s.querySelector('h3,h4,.slide-head')){
+      var p=document.createElement('p'); p.className='slide-only slide-head'; p.textContent=s.dataset.title; s.insertBefore(p,s.firstChild);
+    }
+  });
+  function titleOf(s){ if(s.classList.contains('cover')) return '表紙'; var h=s.querySelector('h3,h4,.slide-head'); return h?h.textContent:s.dataset.title; }
+  function notesOf(s){
+    var parts=[].slice.call(s.querySelectorAll(':scope > p:not(.slide-only):not(.show), :scope > .note'))
+      .map(function(p){return '<p>'+p.innerHTML+'</p>';});
+    return parts.length?parts.join(''):'<p style="color:#888">（このスライドにはノートがない）</p>';
+  }
+  function fit(){ document.documentElement.style.setProperty('--s', Math.min(window.innerWidth/1280, window.innerHeight/720)); }
+  function shrink(sl){ sl.style.fontSize=''; var size=32;
+    while(sl.scrollHeight>sl.clientHeight+2 && size>16){ size-=1; sl.style.fontSize=size+'px'; } }
+  var hintTimer;
+  function hint(text){ var h=document.getElementById('hint'); h.textContent=text; h.classList.remove('hide');
+    clearTimeout(hintTimer); hintTimer=setTimeout(function(){h.classList.add('hide');},2600); }
+  function useDeck(id){
+    deck=document.getElementById(id); if(!deck) return false;
+    slides=[].slice.call(deck.querySelectorAll('.slide')); return true;
+  }
+  function show(i){
+    if(i>=slides.length){ hint('この節の最後のスライド。✕（Esc）で本文に戻る'); i=slides.length-1; }
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){s.classList.toggle('current',j===cur);});
+    shrink(slides[cur]);
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
+    document.getElementById('notesPanel').innerHTML='<h5>ノート：'+titleOf(slides[cur])+'</h5>'+notesOf(slides[cur]);
+    safe(function(){ history.replaceState(null,'','#slides='+deck.id+'&n='+(cur+1)); });
+    safe(function(){ if(presWin && !presWin.closed) presWin.postMessage({type:'go',i:cur},'*'); });
+  }
+  function enter(id,i){
+    if(!useDeck(id)) return;
+    deck.classList.add('deck-active'); deck.parentElement.classList.add('deck-host');
+    body.classList.add('present'); safe(function(){window.scrollTo(0,0);}); fit(); show(i||0);
+    if(touch) hint(window.innerHeight>window.innerWidth ? '横向きにすると大きく見える。左右にスワイプで移動' : '左右にスワイプで移動。✕で本文に戻る');
+    else hint('→ 次へ　← 戻る　N ノート　P 発表者画面　B 暗転　F 全画面　Esc 本文に戻る');
+  }
+  function exit(then){
+    if(!deck) return;
+    var target=then || slides[cur].querySelector('[id]') || deck;
+    body.classList.remove('present','show-notes','black');
+    slides.forEach(function(s){s.classList.remove('current'); s.style.fontSize='';});
+    deck.classList.remove('deck-active'); deck.parentElement.classList.remove('deck-host');
+    safe(function(){ history.replaceState(null,'',location.pathname+location.search+(target.id?'#'+target.id:'')); });
+    safe(function(){ if(document.fullscreenElement) document.exitFullscreen(); });
+    deck=null;
+    if(target){ var de=document.documentElement, sb=de.style.scrollBehavior; de.style.scrollBehavior='auto'; target.scrollIntoView(); de.style.scrollBehavior=sb; }
+  }
+  function act(a){
+    if(a==='next') show(cur+1);
+    else if(a==='prev') show(cur-1);
+    else if(a==='notes') body.classList.toggle('show-notes');
+    else if(a==='black') body.classList.toggle('black');
+    else if(a==='full'){ safe(function(){ var r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); if(r&&r.catch) r.catch(function(){}); }); }
+    else if(a==='exit') exit();
+    else if(a==='presenter'){
+      var id=deck.id;
+      presWin=safe(function(){ return window.open(location.pathname+'?presenter&deck='+id,'presenter','width=1000,height=700'); });
+      if(!presWin){ hint('この画面では発表者画面を開けない。ブラウザでファイルを直接開いて使う'); return; }
+      setTimeout(function(){ safe(function(){ presWin.postMessage({type:'go',i:cur},'*'); }); },800);
+    }
+  }
+  document.addEventListener('click',function(e){
+    var launch=e.target.closest('.slide-launch'); if(launch){ enter(launch.dataset.deck,0); return; }
+    if(!body.classList.contains('present')) return;
+    var b=e.target.closest('.deck-nav [data-action]'); if(b){ act(b.dataset.action); return; }
+    var a=e.target.closest('a[href^="#"]');           // スライドの中の、ページ内のリンクは本文に戻ってから移動する
+    if(a){ e.preventDefault(); var t=document.getElementById(a.getAttribute('href').slice(1)); exit(t); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(!body.classList.contains('present') || isPresenter) return;
+    if(e.target.matches('input, textarea, select') && e.key!=='Escape') return;
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();act('next');}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();act('prev');}
+    else if(k==='Home') show(0); else if(k==='End') show(slides.length-1);
+    else if(k==='n'||k==='N') act('notes');
+    else if(k==='b'||k==='B'||k==='.') act('black');
+    else if(k==='f'||k==='F') act('full');
+    else if(k==='p'||k==='P') act('presenter');
+    else if(k==='Escape' && !document.fullscreenElement) act('exit');
+  });
+  window.addEventListener('resize',function(){ if(body.classList.contains('present')){ fit(); shrink(slides[cur]); } });
+  var tx=null, ty=null;
+  document.addEventListener('touchstart',function(e){ if(!body.classList.contains('present')) return;
+    if(e.target.closest('input, button, a, summary')){tx=null;return;} tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+  document.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) act(dx<0?'next':'prev'); },{passive:true});
+  window.addEventListener('message',function(e){
+    if(!presWin || e.source!==presWin) return;
+    if(e.data && e.data.type==='nav') act(e.data.dir);
+  });
+  // #slides=deck-s2-7&n=3 のようなURLで開いたら、そのスライドから始める
+  var m=safe(function(){ return location.hash.match(/^#slides=([\w-]+)&n=(\d+)/); });
+  if(m && !isPresenter) enter(m[1], +m[2]-1);
+
+  /* ---------- 発表者画面 ---------- */
+  if(isPresenter){
+    var pm=safe(function(){ return location.search.match(/deck=([\w-]+)/); });
+    if(pm && useDeck(pm[1])){
+      body.classList.add('presenter-view');
+      var start=Date.now();
+      var render=function(i){
+        var s=slides[i];
+        document.getElementById('pNow').textContent=deck.dataset.deckTitle+'　スライド '+(i+1)+' / '+slides.length;
+        document.getElementById('pTitle').textContent=titleOf(s);
+        document.getElementById('pNotes').innerHTML=notesOf(s);
+        document.getElementById('pNext').textContent= i+1<slides.length ? titleOf(slides[i+1]) : '（この節の最後）';
+      };
+      window.addEventListener('message',function(e){ if(e.source===window.opener && e.data && e.data.type==='go') render(e.data.i); });
+      var send=function(dir){ safe(function(){ if(window.opener) window.opener.postMessage({type:'nav',dir:dir},'*'); }); };
+      document.getElementById('pPrev').onclick=function(){send('prev');};
+      document.getElementById('pFwd').onclick=function(){send('next');};
+      document.getElementById('pReset').onclick=function(){start=Date.now();};
+      document.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();send('next');}
+        if(e.key==='ArrowLeft'){e.preventDefault();send('prev');}
+      });
+      setInterval(function(){var s=Math.floor((Date.now()-start)/1000);
+        document.getElementById('pTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},500);
+      render(0);
+    }
+  }
+})();
 </script>
 </body>
 </html>
