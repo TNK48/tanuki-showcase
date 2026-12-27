@@ -17,7 +17,7 @@
 <script>
 let id=new URLSearchParams(location.search).get('id'),all=[...document.querySelectorAll('article')],current=all.find(a=>a.id===id)||all[0];all.forEach(a=>a.hidden=a!==current);document.title=current.querySelector('h1').textContent+'｜安全衛生妖怪図鑑';
 // 漫画は左上、右上、左下、右下の順の正方形の組絵。話ごとに下の配列に追加。
-const stories=[{name:'三枚目の札',img:'assets/comic.webp',lines:['「この通路、時間帯によって……」','「で、通れるの？　通れないの？」','「搬入中はフォークリフト専用。それ以外は歩行者専用にする案です」','「……『場合による』の札、作ってきます」']}];
+const stories=[{name:'三枚目の札',img:'comic.webp',lines:['「この通路、時間帯によって……」','「で、通れるの？　通れないの？」','「搬入中はフォークリフト専用。それ以外は歩行者専用にする案です」','「……『場合による』の札、作ってきます」']}];
 const dialog=document.querySelector('dialog'),strip=document.querySelector('#strip');dialog.querySelector('button').onclick=()=>dialog.close();
 stories.forEach((s,i)=>{let btn=document.createElement('button');btn.className='episode';btn.textContent='第'+(i+1)+'話　'+s.name+'　　読む ↗';btn.onclick=()=>{document.querySelector('#title').textContent='第'+(i+1)+'話　'+s.name;strip.replaceChildren();s.lines.forEach((line,j)=>{let fig=document.createElement('figure'),pic=document.createElement('div'),cap=document.createElement('figcaption');pic.className='frame p'+(j+1);pic.style.backgroundImage='url('+s.img+')';cap.textContent=(j+1)+'　'+line;fig.append(pic,cap);strip.append(fig)});dialog.showModal();dialog.scrollTop=0};document.querySelector('#episodes').append(btn)})
 </script></main><footer><a href="research.html">図鑑の奥書き　研究の背景と考え方</a><span>試作版　／　挿絵・漫画は生成AIを使用</span></footer></body></html>
